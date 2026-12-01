@@ -2,28 +2,33 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Установка приложений на iPhone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a14" media="(prefers-color-scheme: dark)">
+<title>Приложения для iPhone</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="header">
-  <h1>Установка приложений на iPhone</h1>
-  <p class="header__note">Выберите приложение. Нажмите «Скачать» — установка начнётся после подтверждения в Настройках.</p>
+  <h1>Приложения для iPhone</h1>
+  <p class="header__note">Выбери приложение и нажми «Скачать и установить». Ссылка живёт 10 минут.</p>
 </header>
 
 <div class="toolbar">
   <input id="search" type="search" placeholder="Поиск приложения..." autocomplete="off">
-  <select id="sort">
-    <option value="default">По умолчанию</option>
+  <select id="sort" aria-label="Сортировка">
+    <option value="default">По разделам</option>
+    <option value="new">Сначала новые</option>
     <option value="name-asc">Имя (А–Я)</option>
-    <option value="size-desc">Размер (сначала большие)</option>
-    <option value="size-asc">Размер (сначала малые)</option>
+    <option value="size-desc">Размер ↓</option>
+    <option value="size-asc">Размер ↑</option>
   </select>
 </div>
 
-<main id="apps-container" class="apps"></main>
-<footer class="footer"><span id="shown-count"></span> из <span id="total-count"></span></footer>
+<nav id="chips" class="chips" aria-label="Разделы"></nav>
+
+<main id="apps-container"></main>
+<footer class="footer"><span><span id="shown-count"></span> из <span id="total-count"></span></span></footer>
 
 <div id="qr-modal" class="qr-modal hidden">
   <div class="qr-modal__card">
@@ -35,7 +40,7 @@
 </div>
 
 <script>
-  // Адрес Cloudflare Worker для одноразовых QR-кодов. Заполняется при деплое.
+  // Адрес Cloudflare Worker для одноразовых ссылок. Заполняется при деплое.
   window.QR_WORKER = 'https://ios-install-qr.smoothe.workers.dev';
 </script>
 <script src="app-store.js"></script>

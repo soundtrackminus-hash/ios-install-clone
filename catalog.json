@@ -9,7 +9,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/alrosa-air-company/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/alrosa-air-company-2.1.40/alrosa-air-company.ipa",
   "iconUrl": "icons/alrosa-air-company.png",
-  "searchTags": "alrosa_air_company"
+  "searchTags": "alrosa_air_company_auto",
+  "addedAt": "2026-10-08",
+  "category": "auto",
+  "categoryTitle": "Транспорт и авто"
  },
  {
   "name": "Anero",
@@ -21,7 +24,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/anero/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/anero-230.1/anero.ipa",
   "iconUrl": "icons/anero.png",
-  "searchTags": "anero"
+  "searchTags": "anero_tools",
+  "addedAt": "2026-09-28",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "Angry Birds",
@@ -33,7 +39,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/angry-birds/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/angry-birds-8.0.3/angry-birds.ipa",
   "iconUrl": "icons/angry-birds.png",
-  "searchTags": "angry_birds"
+  "searchTags": "angry_birds_games",
+  "addedAt": "2026-10-07",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "Angry Birds",
@@ -45,10 +54,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/angry-birds-pace/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/angry-birds-pace-2.2.13/angry-birds-pace.ipa",
   "iconUrl": "icons/angry-birds-pace.png",
-  "searchTags": "angry_birds_pace"
+  "searchTags": "angry_birds_pace_games",
+  "addedAt": "2026-10-07",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
-  "name": "Asphalt7",
+  "name": "Asphalt 7: Heat",
   "version": "1.8.1",
   "slug": "asphalt7",
   "bundleId": "com.gameloft.Asphalt7",
@@ -57,7 +69,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/asphalt7/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/asphalt7-1.8.1/asphalt7.ipa",
   "iconUrl": "icons/asphalt7.png",
-  "searchTags": "asphalt7"
+  "searchTags": "asphalt7_games",
+  "addedAt": "2026-10-07",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "ATOY",
@@ -69,7 +84,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/atoy/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/atoy-13.95/atoy.ipa",
   "iconUrl": "icons/atoy.png",
-  "searchTags": "atoy"
+  "searchTags": "atoy_shop",
+  "addedAt": "2026-09-28",
+  "category": "shop",
+  "categoryTitle": "Покупки и доставка"
  },
  {
   "name": "Batman",
@@ -81,10 +99,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/batman/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/batman-10499.38/batman.ipa",
   "iconUrl": "icons/batman.png",
-  "searchTags": "batman"
+  "searchTags": "batman_games",
+  "addedAt": "2026-10-07",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
-  "name": "BFBC 2",
+  "name": "Battlefield: Bad Company 2",
   "version": "1.0.2",
   "slug": "bfbc-2",
   "bundleId": "com.ea.bcbf2.bv",
@@ -93,19 +114,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/bfbc-2/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/bfbc-2-1.0.2/bfbc-2.ipa",
   "iconUrl": "icons/bfbc-2.png",
-  "searchTags": "bfbc_2"
- },
- {
-  "name": "Bulutuy",
-  "version": "26.10.1001",
-  "slug": "bulutuy",
-  "bundleId": "kz.ios.umniydom",
-  "size": 151267750,
-  "sizeFormatted": "144.3 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/bulutuy/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/bulutuy-26.10.1001/bulutuy.ipa",
-  "iconUrl": "icons/bulutuy.png",
-  "searchTags": "bulutuy"
+  "searchTags": "bfbc_2_games",
+  "addedAt": "2026-10-07",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "Carmageddon",
@@ -117,7 +129,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/carmageddon/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/carmageddon-1.8/carmageddon.ipa",
   "iconUrl": "icons/carmageddon.png",
-  "searchTags": "carmageddon"
+  "searchTags": "carmageddon_games",
+  "addedAt": "2026-10-07",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "Cloud Mail",
@@ -129,7 +144,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/cloud-mail/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/cloud-mail-9.92.0/cloud-mail.ipa",
   "iconUrl": "icons/cloud-mail.png",
-  "searchTags": "cloud_mail"
+  "searchTags": "cloud_mail_tools",
+  "addedAt": "2026-10-08",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "CSR Racing 2",
@@ -141,7 +159,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/csr-racing-2/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/csr-racing-2-6.7.2/csr-racing-2.ipa",
   "iconUrl": "icons/csr-racing-2.png",
-  "searchTags": "csr_racing_2"
+  "searchTags": "csr_racing_2_games",
+  "addedAt": "2026-10-07",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "csr4c3",
@@ -153,10 +174,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/csr4c3/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/csr4c3-5.1.5/csr4c3.ipa",
   "iconUrl": "icons/csr4c3.png",
-  "searchTags": "csr4c3"
+  "searchTags": "csr4c3_games",
+  "addedAt": "2026-10-08",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
-  "name": "drdriving",
+  "name": "Dr. Driving",
   "version": "1.70",
   "slug": "drdriving",
   "bundleId": "com.ansangha.drdriving",
@@ -165,7 +189,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/drdriving/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/drdriving-1.70/drdriving.ipa",
   "iconUrl": "icons/drdriving.png",
-  "searchTags": "drdriving"
+  "searchTags": "drdriving_games",
+  "addedAt": "2026-10-07",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "F1 Mobile",
@@ -177,7 +204,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/f1-mobile/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/f1-mobile-5.4.11/f1-mobile.ipa",
   "iconUrl": "icons/f1-mobile.png",
-  "searchTags": "f1_mobile"
+  "searchTags": "f1_mobile_games",
+  "addedAt": "2026-10-07",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "Fieldrunners",
@@ -189,10 +219,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/fieldrunners/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/fieldrunners-1.8.180368/fieldrunners.ipa",
   "iconUrl": "icons/fieldrunners.png",
-  "searchTags": "fieldrunners"
+  "searchTags": "fieldrunners_games",
+  "addedAt": "2026-10-07",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
-  "name": "Fieldrunners2",
+  "name": "Fieldrunners 2",
   "version": "1.9.180445",
   "slug": "fieldrunners2",
   "bundleId": "fieldrunners2.iphone",
@@ -201,7 +234,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/fieldrunners2/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/fieldrunners2-1.9.180445/fieldrunners2.ipa",
   "iconUrl": "icons/fieldrunners2.png",
-  "searchTags": "fieldrunners2"
+  "searchTags": "fieldrunners2_games",
+  "addedAt": "2026-10-07",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "FileHub",
@@ -213,7 +249,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/filehub/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/filehub-10.3.5/filehub.ipa",
   "iconUrl": "icons/filehub.png",
-  "searchTags": "filehub"
+  "searchTags": "filehub_tools",
+  "addedAt": "2026-09-28",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "FinNews",
@@ -225,7 +264,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/finnews/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/finnews-4.17.0/finnews.ipa",
   "iconUrl": "icons/finnews.png",
-  "searchTags": "finnews"
+  "searchTags": "finnews_banks",
+  "addedAt": "2026-10-07",
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "FuelInTime",
@@ -237,10 +279,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/fuelintime/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/fuelintime-1.3/fuelintime.ipa",
   "iconUrl": "icons/fuelintime.png",
-  "searchTags": "fuelintime"
+  "searchTags": "fuelintime_auto",
+  "addedAt": "2026-09-28",
+  "category": "auto",
+  "categoryTitle": "Транспорт и авто"
  },
  {
-  "name": "gangstar3",
+  "name": "Gangstar 3",
   "version": "1.4.11",
   "slug": "gangstar3",
   "bundleId": "com.gameloft.gangstar3",
@@ -249,7 +294,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/gangstar3/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/gangstar3-1.4.11/gangstar3.ipa",
   "iconUrl": "icons/gangstar3.png",
-  "searchTags": "gangstar3"
+  "searchTags": "gangstar3_games",
+  "addedAt": "2026-10-07",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "GetQuot",
@@ -261,7 +309,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/getquot/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/getquot-2.0.0/getquot.ipa",
   "iconUrl": "icons/getquot.png",
-  "searchTags": "getquot"
+  "searchTags": "getquot_tools",
+  "addedAt": "2026-09-28",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "GTA III",
@@ -273,10 +324,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/gta-iii/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/gta-iii-1.3.13/gta-iii.ipa",
   "iconUrl": "icons/gta-iii.png",
-  "searchTags": "gta_iii"
+  "searchTags": "gta_iii_games",
+  "addedAt": "2026-09-28",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
-  "name": "GTA: SA",
+  "name": "GTA: San Andreas",
   "version": "2.2.21",
   "slug": "gta-sa",
   "bundleId": "com.rockstargames.gta3sa",
@@ -285,7 +339,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/gta-sa/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/gta-sa-2.2.21/gta-sa.ipa",
   "iconUrl": "icons/gta-sa.png",
-  "searchTags": "gta_sa"
+  "searchTags": "gta_sa_games",
+  "addedAt": "2026-09-28",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "Happ Plus",
@@ -297,7 +354,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/happ-plus/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/happ-plus-5.3.0/happ-plus.ipa",
   "iconUrl": "icons/happ-plus.png",
-  "searchTags": "happ_plus"
+  "searchTags": "happ_plus_vpn",
+  "addedAt": "2026-09-28",
+  "category": "vpn",
+  "categoryTitle": "VPN и доступ"
  },
  {
   "name": "Haraba",
@@ -309,7 +369,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/haraba/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/haraba-6.1.13/haraba.ipa",
   "iconUrl": "icons/haraba.png",
-  "searchTags": "haraba"
+  "searchTags": "haraba_shop",
+  "addedAt": "2026-10-07",
+  "category": "shop",
+  "categoryTitle": "Покупки и доставка"
  },
  {
   "name": "HitProxy",
@@ -321,19 +384,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/hitproxy/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/hitproxy-1.4/hitproxy.ipa",
   "iconUrl": "icons/hitproxy.png",
-  "searchTags": "hitproxy"
- },
- {
-  "name": "Hot Pursuit",
-  "version": "1.3.47",
-  "slug": "hot-pursuit",
-  "bundleId": "com.ea.nfshp.bv",
-  "size": 601139349,
-  "sizeFormatted": "573.3 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/hot-pursuit/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/hot-pursuit-1.3.47/hot-pursuit.ipa",
-  "iconUrl": "icons/hot-pursuit.png",
-  "searchTags": "hot_pursuit"
+  "searchTags": "hitproxy_vpn",
+  "addedAt": "2026-10-07",
+  "category": "vpn",
+  "categoryTitle": "VPN и доступ"
  },
  {
   "name": "iManager",
@@ -345,7 +399,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/imanager/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/imanager-1.11/imanager.ipa",
   "iconUrl": "icons/imanager.png",
-  "searchTags": "imanager"
+  "searchTags": "imanager_banks",
+  "addedAt": "2026-09-29",
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "INCY",
@@ -357,7 +414,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/incy/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/incy-2.6.2/incy.ipa",
   "iconUrl": "icons/incy.png",
-  "searchTags": "incy"
+  "searchTags": "incy_tools",
+  "addedAt": "2026-09-29",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "Infinity Blade",
@@ -369,10 +429,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/infinity-blade/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/infinity-blade-1.4.3/infinity-blade.ipa",
   "iconUrl": "icons/infinity-blade.png",
-  "searchTags": "infinity_blade"
+  "searchTags": "infinity_blade_games",
+  "addedAt": "2026-09-28",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
-  "name": "InfinityBlade2",
+  "name": "Infinity Blade II",
   "version": "1.3.5",
   "slug": "infinityblade2",
   "bundleId": "com.chairentertainment.IB2",
@@ -381,10 +444,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/infinityblade2/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/infinityblade2-1.3.5/infinityblade2.ipa",
   "iconUrl": "icons/infinityblade2.png",
-  "searchTags": "infinityblade2"
+  "searchTags": "infinityblade2_games",
+  "addedAt": "2026-09-28",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
-  "name": "InfinityBlade3",
+  "name": "Infinity Blade III",
   "version": "1.4.4",
   "slug": "infinityblade3",
   "bundleId": "com.chairentertainment.IB3",
@@ -393,7 +459,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/infinityblade3/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/infinityblade3-1.4.4/infinityblade3.ipa",
   "iconUrl": "icons/infinityblade3.png",
-  "searchTags": "infinityblade3"
+  "searchTags": "infinityblade3_games",
+  "addedAt": "2026-09-28",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "Jetpack",
@@ -405,7 +474,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/jetpack/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/jetpack-1.104.1/jetpack.ipa",
   "iconUrl": "icons/jetpack.png",
-  "searchTags": "jetpack"
+  "searchTags": "jetpack_games",
+  "addedAt": "2026-10-07",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "Kafario",
@@ -417,7 +489,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/kafario/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/kafario-2.1.0/kafario.ipa",
   "iconUrl": "icons/kafario.png",
-  "searchTags": "kafario"
+  "searchTags": "kafario_tools",
+  "addedAt": "2026-10-07",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "Kingdom Rush",
@@ -429,7 +504,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/kingdom-rush/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/kingdom-rush-6.4.22/kingdom-rush.ipa",
   "iconUrl": "icons/kingdom-rush.png",
-  "searchTags": "kingdom_rush"
+  "searchTags": "kingdom_rush_games",
+  "addedAt": "2026-10-07",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "MAX",
@@ -441,7 +519,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/max/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/max-26.17.3/max.ipa",
   "iconUrl": "icons/max.png",
-  "searchTags": "max"
+  "searchTags": "max_social",
+  "addedAt": "2026-09-28",
+  "category": "social",
+  "categoryTitle": "Соцсети и мессенджеры"
  },
  {
   "name": "MobileCheck",
@@ -453,19 +534,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/mobilecheck/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/mobilecheck-3.18.4/mobilecheck.ipa",
   "iconUrl": "icons/mobilecheck.png",
-  "searchTags": "mobilecheck"
- },
- {
-  "name": "Most Wanted",
-  "version": "1.1.3",
-  "slug": "most-wanted",
-  "bundleId": "com.ea.nfs13.bv",
-  "size": 722222842,
-  "sizeFormatted": "688.8 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/most-wanted/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/most-wanted-1.1.3/most-wanted.ipa",
-  "iconUrl": "icons/most-wanted.png",
-  "searchTags": "most_wanted"
+  "searchTags": "mobilecheck_tools",
+  "addedAt": "2026-11-10",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "Move Up",
@@ -477,22 +549,43 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/move-up/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/move-up-1.2/move-up.ipa",
   "iconUrl": "icons/move-up.png",
-  "searchTags": "move_up"
+  "searchTags": "move_up_health",
+  "addedAt": "2026-10-08",
+  "category": "health",
+  "categoryTitle": "Здоровье и спорт"
  },
  {
-  "name": "My Flow",
-  "version": "1.2",
-  "slug": "my-flow",
-  "bundleId": "com.getmyflowapp.myflow",
-  "size": 26330634,
-  "sizeFormatted": "25.1 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/my-flow/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/my-flow-1.2/my-flow.ipa",
-  "iconUrl": "icons/my-flow.png",
-  "searchTags": "my_flow"
+  "name": "NFS: Hot Pursuit",
+  "version": "1.3.47",
+  "slug": "hot-pursuit",
+  "bundleId": "com.ea.nfshp.bv",
+  "size": 601139349,
+  "sizeFormatted": "573.3 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/hot-pursuit/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/hot-pursuit-1.3.47/hot-pursuit.ipa",
+  "iconUrl": "icons/hot-pursuit.png",
+  "searchTags": "hot_pursuit_games",
+  "addedAt": "2026-10-07",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
-  "name": "NFS Shift 2",
+  "name": "NFS: Most Wanted",
+  "version": "1.1.3",
+  "slug": "most-wanted",
+  "bundleId": "com.ea.nfs13.bv",
+  "size": 722222842,
+  "sizeFormatted": "688.8 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/most-wanted/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/most-wanted-1.1.3/most-wanted.ipa",
+  "iconUrl": "icons/most-wanted.png",
+  "searchTags": "most_wanted_games",
+  "addedAt": "2026-09-28",
+  "category": "games",
+  "categoryTitle": "Игры"
+ },
+ {
+  "name": "NFS: Shift 2",
   "version": "1.2.95",
   "slug": "nfs-shift-2",
   "bundleId": "com.ea.nfss2.bv",
@@ -501,10 +594,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/nfs-shift-2/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/nfs-shift-2-1.2.95/nfs-shift-2.ipa",
   "iconUrl": "icons/nfs-shift-2.png",
-  "searchTags": "nfs_shift_2"
+  "searchTags": "nfs_shift_2_games",
+  "addedAt": "2026-10-08",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
-  "name": "NFSU",
+  "name": "NFS: Underground",
   "version": "1.2.5",
   "slug": "nfsu",
   "bundleId": "com.ea.nfsucbven",
@@ -513,7 +609,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/nfsu/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/nfsu-1.2.5/nfsu.ipa",
   "iconUrl": "icons/nfsu.png",
-  "searchTags": "nfsu"
+  "searchTags": "nfsu_games",
+  "addedAt": "2026-10-07",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "Notion",
@@ -525,7 +624,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/notion/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/notion-0.4.2220/notion.ipa",
   "iconUrl": "icons/notion.png",
-  "searchTags": "notion"
+  "searchTags": "notion_tools",
+  "addedAt": "2026-09-28",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "OK",
@@ -537,7 +639,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/ok/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/ok-11.63.1/ok.ipa",
   "iconUrl": "icons/ok.png",
-  "searchTags": "ok"
+  "searchTags": "ok_social",
+  "addedAt": "2026-09-29",
+  "category": "social",
+  "categoryTitle": "Соцсети и мессенджеры"
  },
  {
   "name": "Okko",
@@ -549,7 +654,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/okko/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/okko-14.4.0/okko.ipa",
   "iconUrl": "icons/okko.png",
-  "searchTags": "okko"
+  "searchTags": "okko_video",
+  "addedAt": "2026-10-28",
+  "category": "video",
+  "categoryTitle": "Кино и видео"
  },
  {
   "name": "Online",
@@ -561,7 +669,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/online/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/online-17.6.1/online.ipa",
   "iconUrl": "icons/online.png",
-  "searchTags": "online"
+  "searchTags": "online_banks",
+  "addedAt": "2026-09-28",
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "PatrolKit",
@@ -573,7 +684,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/patrolkit/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/patrolkit-234.0/patrolkit.ipa",
   "iconUrl": "icons/patrolkit.png",
-  "searchTags": "patrolkit"
+  "searchTags": "patrolkit_tools",
+  "addedAt": "2026-11-09",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "PerryGame",
@@ -585,7 +699,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/perrygame/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/perrygame-1.7.7/perrygame.ipa",
   "iconUrl": "icons/perrygame.png",
-  "searchTags": "perrygame"
+  "searchTags": "perrygame_games",
+  "addedAt": "2026-10-08",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "PianoWave",
@@ -597,7 +714,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/pianowave/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/pianowave-1.2.0/pianowave.ipa",
   "iconUrl": "icons/pianowave.png",
-  "searchTags": "pianowave"
+  "searchTags": "pianowave_music",
+  "addedAt": "2026-09-28",
+  "category": "music",
+  "categoryTitle": "Музыка и аудио"
  },
  {
   "name": "Real Racing 2",
@@ -609,7 +729,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/real-racing-2/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/real-racing-2-1.13.50/real-racing-2.ipa",
   "iconUrl": "icons/real-racing-2.png",
-  "searchTags": "real_racing_2"
+  "searchTags": "real_racing_2_games",
+  "addedAt": "2026-09-28",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "Real Racing 3",
@@ -621,7 +744,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/real-racing-3/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/real-racing-3-14.0.1/real-racing-3.ipa",
   "iconUrl": "icons/real-racing-3.png",
-  "searchTags": "real_racing_3"
+  "searchTags": "real_racing_3_games",
+  "addedAt": "2026-10-08",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "Relaxia",
@@ -633,7 +759,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/relaxia/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/relaxia-2.6/relaxia.ipa",
   "iconUrl": "icons/relaxia.png",
-  "searchTags": "relaxia"
+  "searchTags": "relaxia_health",
+  "addedAt": "2026-09-28",
+  "category": "health",
+  "categoryTitle": "Здоровье и спорт"
  },
  {
   "name": "Room Assist",
@@ -645,7 +774,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/room-assist/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/room-assist-1.0.2/room-assist.ipa",
   "iconUrl": "icons/room-assist.png",
-  "searchTags": "room_assist"
+  "searchTags": "room_assist_tools",
+  "addedAt": "2026-11-10",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "RStudio",
@@ -657,7 +789,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/rstudio/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/rstudio-1.0.2/rstudio.ipa",
   "iconUrl": "icons/rstudio.png",
-  "searchTags": "rstudio"
+  "searchTags": "rstudio_tools",
+  "addedAt": "2026-10-08",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "RUTUBE",
@@ -669,7 +804,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/rutube/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/rutube-46.6/rutube.ipa",
   "iconUrl": "icons/rutube.png",
-  "searchTags": "rutube"
+  "searchTags": "rutube_video",
+  "addedAt": "2026-10-08",
+  "category": "video",
+  "categoryTitle": "Кино и видео"
  },
  {
   "name": "SCB Notes",
@@ -681,7 +819,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/scb-notes/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/scb-notes-1.1/scb-notes.ipa",
   "iconUrl": "icons/scb-notes.png",
-  "searchTags": "scb_notes"
+  "searchTags": "scb_notes_tools",
+  "addedAt": "2026-09-29",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "Shedevrus",
@@ -693,7 +834,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/shedevrus/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/shedevrus-11.12.1/shedevrus.ipa",
   "iconUrl": "icons/shedevrus.png",
-  "searchTags": "shedevrus"
+  "searchTags": "shedevrus_tools",
+  "addedAt": "2026-10-08",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "SlicingDices",
@@ -705,7 +849,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/slicingdices/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/slicingdices-1.2.1/slicingdices.ipa",
   "iconUrl": "icons/slicingdices.png",
-  "searchTags": "slicingdices"
+  "searchTags": "slicingdices_games",
+  "addedAt": "2026-09-28",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "Solar Walk",
@@ -717,7 +864,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/solar-walk/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/solar-walk-2.5.5/solar-walk.ipa",
   "iconUrl": "icons/solar-walk.png",
-  "searchTags": "solar_walk"
+  "searchTags": "solar_walk_edu",
+  "addedAt": "2026-10-08",
+  "category": "edu",
+  "categoryTitle": "Образование и книги"
  },
  {
   "name": "SpeakaBoo",
@@ -729,7 +879,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/speakaboo/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/speakaboo-2.1/speakaboo.ipa",
   "iconUrl": "icons/speakaboo.png",
-  "searchTags": "speakaboo"
+  "searchTags": "speakaboo_edu",
+  "addedAt": "2026-09-28",
+  "category": "edu",
+  "categoryTitle": "Образование и книги"
  },
  {
   "name": "SplitActivities",
@@ -741,7 +894,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/splitactivities/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/splitactivities-28052025.3/splitactivities.ipa",
   "iconUrl": "icons/splitactivities.png",
-  "searchTags": "splitactivities"
+  "searchTags": "splitactivities_tools",
+  "addedAt": "2026-09-29",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "SplitActivities",
@@ -753,7 +909,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/splitactivities-sapp/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/splitactivities-sapp-28052025.3/splitactivities-sapp.ipa",
   "iconUrl": "icons/splitactivities-sapp.png",
-  "searchTags": "splitactivities_sapp"
+  "searchTags": "splitactivities_sapp_tools",
+  "addedAt": "2026-09-29",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "Spotluma",
@@ -765,7 +924,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/spotluma/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/spotluma-2.8.2/spotluma.ipa",
   "iconUrl": "icons/spotluma.png",
-  "searchTags": "spotluma"
+  "searchTags": "spotluma_tools",
+  "addedAt": "2026-09-29",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "Stick Tennis",
@@ -777,7 +939,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/stick-tennis/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/stick-tennis-2.24.2/stick-tennis.ipa",
   "iconUrl": "icons/stick-tennis.png",
-  "searchTags": "stick_tennis"
+  "searchTags": "stick_tennis_games",
+  "addedAt": "2026-10-08",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "Streisand",
@@ -789,7 +954,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/streisand/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/streisand-1.6.76/streisand.ipa",
   "iconUrl": "icons/streisand.png",
-  "searchTags": "streisand"
+  "searchTags": "streisand_vpn",
+  "addedAt": "2026-10-08",
+  "category": "vpn",
+  "categoryTitle": "VPN и доступ"
  },
  {
   "name": "Teboil",
@@ -801,7 +969,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/teboil/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/teboil-1.6.4/teboil.ipa",
   "iconUrl": "icons/teboil.png",
-  "searchTags": "teboil"
+  "searchTags": "teboil_auto",
+  "addedAt": "2026-09-29",
+  "category": "auto",
+  "categoryTitle": "Транспорт и авто"
  },
  {
   "name": "Texas Poker Holdem",
@@ -813,7 +984,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/texas-poker-holdem/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/texas-poker-holdem-11.4.0/texas-poker-holdem.ipa",
   "iconUrl": "icons/texas-poker-holdem.png",
-  "searchTags": "texas_poker_holdem"
+  "searchTags": "texas_poker_holdem_games",
+  "addedAt": "2026-10-08",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "Tropa",
@@ -825,7 +999,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/tropa/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/tropa-1.3/tropa.ipa",
   "iconUrl": "icons/tropa.png",
-  "searchTags": "tropa"
+  "searchTags": "tropa_health",
+  "addedAt": "2026-11-10",
+  "category": "health",
+  "categoryTitle": "Здоровье и спорт"
  },
  {
   "name": "v2RayTun",
@@ -837,7 +1014,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/v2raytun/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/v2raytun-2.4.7/v2raytun.ipa",
   "iconUrl": "icons/v2raytun.png",
-  "searchTags": "v2raytun"
+  "searchTags": "v2raytun_vpn",
+  "addedAt": "2026-10-08",
+  "category": "vpn",
+  "categoryTitle": "VPN и доступ"
  },
  {
   "name": "VirtuaTennis",
@@ -849,7 +1029,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/virtuatennis/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/virtuatennis-4.0.1/virtuatennis.ipa",
   "iconUrl": "icons/virtuatennis.png",
-  "searchTags": "virtuatennis"
+  "searchTags": "virtuatennis_games",
+  "addedAt": "2026-10-08",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "VK",
@@ -861,7 +1044,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/vk/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/vk-8.183.1/vk.ipa",
   "iconUrl": "icons/vk.png",
-  "searchTags": "vk"
+  "searchTags": "vk_social",
+  "addedAt": "2026-09-29",
+  "category": "social",
+  "categoryTitle": "Соцсети и мессенджеры"
  },
  {
   "name": "VK Music",
@@ -873,7 +1059,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/vk-music/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/vk-music-8.30.1/vk-music.ipa",
   "iconUrl": "icons/vk-music.png",
-  "searchTags": "vk_music"
+  "searchTags": "vk_music_music",
+  "addedAt": "2026-09-29",
+  "category": "music",
+  "categoryTitle": "Музыка и аудио"
  },
  {
   "name": "VK Video",
@@ -885,10 +1074,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/vk-video/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/vk-video-8.183/vk-video.ipa",
   "iconUrl": "icons/vk-video.png",
-  "searchTags": "vk_video"
+  "searchTags": "vk_video_video",
+  "addedAt": "2026-09-29",
+  "category": "video",
+  "categoryTitle": "Кино и видео"
  },
  {
-  "name": "WheresMyWater",
+  "name": "Where's My Water?",
   "version": "1.18.9",
   "slug": "wheresmywater",
   "bundleId": "com.disney.SwampyGame",
@@ -897,10 +1089,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/wheresmywater/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/wheresmywater-1.18.9/wheresmywater.ipa",
   "iconUrl": "icons/wheresmywater.png",
-  "searchTags": "wheresmywater"
+  "searchTags": "wheresmywater_games",
+  "addedAt": "2026-10-08",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
-  "name": "WheresMyWater2",
+  "name": "Where's My Water? 2",
   "version": "1.9.44",
   "slug": "wheresmywater2",
   "bundleId": "com.disney.wheresmywater2",
@@ -909,7 +1104,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/wheresmywater2/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/wheresmywater2-1.9.44/wheresmywater2.ipa",
   "iconUrl": "icons/wheresmywater2.png",
-  "searchTags": "wheresmywater2"
+  "searchTags": "wheresmywater2_games",
+  "addedAt": "2026-10-08",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "World of Goo",
@@ -921,7 +1119,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/world-of-goo/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/world-of-goo-1.6/world-of-goo.ipa",
   "iconUrl": "icons/world-of-goo.png",
-  "searchTags": "world_of_goo"
+  "searchTags": "world_of_goo_games",
+  "addedAt": "2026-10-08",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "Yaqin",
@@ -933,7 +1134,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/yaqin/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/yaqin-1.3.0/yaqin.ipa",
   "iconUrl": "icons/yaqin.png",
-  "searchTags": "yaqin"
+  "searchTags": "yaqin_social",
+  "addedAt": "2026-11-09",
+  "category": "social",
+  "categoryTitle": "Соцсети и мессенджеры"
  },
  {
   "name": "ZooDelivery",
@@ -945,7 +1149,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/zoodelivery/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/zoodelivery-1.1.0/zoodelivery.ipa",
   "iconUrl": "icons/zoodelivery.png",
-  "searchTags": "zoodelivery"
+  "searchTags": "zoodelivery_shop",
+  "addedAt": "2026-11-09",
+  "category": "shop",
+  "categoryTitle": "Покупки и доставка"
  },
  {
   "name": "Авито",
@@ -957,19 +1164,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/avito/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/avito-200.5/avito.ipa",
   "iconUrl": "icons/avito.png",
-  "searchTags": "avito"
- },
- {
-  "name": "АВК Гид",
-  "version": "6.24.0",
-  "slug": "avk-gid",
-  "bundleId": "com.avkgrupp.gid",
-  "size": 116832232,
-  "sizeFormatted": "111.4 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/avk-gid/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/avk-gid-6.24.0/avk-gid.ipa",
-  "iconUrl": "icons/avk-gid.png",
-  "searchTags": "avk_gid"
+  "searchTags": "avito_shop",
+  "addedAt": "2026-09-29",
+  "category": "shop",
+  "categoryTitle": "Покупки и доставка"
  },
  {
   "name": "Автотека",
@@ -981,7 +1179,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/avtoteka/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/avtoteka-2.5.3/avtoteka.ipa",
   "iconUrl": "icons/avtoteka.png",
-  "searchTags": "avtoteka"
+  "searchTags": "avtoteka_auto",
+  "addedAt": "2026-09-29",
+  "category": "auto",
+  "categoryTitle": "Транспорт и авто"
  },
  {
   "name": "Ак Барс Банк",
@@ -993,7 +1194,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/ak-bars-bank/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/ak-bars-bank-3.156.0/ak-bars-bank.ipa",
   "iconUrl": "icons/ak-bars-bank.png",
-  "searchTags": "ak_bars_bank"
+  "searchTags": "ak_bars_bank_banks",
+  "addedAt": "2026-09-29",
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "Альфа-Банк",
@@ -1005,7 +1209,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/alfa-bank/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/alfa-bank-12.14.1/alfa-bank.ipa",
   "iconUrl": "icons/alfa-bank.png",
-  "searchTags": "alfa_bank"
+  "searchTags": "alfa_bank_banks",
+  "addedAt": "2026-10-08",
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "Афина бюджет",
@@ -1017,7 +1224,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/afina-byudzhet/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/afina-byudzhet-1.7.2/afina-byudzhet.ipa",
   "iconUrl": "icons/afina-byudzhet.png",
-  "searchTags": "afina_byudzhet"
+  "searchTags": "afina_byudzhet_banks",
+  "addedAt": "2026-09-29",
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "Бак+Бонус",
@@ -1029,7 +1239,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/bak-bonus/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/bak-bonus-1.1.1/bak-bonus.ipa",
   "iconUrl": "icons/bak-bonus.png",
-  "searchTags": "bak_bonus"
+  "searchTags": "bak_bonus_shop",
+  "addedAt": "2026-09-29",
+  "category": "shop",
+  "categoryTitle": "Покупки и доставка"
  },
  {
   "name": "Бахетле",
@@ -1041,7 +1254,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/bakhetle/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/bakhetle-1.1.1/bakhetle.ipa",
   "iconUrl": "icons/bakhetle.png",
-  "searchTags": "bakhetle"
+  "searchTags": "bakhetle_shop",
+  "addedAt": "2026-10-08",
+  "category": "shop",
+  "categoryTitle": "Покупки и доставка"
  },
  {
   "name": "Без наличных",
@@ -1053,7 +1269,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/bez-nalichnykh/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/bez-nalichnykh-3.3.72/bez-nalichnykh.ipa",
   "iconUrl": "icons/bez-nalichnykh.png",
-  "searchTags": "bez_nalichnykh"
+  "searchTags": "bez_nalichnykh_banks",
+  "addedAt": "2026-09-29",
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "Вкусняшка",
@@ -1065,7 +1284,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/vkusnyashka/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/vkusnyashka-1.0.4/vkusnyashka.ipa",
   "iconUrl": "icons/vkusnyashka.png",
-  "searchTags": "vkusnyashka"
+  "searchTags": "vkusnyashka_shop",
+  "addedAt": "2026-12-01",
+  "category": "shop",
+  "categoryTitle": "Покупки и доставка"
  },
  {
   "name": "Во дворе",
@@ -1077,7 +1299,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/vo-dvore/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/vo-dvore-1.0.5/vo-dvore.ipa",
   "iconUrl": "icons/vo-dvore.png",
-  "searchTags": "vo_dvore"
+  "searchTags": "vo_dvore_social",
+  "addedAt": "2026-12-01",
+  "category": "social",
+  "categoryTitle": "Соцсети и мессенджеры"
  },
  {
   "name": "До вершины",
@@ -1089,7 +1314,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/do-vershiny/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/do-vershiny-5.6.0/do-vershiny.ipa",
   "iconUrl": "icons/do-vershiny.png",
-  "searchTags": "do_vershiny"
+  "searchTags": "do_vershiny_games",
+  "addedAt": "2026-09-29",
+  "category": "games",
+  "categoryTitle": "Игры"
  },
  {
   "name": "Дом йоги",
@@ -1101,7 +1329,25 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/dom-yogi/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/dom-yogi-10.0.0/dom-yogi.ipa",
   "iconUrl": "icons/dom-yogi.png",
-  "searchTags": "dom_yogi"
+  "searchTags": "dom_yogi_health",
+  "addedAt": "2026-09-29",
+  "category": "health",
+  "categoryTitle": "Здоровье и спорт"
+ },
+ {
+  "name": "Дом.ру (Мой NTS)",
+  "version": "2.2.0",
+  "slug": "moy-nts",
+  "bundleId": "mapi.nts.su.mobile.app",
+  "size": 148520009,
+  "sizeFormatted": "141.6 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/moy-nts/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/moy-nts-2.2.0/moy-nts.ipa",
+  "iconUrl": "icons/moy-nts.png",
+  "searchTags": "moy_nts_tools",
+  "addedAt": "2026-12-01",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "Здоровье",
@@ -1113,7 +1359,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/zdorove/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/zdorove-3.13.2/zdorove.ipa",
   "iconUrl": "icons/zdorove.png",
-  "searchTags": "zdorove"
+  "searchTags": "zdorove_health",
+  "addedAt": "2026-09-29",
+  "category": "health",
+  "categoryTitle": "Здоровье и спорт"
  },
  {
   "name": "Календарь: Умный Помощник",
@@ -1125,7 +1374,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/kalendar-umnyy-pomoshchnik/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/kalendar-umnyy-pomoshchnik-1.4.1/kalendar-umnyy-pomoshchnik.ipa",
   "iconUrl": "icons/kalendar-umnyy-pomoshchnik.png",
-  "searchTags": "kalendar_umnyy_pomoshchnik"
+  "searchTags": "kalendar_umnyy_pomoshchnik_tools",
+  "addedAt": "2026-10-08",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "Карта Жителя",
@@ -1137,7 +1389,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/karta-zhitelya/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/karta-zhitelya-2.7.0/karta-zhitelya.ipa",
   "iconUrl": "icons/karta-zhitelya.png",
-  "searchTags": "karta_zhitelya"
+  "searchTags": "karta_zhitelya_tools",
+  "addedAt": "2026-10-08",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "Кинодом",
@@ -1149,7 +1404,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/kinodom/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/kinodom-1.0.5/kinodom.ipa",
   "iconUrl": "icons/kinodom.png",
-  "searchTags": "kinodom"
+  "searchTags": "kinodom_video",
+  "addedAt": "2026-12-01",
+  "category": "video",
+  "categoryTitle": "Кино и видео"
  },
  {
   "name": "Легко",
@@ -1161,7 +1419,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/legko/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/legko-6.89.0/legko.ipa",
   "iconUrl": "icons/legko.png",
-  "searchTags": "legko"
+  "searchTags": "legko_tools",
+  "addedAt": "2026-09-29",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "ЛУКОЙЛ",
@@ -1173,7 +1434,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/lukoyl/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/lukoyl-4.11.0/lukoyl.ipa",
   "iconUrl": "icons/lukoyl.png",
-  "searchTags": "lukoyl"
+  "searchTags": "lukoyl_auto",
+  "addedAt": "2026-10-08",
+  "category": "auto",
+  "categoryTitle": "Транспорт и авто"
  },
  {
   "name": "Луна",
@@ -1185,7 +1449,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/luna/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/luna-6.7.3/luna.ipa",
   "iconUrl": "icons/luna.png",
-  "searchTags": "luna"
+  "searchTags": "luna_vpn",
+  "addedAt": "2026-10-08",
+  "category": "vpn",
+  "categoryTitle": "VPN и доступ"
  },
  {
   "name": "Лучше Онлайн",
@@ -1197,7 +1464,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/luchshe-onlayn/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/luchshe-onlayn-1.0.0/luchshe-onlayn.ipa",
   "iconUrl": "icons/luchshe-onlayn.png",
-  "searchTags": "luchshe_onlayn"
+  "searchTags": "luchshe_onlayn_tools",
+  "addedAt": "2026-11-10",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "Любовь и гуси",
@@ -1209,7 +1479,25 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/lyubov-i-gusi/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/lyubov-i-gusi-2026.09.20/lyubov-i-gusi.ipa",
   "iconUrl": "icons/lyubov-i-gusi.png",
-  "searchTags": "lyubov_i_gusi"
+  "searchTags": "lyubov_i_gusi_games",
+  "addedAt": "2026-10-08",
+  "category": "games",
+  "categoryTitle": "Игры"
+ },
+ {
+  "name": "Металлинвестбанк (АВК Гид)",
+  "version": "6.24.0",
+  "slug": "avk-gid",
+  "bundleId": "com.avkgrupp.gid",
+  "size": 116832232,
+  "sizeFormatted": "111.4 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/avk-gid/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/avk-gid-6.24.0/avk-gid.ipa",
+  "iconUrl": "icons/avk-gid.png",
+  "searchTags": "avk_gid_banks",
+  "addedAt": "2026-12-01",
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "Мобио",
@@ -1221,19 +1509,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/mobio/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/mobio-1.0.2/mobio.ipa",
   "iconUrl": "icons/mobio.png",
-  "searchTags": "mobio"
- },
- {
-  "name": "Мой NTS",
-  "version": "2.2.0",
-  "slug": "moy-nts",
-  "bundleId": "mapi.nts.su.mobile.app",
-  "size": 148520009,
-  "sizeFormatted": "141.6 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/moy-nts/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/moy-nts-2.2.0/moy-nts.ipa",
-  "iconUrl": "icons/moy-nts.png",
-  "searchTags": "moy_nts"
+  "searchTags": "mobio_tools",
+  "addedAt": "2026-09-29",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "МТС Инвестиции",
@@ -1245,7 +1524,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/mts-investitsii/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/mts-investitsii-4.77.0/mts-investitsii.ipa",
   "iconUrl": "icons/mts-investitsii.png",
-  "searchTags": "mts_investitsii"
+  "searchTags": "mts_investitsii_banks",
+  "addedAt": "2026-10-08",
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "Новикомбанк (LogistIn)",
@@ -1257,7 +1539,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/novikombank-logistin/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/novikombank-logistin-5.9.4/novikombank-logistin.ipa",
   "iconUrl": "icons/novikombank-logistin.png",
-  "searchTags": "novikombank_logistin"
+  "searchTags": "novikombank_logistin_banks",
+  "addedAt": "2026-12-01",
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "Почта Mail.ru",
@@ -1269,7 +1554,40 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/pochta-mail-ru/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/pochta-mail-ru-15.92.0/pochta-mail-ru.ipa",
   "iconUrl": "icons/pochta-mail-ru.png",
-  "searchTags": "pochta_mail_ru"
+  "searchTags": "pochta_mail_ru_tools",
+  "addedAt": "2026-09-28",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
+ },
+ {
+  "name": "Сбер Умный дом (Bulutuy)",
+  "version": "26.10.1001",
+  "slug": "bulutuy",
+  "bundleId": "kz.ios.umniydom",
+  "size": 151267750,
+  "sizeFormatted": "144.3 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/bulutuy/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/bulutuy-26.10.1001/bulutuy.ipa",
+  "iconUrl": "icons/bulutuy.png",
+  "searchTags": "bulutuy_tools",
+  "addedAt": "2026-12-01",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
+ },
+ {
+  "name": "СберЗвук (My Flow)",
+  "version": "1.2",
+  "slug": "my-flow",
+  "bundleId": "com.getmyflowapp.myflow",
+  "size": 26330634,
+  "sizeFormatted": "25.1 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/my-flow/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/my-flow-1.2/my-flow.ipa",
+  "iconUrl": "icons/my-flow.png",
+  "searchTags": "my_flow_music",
+  "addedAt": "2026-12-01",
+  "category": "music",
+  "categoryTitle": "Музыка и аудио"
  },
  {
   "name": "Сириус",
@@ -1281,7 +1599,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/sirius/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/sirius-2.0.1/sirius.ipa",
   "iconUrl": "icons/sirius.png",
-  "searchTags": "sirius"
+  "searchTags": "sirius_tools",
+  "addedAt": "2026-09-29",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "Сияние",
@@ -1293,7 +1614,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/siyanie/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/siyanie-4.3.0/siyanie.ipa",
   "iconUrl": "icons/siyanie.png",
-  "searchTags": "siyanie"
+  "searchTags": "siyanie_tools",
+  "addedAt": "2026-09-28",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  },
  {
   "name": "Стрелка Поехали",
@@ -1305,10 +1629,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/strelka-poekhali/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/strelka-poekhali-26.9.18/strelka-poekhali.ipa",
   "iconUrl": "icons/strelka-poekhali.png",
-  "searchTags": "strelka_poekhali"
+  "searchTags": "strelka_poekhali_auto",
+  "addedAt": "2026-11-10",
+  "category": "auto",
+  "categoryTitle": "Транспорт и авто"
  },
  {
-  "name": "Тинькофф",
+  "name": "Т-Банк (Тинькофф)",
   "version": "6.13.5",
   "slug": "tinkoff",
   "bundleId": "ru.tcsbank.mobileclient",
@@ -1317,7 +1644,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/tinkoff/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/tinkoff-6.13.5/tinkoff.ipa",
   "iconUrl": "icons/tinkoff.png",
-  "searchTags": "tinkoff"
+  "searchTags": "tinkoff_banks",
+  "addedAt": "2026-10-08",
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "Учим слова",
@@ -1329,7 +1659,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/uchim-slova/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/uchim-slova-1.02/uchim-slova.ipa",
   "iconUrl": "icons/uchim-slova.png",
-  "searchTags": "uchim_slova"
+  "searchTags": "uchim_slova_edu",
+  "addedAt": "2026-09-29",
+  "category": "edu",
+  "categoryTitle": "Образование и книги"
  },
  {
   "name": "Учим слова",
@@ -1341,7 +1674,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/uchim-slova-main/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/uchim-slova-main-1.07/uchim-slova-main.ipa",
   "iconUrl": "icons/uchim-slova-main.png",
-  "searchTags": "uchim_slova_main"
+  "searchTags": "uchim_slova_main_edu",
+  "addedAt": "2026-12-01",
+  "category": "edu",
+  "categoryTitle": "Образование и книги"
  },
  {
   "name": "ЮMoney",
@@ -1353,7 +1689,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/yumoney/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/yumoney-11.12.0/yumoney.ipa",
   "iconUrl": "icons/yumoney.png",
-  "searchTags": "yumoney"
+  "searchTags": "yumoney_banks",
+  "addedAt": "2026-09-29",
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "ЮMoney",
@@ -1365,7 +1704,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/yumoney-oney/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/yumoney-oney-11.12.0/yumoney-oney.ipa",
   "iconUrl": "icons/yumoney-oney.png",
-  "searchTags": "yumoney_oney"
+  "searchTags": "yumoney_oney_banks",
+  "addedAt": "2026-10-08",
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "Юла",
@@ -1377,7 +1719,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/yula/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/yula-6.0/yula.ipa",
   "iconUrl": "icons/yula.png",
-  "searchTags": "yula"
+  "searchTags": "yula_shop",
+  "addedAt": "2026-09-29",
+  "category": "shop",
+  "categoryTitle": "Покупки и доставка"
  },
  {
   "name": "Яндекс Банк",
@@ -1389,7 +1734,10 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/yandeks-bank/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/yandeks-bank-0.234.4/yandeks-bank.ipa",
   "iconUrl": "icons/yandeks-bank.png",
-  "searchTags": "yandeks_bank"
+  "searchTags": "yandeks_bank_banks",
+  "addedAt": "2026-09-28",
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "Яндекс Сим",
@@ -1401,6 +1749,9 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/yandeks-sim/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/yandeks-sim-1.7.0/yandeks-sim.ipa",
   "iconUrl": "icons/yandeks-sim.png",
-  "searchTags": "yandeks_sim"
+  "searchTags": "yandeks_sim_tools",
+  "addedAt": "2026-09-29",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты"
  }
 ]
