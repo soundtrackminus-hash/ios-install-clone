@@ -75,7 +75,7 @@
   "categoryTitle": "Игры"
  },
  {
-  "name": "ATOY",
+  "name": "Йота",
   "version": "13.95",
   "slug": "atoy",
   "bundleId": "ru.atoy.selfcare",
@@ -1335,7 +1335,7 @@
   "categoryTitle": "Здоровье и спорт"
  },
  {
-  "name": "Дом.ру (Мой NTS)",
+  "name": "Дом.ру",
   "version": "2.2.0",
   "slug": "moy-nts",
   "bundleId": "mapi.nts.su.mobile.app",
@@ -1485,7 +1485,7 @@
   "categoryTitle": "Игры"
  },
  {
-  "name": "Металлинвестбанк (АВК Гид)",
+  "name": "Металлинвестбанк",
   "version": "6.24.0",
   "slug": "avk-gid",
   "bundleId": "com.avkgrupp.gid",
@@ -1530,7 +1530,7 @@
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "Новикомбанк (LogistIn)",
+  "name": "Новикомбанк",
   "version": "5.9.4",
   "slug": "novikombank-logistin",
   "bundleId": "com.aryana.allen.logistin",
@@ -1560,7 +1560,7 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "Сбер Умный дом (Bulutuy)",
+  "name": "Сбер Умный дом",
   "version": "26.10.1001",
   "slug": "bulutuy",
   "bundleId": "kz.ios.umniydom",
@@ -1575,7 +1575,7 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "СберЗвук (My Flow)",
+  "name": "СберЗвук",
   "version": "1.2",
   "slug": "my-flow",
   "bundleId": "com.getmyflowapp.myflow",
@@ -1635,7 +1635,7 @@
   "categoryTitle": "Транспорт и авто"
  },
  {
-  "name": "Т-Банк (Тинькофф)",
+  "name": "Т-Банк",
   "version": "6.13.5",
   "slug": "tinkoff",
   "bundleId": "ru.tcsbank.mobileclient",

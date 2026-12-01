@@ -11,21 +11,20 @@
 <body>
 <header class="header">
   <h1>Приложения для iPhone</h1>
-  <p class="header__note">Выбери приложение и нажми «Скачать и установить». Ссылка живёт 10 минут.</p>
+  <p class="header__note">Выбери приложение и нажми «Скачать». Ссылка живёт 10 минут.</p>
 </header>
 
 <div class="toolbar">
   <input id="search" type="search" placeholder="Поиск приложения..." autocomplete="off">
   <select id="sort" aria-label="Сортировка">
-    <option value="default">По разделам</option>
+    <option value="default">По алфавиту</option>
+    <option value="recent5">Последние 5</option>
     <option value="new">Сначала новые</option>
     <option value="name-asc">Имя (А–Я)</option>
     <option value="size-desc">Размер ↓</option>
     <option value="size-asc">Размер ↑</option>
   </select>
 </div>
-
-<nav id="chips" class="chips" aria-label="Разделы"></nav>
 
 <main id="apps-container"></main>
 <footer class="footer"><span><span id="shown-count"></span> из <span id="total-count"></span></span></footer>

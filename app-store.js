@@ -2,26 +2,11 @@
   'use strict';
 
   var container = document.getElementById('apps-container');
-  var chipsEl = document.getElementById('chips');
-  var APPS = [];
-  var RECENT_DAYS = 30;
+  var GROUPS = [];
   var NEW_DAYS = 7;
+  var RECENT_N = 5;
 
-  var CATS = [
-    ['banks', '\u{1F3E6}', 'Банки и финансы'],
-    ['social', '\u{1F4AC}', 'Соцсети и мессенджеры'],
-    ['video', '\u{1F3AC}', 'Кино и видео'],
-    ['music', '\u{1F3B5}', 'Музыка и аудио'],
-    ['shop', '\u{1F6D2}', 'Покупки и доставка'],
-    ['auto', '\u{1F697}', 'Транспорт и авто'],
-    ['games', '\u{1F3AE}', 'Игры'],
-    ['vpn', '\u{1F6E1}', 'VPN и доступ'],
-    ['edu', '\u{1F4DA}', 'Образование и книги'],
-    ['health', '\u{1F9D8}', 'Здоровье и спорт'],
-    ['tools', '\u{1F9F0}', 'Сервисы и утилиты']
-  ];
-
-  var state = { q: '', cat: 'all', sort: 'default' };
+  var state = { q: '', sort: 'default' };
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -51,113 +36,139 @@
     });
   }
 
-  function cardHtml(app) {
-    var slug = encodeURIComponent(app.slug);
-    var isNew = daysAgo(app.addedAt) <= NEW_DAYS;
+  // «Сбер Умный дом (Bulutuy)» -> «Сбер Умный дом»
+  function normName(n) {
+    return String(n == null ? '' : n).replace(/\s*\([^)]*\)\s*$/, '').trim();
+  }
+
+  // Сравнение версий: 8.30.1 > 2.2.13, 26.17.3 > 1.3
+  function cmpVer(a, b) {
+    var pa = String(a == null ? '' : a).split(/[.\-_+]/);
+    var pb = String(b == null ? '' : b).split(/[.\-_+]/);
+    var n = Math.max(pa.length, pb.length);
+    for (var i = 0; i < n; i++) {
+      var x = pa[i] || '0', y = pb[i] || '0';
+      var nx = parseInt(x, 10), ny = parseInt(y, 10);
+      if (!isNaN(nx) && !isNaN(ny)) {
+        if (nx !== ny) return nx - ny;
+      } else {
+        var s = String(x).localeCompare(String(y));
+        if (s) return s;
+      }
+    }
+    return 0;
+  }
+
+  // Склеиваем одноимённые приложения в одну карточку с выбором версии.
+  function buildGroups(list) {
+    var map = {}, groups = [];
+    list.forEach(function (a) {
+      var nm = normName(a.name);
+      var key = nm.toLowerCase();
+      if (!map[key]) { map[key] = { name: nm, versions: [] }; groups.push(map[key]); }
+      map[key].versions.push(a);
+    });
+    groups.forEach(function (g, i) {
+      g.id = i;
+      g.versions.sort(function (a, b) {
+        return cmpVer(b.version, a.version) ||
+          String(b.addedAt || '').localeCompare(String(a.addedAt || ''));
+      });
+      g.primary = g.versions[0];          // последняя версия — по умолчанию
+      g.latest = g.versions.reduce(function (m, v) {
+        var d = String(v.addedAt || '');
+        return d > m ? d : m;
+      }, '');
+      g.maxSize = g.versions.reduce(function (m, v) { return Math.max(m, v.size || 0); }, 0);
+      g.tags = g.versions.map(function (v) {
+        return [v.name, v.searchTags, v.categoryTitle].join(' ');
+      }).join(' ').toLowerCase();
+    });
+    return groups;
+  }
+
+  function cardHtml(g) {
+    var p = g.primary;
+    var multi = g.versions.length > 1;
+    var isNew = daysAgo(g.latest) <= NEW_DAYS;
+    var ver = multi
+      ? '<select class="app-card__ver" data-ver="' + g.id + '" aria-label="Версия приложения">' +
+          g.versions.map(function (v, i) {
+            return '<option value="' + i + '">v' + esc(v.version || '?') + ' · ' + esc(v.sizeFormatted || '') + '</option>';
+          }).join('') +
+        '</select>'
+      : '<div class="app-card__meta">v' + esc(p.version || '?') + ' · ' + esc(p.sizeFormatted || '') + '</div>';
+
     return '' +
       '<article class="app-card">' +
         (isNew ? '<span class="app-card__badge">Новое</span>' : '') +
         '<div class="app-card__head">' +
-          '<span class="app-card__icon"><img src="' + esc(app.iconUrl) + '" alt="" loading="lazy"></span>' +
+          '<span class="app-card__icon"><img src="' + esc(p.iconUrl) + '" alt="" loading="lazy"></span>' +
           '<div class="app-card__info">' +
-            '<div class="app-card__name" title="' + esc(app.name) + '">' + esc(app.name) + '</div>' +
-            '<div class="app-card__meta">v' + esc(app.version || '?') + ' · ' + esc(app.sizeFormatted || '') + '</div>' +
+            '<div class="app-card__name" title="' + esc(g.name) + '">' + esc(g.name) + '</div>' +
+            ver +
           '</div>' +
         '</div>' +
         '<div class="app-card__actions">' +
-          '<button class="btn btn-install" data-go="' + slug + '">Скачать и установить</button>' +
-          '<div class="btn-row">' +
-            '<button class="btn btn-ghost" data-copy="' + slug + '" data-label="Скопировать ссылку">Скопировать ссылку</button>' +
-            '<button class="btn btn-ghost" data-qr="' + slug + '" data-qrname="' + esc(app.name) + '">QR-код</button>' +
-          '</div>' +
+          '<button class="btn btn-install" data-go="' + g.id + '">Скачать</button>' +
+          '<button class="btn btn-ghost btn-mini" data-copy="' + g.id + '" title="Скопировать ссылку">Ссылка</button>' +
+          '<button class="btn btn-ghost btn-mini" data-qr="' + g.id + '" title="QR-код">QR</button>' +
         '</div>' +
       '</article>';
   }
 
-  function matches(a) {
-    if (state.cat === 'recent' && daysAgo(a.addedAt) > RECENT_DAYS) return false;
-    if (state.cat !== 'all' && state.cat !== 'recent' && a.category !== state.cat) return false;
+  // Какая версия выбрана в карточке
+  function chosen(g) {
+    var sel = container.querySelector('[data-ver="' + g.id + '"]');
+    var i = sel ? parseInt(sel.value, 10) : 0;
+    if (isNaN(i)) i = 0;
+    return g.versions[i] || g.primary;
+  }
+
+  function matches(g) {
     var q = state.q;
     if (!q) return true;
-    return (a.name || '').toLowerCase().indexOf(q) !== -1 ||
-           (a.searchTags || '').toLowerCase().indexOf(q) !== -1 ||
-           (a.categoryTitle || '').toLowerCase().indexOf(q) !== -1;
+    return g.name.toLowerCase().indexOf(q) !== -1 || g.tags.indexOf(q) !== -1;
   }
 
   function sortList(list) {
-    if (state.sort === 'new') {
-      list.sort(function (a, b) { return String(b.addedAt || '').localeCompare(String(a.addedAt || '')) ||
-                                        (a.name || '').localeCompare(b.name || '', 'ru'); });
-    } else if (state.sort === 'name-asc') {
-      list.sort(function (a, b) { return (a.name || '').localeCompare(b.name || '', 'ru'); });
+    if (state.sort === 'recent5' || state.sort === 'new') {
+      list.sort(function (a, b) {
+        return String(b.latest).localeCompare(String(a.latest)) || a.name.localeCompare(b.name, 'ru');
+      });
     } else if (state.sort === 'size-desc') {
-      list.sort(function (a, b) { return (b.size || 0) - (a.size || 0); });
+      list.sort(function (a, b) { return b.maxSize - a.maxSize; });
     } else if (state.sort === 'size-asc') {
-      list.sort(function (a, b) { return (a.size || 0) - (b.size || 0); });
+      list.sort(function (a, b) { return a.maxSize - b.maxSize; });
+    } else {
+      list.sort(function (a, b) { return a.name.localeCompare(b.name, 'ru'); });
     }
+    if (state.sort === 'recent5') return list.slice(0, RECENT_N);
     return list;
   }
 
-  function renderChips() {
-    var parts = [];
-    parts.push('<button class="chip' + (state.cat === 'all' ? ' is-active' : '') + '" data-cat="all">Все' +
-      '<span class="chip__count">' + APPS.length + '</span></button>');
-    var recentCount = APPS.filter(function (a) { return daysAgo(a.addedAt) <= RECENT_DAYS; }).length;
-    parts.push('<button class="chip' + (state.cat === 'recent' ? ' is-active' : '') + '" data-cat="recent">\u2728 Недавние' +
-      '<span class="chip__count">' + recentCount + '</span></button>');
-    CATS.forEach(function (c) {
-      var n = APPS.filter(function (a) { return a.category === c[0]; }).length;
-      if (!n) return;
-      parts.push('<button class="chip' + (state.cat === c[0] ? ' is-active' : '') + '" data-cat="' + c[0] + '">' +
-        c[1] + ' ' + esc(c[2]) + '<span class="chip__count">' + n + '</span></button>');
-    });
-    chipsEl.innerHTML = parts.join('');
-    chipsEl.querySelectorAll('[data-cat]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        state.cat = btn.getAttribute('data-cat');
-        renderChips();
-        render();
-      });
-    });
-  }
-
   function render() {
-    var list = sortList(APPS.filter(matches));
-    var html = '';
-
-    if (!list.length) {
-      html = '<div class="empty">Ничего не нашлось. Попробуй другой запрос или раздел.</div>';
-    } else if (state.cat === 'all' && !state.q && state.sort === 'default') {
-      // сгруппировать по разделам
-      var byCat = {};
-      list.forEach(function (a) { (byCat[a.category] = byCat[a.category] || []).push(a); });
-      CATS.forEach(function (c) {
-        var group = byCat[c[0]];
-        if (!group || !group.length) return;
-        html += '<section class="section">' +
-          '<h2 class="section__title"><span>' + c[1] + ' ' + esc(c[2]) + '</span>' +
-          '<span class="section__count">' + group.length + '</span></h2>' +
-          '<div class="apps">' + group.map(cardHtml).join('') + '</div></section>';
-      });
-    } else {
-      html = '<div class="apps">' + list.map(cardHtml).join('') + '</div>';
-    }
+    var list = sortList(GROUPS.filter(matches));
+    var html = list.length
+      ? '<div class="apps">' + list.map(cardHtml).join('') + '</div>'
+      : '<div class="empty">Ничего не нашлось. Попробуй другой запрос.</div>';
 
     container.innerHTML = html;
     document.getElementById('shown-count').textContent = list.length;
-    document.getElementById('total-count').textContent = APPS.length;
+    document.getElementById('total-count').textContent = GROUPS.length;
     mount();
   }
 
   function mount() {
     container.querySelectorAll('[data-go]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var slug = decodeURIComponent(btn.getAttribute('data-go'));
+        var g = GROUPS[+btn.getAttribute('data-go')];
+        var v = chosen(g);
         if (!workerBase()) { btn.textContent = 'Сервер не настроен'; return; }
         var old = btn.textContent;
-        btn.textContent = 'Готовим ссылку...';
+        btn.textContent = 'Готовим...';
         btn.disabled = true;
-        mintLink(slug).then(function (r) {
+        mintLink(v.slug).then(function (r) {
           window.location.href = r.url;
         }).catch(function (err) {
           btn.textContent = 'Ошибка: ' + err.message;
@@ -170,14 +181,15 @@
     container.querySelectorAll('[data-copy]').forEach(function (btn) {
       btn.addEventListener('click', function (e) {
         e.preventDefault();
-        var slug = decodeURIComponent(btn.getAttribute('data-copy'));
-        var label = btn.getAttribute('data-label');
-        if (!workerBase()) { btn.textContent = 'Сервер не настроен'; return; }
-        btn.textContent = 'Готовим ссылку...';
-        mintLink(slug).then(function (r) {
+        var g = GROUPS[+btn.getAttribute('data-copy')];
+        var v = chosen(g);
+        var label = 'Ссылка';
+        if (!workerBase()) { btn.textContent = 'Нет сервера'; return; }
+        btn.textContent = '...';
+        mintLink(v.slug).then(function (r) {
           copyText(r.url, btn, label);
         }).catch(function (err) {
-          btn.textContent = 'Ошибка: ' + err.message;
+          btn.textContent = 'Ошибка';
           setTimeout(function () { btn.textContent = label; }, 2500);
         });
       });
@@ -185,7 +197,10 @@
 
     container.querySelectorAll('[data-qr]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        showQr(btn.getAttribute('data-qr'), btn.getAttribute('data-qrname'));
+        var g = GROUPS[+btn.getAttribute('data-qr')];
+        var v = chosen(g);
+        var name = g.name + (g.versions.length > 1 ? ' v' + v.version : '');
+        showQr(v.slug, name);
       });
     });
   }
@@ -215,7 +230,7 @@
 
   function flash(btn, label) {
     btn.classList.add('copied');
-    btn.textContent = '✓ Скопировано';
+    btn.textContent = '✓';
     setTimeout(function () { btn.classList.remove('copied'); btn.textContent = label; }, 1600);
   }
 
@@ -255,8 +270,7 @@
   });
 
   fetch(window.CATALOG_URL || 'catalog.json').then(function (r) { return r.json(); }).then(function (list) {
-    APPS = Array.isArray(list) ? list : [];
-    renderChips();
+    GROUPS = buildGroups(Array.isArray(list) ? list : []);
     render();
   }).catch(function () {
     container.innerHTML = '<div class="empty">Не удалось загрузить каталог.</div>';
