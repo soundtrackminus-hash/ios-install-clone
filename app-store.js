@@ -75,6 +75,7 @@
           String(b.addedAt || '').localeCompare(String(a.addedAt || ''));
       });
       g.primary = g.versions[0];          // последняя версия — по умолчанию
+      g.sel = 0;
       g.latest = g.versions.reduce(function (m, v) {
         var d = String(v.addedAt || '');
         return d > m ? d : m;
@@ -87,16 +88,19 @@
     return groups;
   }
 
+  function verButtonHtml(g) {
+    var v = g.versions[g.sel || 0];
+    return 'v' + esc(v.version || '?') + ' · ' + esc(v.sizeFormatted || '') +
+      '<span class="app-card__ver-arrow">\u25BE</span>';
+  }
+
   function cardHtml(g) {
-    var p = g.primary;
+    var p = g.versions[g.sel || 0];
     var multi = g.versions.length > 1;
     var isNew = daysAgo(g.latest) <= NEW_DAYS;
     var ver = multi
-      ? '<select class="app-card__ver" data-ver="' + g.id + '" aria-label="Версия приложения">' +
-          g.versions.map(function (v, i) {
-            return '<option value="' + i + '">v' + esc(v.version || '?') + ' · ' + esc(v.sizeFormatted || '') + '</option>';
-          }).join('') +
-        '</select>'
+      ? '<button type="button" class="app-card__ver" data-ver="' + g.id + '" aria-label="Выбрать версию">' +
+          verButtonHtml(g) + '</button>'
       : '<div class="app-card__meta">v' + esc(p.version || '?') + ' · ' + esc(p.sizeFormatted || '') + '</div>';
 
     return '' +
@@ -119,10 +123,7 @@
 
   // Какая версия выбрана в карточке
   function chosen(g) {
-    var sel = container.querySelector('[data-ver="' + g.id + '"]');
-    var i = sel ? parseInt(sel.value, 10) : 0;
-    if (isNaN(i)) i = 0;
-    return g.versions[i] || g.primary;
+    return g.versions[g.sel || 0] || g.primary;
   }
 
   function matches(g) {
@@ -188,7 +189,7 @@
         btn.textContent = '...';
         mintLink(v.slug).then(function (r) {
           copyText(r.url, btn, label);
-        }).catch(function (err) {
+        }).catch(function () {
           btn.textContent = 'Ошибка';
           setTimeout(function () { btn.textContent = label; }, 2500);
         });
@@ -203,8 +204,74 @@
         showQr(v.slug, name);
       });
     });
+
+    container.querySelectorAll('[data-ver]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openVerSheet(GROUPS[+btn.getAttribute('data-ver')]);
+      });
+    });
   }
 
+  /* ---------- окно выбора версии ---------- */
+  function openVerSheet(g) {
+    var modal = document.getElementById('ver-modal');
+    var list = document.getElementById('ver-list');
+    document.getElementById('ver-title').textContent = g.name;
+    document.getElementById('ver-sub').textContent = g.versions.length + ' ' +
+      plural(g.versions.length, 'версия', 'версии', 'версий');
+
+    list.innerHTML = g.versions.map(function (v, i) {
+      var active = (i === (g.sel || 0));
+      return '<button type="button" class="ver-item' + (active ? ' is-active' : '') + '" data-i="' + i + '">' +
+        '<span class="ver-item__icon"><img src="' + esc(v.iconUrl) + '" alt="" loading="lazy"></span>' +
+        '<span class="ver-item__body">' +
+          '<span class="ver-item__name">' + esc(normName(v.name)) + ' <b>v' + esc(v.version || '?') + '</b></span>' +
+          '<span class="ver-item__meta">' + esc(v.sizeFormatted || '') +
+            ' · добавлено ' + esc(formatDate(v.addedAt)) + '</span>' +
+        '</span>' +
+        '<span class="ver-item__check">' + (active ? '\u2713' : '') + '</span>' +
+      '</button>';
+    }).join('');
+
+    list.querySelectorAll('[data-i]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        g.sel = parseInt(btn.getAttribute('data-i'), 10) || 0;
+        closeVerSheet();
+        updateVerButton(g);
+      });
+    });
+
+    modal.classList.remove('hidden');
+    document.body.classList.add('no-scroll');
+    document.getElementById('ver-close').onclick = closeVerSheet;
+    modal.onclick = function (e) { if (e.target === modal) closeVerSheet(); };
+  }
+
+  function closeVerSheet() {
+    document.getElementById('ver-modal').classList.add('hidden');
+    document.body.classList.remove('no-scroll');
+  }
+
+  function updateVerButton(g) {
+    var btn = container.querySelector('[data-ver="' + g.id + '"]');
+    if (btn) btn.innerHTML = verButtonHtml(g);
+  }
+
+  function plural(n, one, few, many) {
+    var m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return one;
+    if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return few;
+    return many;
+  }
+
+  function formatDate(iso) {
+    if (!iso) return '—';
+    var p = String(iso).split('-');
+    if (p.length !== 3) return iso;
+    return p[2] + '.' + p[1] + '.' + p[0];
+  }
+
+  /* ---------- ссылки и QR ---------- */
   function copyText(url, btn, label) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(function () {

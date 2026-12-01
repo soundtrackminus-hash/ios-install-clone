@@ -249,27 +249,28 @@ body::after {
   font-variant-numeric: tabular-nums;
 }
 
-/* выбор версии — выглядит как ссылка с галочкой */
+/* кнопка выбора версии */
 .app-card__ver {
   margin-top: 2px;
-  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   max-width: 100%;
   font: inherit;
   font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
-  background-color: transparent;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='6'><path d='M0 0l4.5 6L9 0z' fill='%230a7cff'/></svg>");
-  background-repeat: no-repeat;
-  background-position: right 1px center;
-  border: 0;
-  border-radius: 6px;
-  padding: 1px 14px 1px 0;
-  -webkit-appearance: none;
-  appearance: none;
+  background: rgba(10, 124, 255, 0.08);
+  border: 1px solid rgba(10, 124, 255, 0.22);
+  border-radius: 7px;
+  padding: 2px 6px;
   cursor: pointer;
-  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
+.app-card__ver:hover { background: rgba(10, 124, 255, 0.14); }
+.app-card__ver-arrow { font-size: 0.6rem; opacity: 0.85; }
 
 .app-card__badge {
   position: absolute;
@@ -412,4 +413,100 @@ body::after {
   .apps { grid-template-columns: 1fr; gap: 8px; }
   .app-card { padding: 10px; }
   .app-card__badge { top: 7px; right: 7px; }
+}
+
+/* ---------- окно выбора версии ---------- */
+.ver-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(8, 12, 22, 0.42);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.ver-modal.hidden { display: none; }
+
+.ver-sheet {
+  width: min(420px, 100%);
+  max-height: min(78vh, 620px);
+  overflow: auto;
+  padding: 16px;
+  border-radius: 24px;
+  color: var(--text);
+  background: var(--glass-strong);
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(180%);
+  backdrop-filter: blur(var(--blur)) saturate(180%);
+  animation: sheetIn 0.22s ease both;
+}
+@keyframes sheetIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+.ver-sheet__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.ver-sheet__head h3 { font-size: 1.02rem; letter-spacing: -0.01em; }
+.ver-sheet__sub { color: var(--muted); font-size: 0.76rem; margin-top: 2px; }
+.ver-sheet__close {
+  flex: 0 0 auto;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--stroke-soft);
+  background: var(--glass);
+  color: var(--text);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.ver-list { display: flex; flex-direction: column; gap: 6px; }
+
+.ver-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.ver-item:hover { background: rgba(10, 124, 255, 0.07); }
+.ver-item.is-active { background: rgba(10, 124, 255, 0.12); border-color: rgba(10, 124, 255, 0.35); }
+
+.ver-item__icon {
+  flex: 0 0 auto;
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--glass);
+  border: 1px solid var(--stroke-soft);
+}
+.ver-item__icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ver-item__body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.ver-item__name { font-size: 0.84rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ver-item__name b { font-weight: 700; color: var(--accent); }
+.ver-item__meta { font-size: 0.71rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ver-item__check { flex: 0 0 auto; width: 18px; text-align: center; color: var(--accent); font-weight: 700; }
+
+body.no-scroll { overflow: hidden; }
+
+@media (max-width: 560px) {
+  .ver-modal { align-items: end; padding: 0; }
+  .ver-sheet {
+    width: 100%;
+    max-height: 82vh;
+    border-radius: 22px 22px 0 0;
+    padding: 14px 12px calc(14px + env(safe-area-inset-bottom));
+  }
+  .ver-item { padding: 9px 8px; }
 }

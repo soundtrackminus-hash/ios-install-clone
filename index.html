@@ -29,6 +29,19 @@
 <main id="apps-container"></main>
 <footer class="footer"><span><span id="shown-count"></span> из <span id="total-count"></span></span></footer>
 
+<div id="ver-modal" class="ver-modal hidden">
+  <div class="ver-sheet" role="dialog" aria-modal="true" aria-labelledby="ver-title">
+    <div class="ver-sheet__head">
+      <div>
+        <h3 id="ver-title">Версии</h3>
+        <p class="ver-sheet__sub" id="ver-sub"></p>
+      </div>
+      <button class="ver-sheet__close" id="ver-close" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="ver-list" id="ver-list"></div>
+  </div>
+</div>
+
 <div id="qr-modal" class="qr-modal hidden">
   <div class="qr-modal__card">
     <h3 id="qr-title">QR-код</h3>
