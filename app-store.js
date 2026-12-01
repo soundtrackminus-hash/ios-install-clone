@@ -64,12 +64,23 @@
     var map = {}, groups = [];
     list.forEach(function (a) {
       var nm = normName(a.name);
-      var key = nm.toLowerCase();
-      if (!map[key]) { map[key] = { name: nm, versions: [] }; groups.push(map[key]); }
+      // ключ не зависит от пробелов/дефисов: «Альфа Банк» = «Альфа-Банк»
+      var key = nm.toLowerCase().replace(/[\s\-–—.,:;'"«»()\/]/g, '');
+      if (!map[key]) { map[key] = { name: nm, versions: [], names: {} }; groups.push(map[key]); }
       map[key].versions.push(a);
+      map[key].names[nm] = (map[key].names[nm] || 0) + 1;
     });
     groups.forEach(function (g, i) {
       g.id = i;
+      // имя карточки: самое частое, при равенстве — с большим числом заглавных (RUTUBE > Rutube)
+      var best = g.name, bestN = -1, bestUp = -1;
+      Object.keys(g.names).forEach(function (nm) {
+        var cnt = g.names[nm];
+        var up = (nm.match(/[A-ZА-ЯЁ]/g) || []).length;
+        if (cnt > bestN || (cnt === bestN && up > bestUp)) { best = nm; bestN = cnt; bestUp = up; }
+      });
+      g.name = best;
+      delete g.names;
       g.versions.sort(function (a, b) {
         return cmpVer(b.version, a.version) ||
           String(b.addedAt || '').localeCompare(String(a.addedAt || ''));

@@ -255,7 +255,7 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "FinNews",
+  "name": "ФинУслуги",
   "version": "4.17.0",
   "slug": "finnews",
   "bundleId": "org.news.finance.io",
@@ -270,7 +270,7 @@
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "FuelInTime",
+  "name": "Т-Банк Инвестиции",
   "version": "1.3",
   "slug": "fuelintime",
   "bundleId": "com.ivars.fueltime",
@@ -390,7 +390,7 @@
   "categoryTitle": "VPN и доступ"
  },
  {
-  "name": "iManager",
+  "name": "Ингосстрах",
   "version": "1.11",
   "slug": "imanager",
   "bundleId": "am.invest.imanager",
@@ -540,7 +540,7 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "Move Up",
+  "name": "Альфа Инвестиции",
   "version": "1.2",
   "slug": "move-up",
   "bundleId": "com.moveupwithai.app",
@@ -705,7 +705,7 @@
   "categoryTitle": "Игры"
  },
  {
-  "name": "PianoWave",
+  "name": "Премьер Кинотеатр",
   "version": "1.2.0",
   "slug": "pianowave",
   "bundleId": "com.pianowave.musicgame",
@@ -780,7 +780,7 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "RStudio",
+  "name": "Rutube Studio",
   "version": "1.0.2",
   "slug": "rstudio",
   "bundleId": "com.tech.rstudio",
@@ -810,7 +810,7 @@
   "categoryTitle": "Кино и видео"
  },
  {
-  "name": "SCB Notes",
+  "name": "Совкомбанк",
   "version": "1.1",
   "slug": "scb-notes",
   "bundleId": "org.mydiary",
@@ -840,7 +840,7 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "SlicingDices",
+  "name": "Rutube",
   "version": "1.2.1",
   "slug": "slicingdices",
   "bundleId": "com.slicingdice.game",
@@ -870,7 +870,7 @@
   "categoryTitle": "Образование и книги"
  },
  {
-  "name": "SpeakaBoo",
+  "name": "Сберкидс",
   "version": "2.1",
   "slug": "speakaboo",
   "bundleId": "app.speakaboo.com",
@@ -885,7 +885,7 @@
   "categoryTitle": "Образование и книги"
  },
  {
-  "name": "SplitActivities",
+  "name": "Альфа-Банк",
   "version": "28052025.3",
   "slug": "splitactivities",
   "bundleId": "com.splitactivities.app",
@@ -900,7 +900,7 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "SplitActivities",
+  "name": "Альфа-Банк",
   "version": "28052025.3",
   "slug": "splitactivities-sapp",
   "bundleId": "com.splitactivities.app",
@@ -1215,7 +1215,7 @@
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "Афина бюджет",
+  "name": "ПСБ Банк",
   "version": "1.7.2",
   "slug": "afina-byudzhet",
   "bundleId": "uz.svoybyudzhet",
@@ -1230,7 +1230,7 @@
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "Бак+Бонус",
+  "name": "Газпромнефть",
   "version": "1.1.1",
   "slug": "bak-bonus",
   "bundleId": "ru.bakbonus.appstarter",
@@ -1260,7 +1260,7 @@
   "categoryTitle": "Покупки и доставка"
  },
  {
-  "name": "Без наличных",
+  "name": "MTS Pay",
   "version": "3.3.72",
   "slug": "bez-nalichnykh",
   "bundleId": "ru.stream.pay",
@@ -1275,7 +1275,7 @@
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "Вкусняшка",
+  "name": "VK",
   "version": "1.0.4",
   "slug": "vkusnyashka",
   "bundleId": "com.hvosty.app",
@@ -1290,7 +1290,7 @@
   "categoryTitle": "Покупки и доставка"
  },
  {
-  "name": "Во дворе",
+  "name": "VK",
   "version": "1.0.5",
   "slug": "vo-dvore",
   "bundleId": "ru.dvor.app",
@@ -1305,7 +1305,7 @@
   "categoryTitle": "Соцсети и мессенджеры"
  },
  {
-  "name": "До вершины",
+  "name": "Газпромбанк",
   "version": "5.6.0",
   "slug": "do-vershiny",
   "bundleId": "ru.to.the.top.story.prod",
@@ -1320,7 +1320,7 @@
   "categoryTitle": "Игры"
  },
  {
-  "name": "Дом йоги",
+  "name": "МТС Банк",
   "version": "10.0.0",
   "slug": "dom-yogi",
   "bundleId": "yoga.appstore",
@@ -1350,7 +1350,7 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "Здоровье",
+  "name": "Согаз",
   "version": "3.13.2",
   "slug": "zdorove",
   "bundleId": "kz.origon.empapp",
@@ -1365,7 +1365,7 @@
   "categoryTitle": "Здоровье и спорт"
  },
  {
-  "name": "Календарь: Умный Помощник",
+  "name": "Рамблер и Сбердиск",
   "version": "1.4.1",
   "slug": "kalendar-umnyy-pomoshchnik",
   "bundleId": "com.sdisk.mcd",
@@ -1470,7 +1470,7 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "Любовь и гуси",
+  "name": "Россельхозбанк",
   "version": "2026.09.20",
   "slug": "lyubov-i-gusi",
   "bundleId": "com.loveapp.gooses",
