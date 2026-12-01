@@ -14,6 +14,15 @@
   <p class="header__note">Выбери приложение и нажми «Скачать». Ссылка живёт 10 минут.</p>
 </header>
 
+<nav class="tabs" id="tabs" role="tablist" aria-label="Разделы">
+  <button type="button" class="tab is-active" data-sec="apps" role="tab" aria-selected="true">
+    <span class="tab__label">Приложения</span><span class="tab__n" id="tab-n-apps"></span>
+  </button>
+  <button type="button" class="tab" data-sec="games" role="tab" aria-selected="false">
+    <span class="tab__label">Игры</span><span class="tab__n" id="tab-n-games"></span>
+  </button>
+</nav>
+
 <div class="toolbar">
   <input id="search" type="search" placeholder="Поиск приложения..." autocomplete="off">
   <select id="sort" aria-label="Сортировка">

@@ -140,6 +140,61 @@ body::after {
   margin-inline: auto;
 }
 
+/* ---------- разделы ---------- */
+.tabs {
+  display: flex;
+  gap: 6px;
+  max-width: 1060px;
+  margin: 0 auto 12px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(180%);
+  backdrop-filter: blur(var(--blur)) saturate(180%);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  .tabs { box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 14px;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tab:hover { color: var(--text); }
+
+.tab.is-active {
+  color: #fff;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  box-shadow: 0 6px 18px rgba(10, 124, 255, 0.28);
+}
+
+.tab__n {
+  font-size: 0.78em;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.07);
+}
+
+.tab.is-active .tab__n { background: rgba(255, 255, 255, 0.24); }
+
 /* ---------- панель поиска ---------- */
 .toolbar {
   display: flex;

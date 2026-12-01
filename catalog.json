@@ -281,8 +281,8 @@
   "iconUrl": "icons/fuelintime.png",
   "searchTags": "fuelintime_auto",
   "addedAt": "2026-09-28",
-  "category": "auto",
-  "categoryTitle": "Транспорт и авто"
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "Gangstar 3",
@@ -551,8 +551,8 @@
   "iconUrl": "icons/move-up.png",
   "searchTags": "move_up_health",
   "addedAt": "2026-10-08",
-  "category": "health",
-  "categoryTitle": "Здоровье и спорт"
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "NFS: Hot Pursuit",
@@ -716,8 +716,8 @@
   "iconUrl": "icons/pianowave.png",
   "searchTags": "pianowave_music",
   "addedAt": "2026-09-28",
-  "category": "music",
-  "categoryTitle": "Музыка и аудио"
+  "category": "video",
+  "categoryTitle": "Кино и видео"
  },
  {
   "name": "Real Racing 2",
@@ -791,8 +791,8 @@
   "iconUrl": "icons/rstudio.png",
   "searchTags": "rstudio_tools",
   "addedAt": "2026-10-08",
-  "category": "tools",
-  "categoryTitle": "Сервисы и утилиты"
+  "category": "video",
+  "categoryTitle": "Кино и видео"
  },
  {
   "name": "RUTUBE",
@@ -821,8 +821,8 @@
   "iconUrl": "icons/scb-notes.png",
   "searchTags": "scb_notes_tools",
   "addedAt": "2026-09-29",
-  "category": "tools",
-  "categoryTitle": "Сервисы и утилиты"
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "Shedevrus",
@@ -851,8 +851,8 @@
   "iconUrl": "icons/slicingdices.png",
   "searchTags": "slicingdices_games",
   "addedAt": "2026-09-28",
-  "category": "games",
-  "categoryTitle": "Игры"
+  "category": "video",
+  "categoryTitle": "Кино и видео"
  },
  {
   "name": "Solar Walk",
@@ -896,8 +896,8 @@
   "iconUrl": "icons/splitactivities.png",
   "searchTags": "splitactivities_tools",
   "addedAt": "2026-09-29",
-  "category": "tools",
-  "categoryTitle": "Сервисы и утилиты"
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "Альфа-Банк",
@@ -911,8 +911,8 @@
   "iconUrl": "icons/splitactivities-sapp.png",
   "searchTags": "splitactivities_sapp_tools",
   "addedAt": "2026-09-29",
-  "category": "tools",
-  "categoryTitle": "Сервисы и утилиты"
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "Т-Банк",
@@ -1241,8 +1241,8 @@
   "iconUrl": "icons/bak-bonus.png",
   "searchTags": "bak_bonus_shop",
   "addedAt": "2026-09-29",
-  "category": "shop",
-  "categoryTitle": "Покупки и доставка"
+  "category": "auto",
+  "categoryTitle": "Транспорт и авто"
  },
  {
   "name": "Бахетле",
@@ -1286,8 +1286,8 @@
   "iconUrl": "icons/vkusnyashka.png",
   "searchTags": "vkusnyashka_shop",
   "addedAt": "2026-12-01",
-  "category": "shop",
-  "categoryTitle": "Покупки и доставка"
+  "category": "social",
+  "categoryTitle": "Соцсети и мессенджеры"
  },
  {
   "name": "VK",
@@ -1316,8 +1316,8 @@
   "iconUrl": "icons/do-vershiny.png",
   "searchTags": "do_vershiny_games",
   "addedAt": "2026-09-29",
-  "category": "games",
-  "categoryTitle": "Игры"
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "МТС Банк",
@@ -1331,8 +1331,8 @@
   "iconUrl": "icons/dom-yogi.png",
   "searchTags": "dom_yogi_health",
   "addedAt": "2026-09-29",
-  "category": "health",
-  "categoryTitle": "Здоровье и спорт"
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "Дом.ру",
@@ -1361,8 +1361,8 @@
   "iconUrl": "icons/zdorove.png",
   "searchTags": "zdorove_health",
   "addedAt": "2026-09-29",
-  "category": "health",
-  "categoryTitle": "Здоровье и спорт"
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "Рамблер и Сбердиск",
@@ -1481,8 +1481,8 @@
   "iconUrl": "icons/lyubov-i-gusi.png",
   "searchTags": "lyubov_i_gusi_games",
   "addedAt": "2026-10-08",
-  "category": "games",
-  "categoryTitle": "Игры"
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "Металлинвестбанк",

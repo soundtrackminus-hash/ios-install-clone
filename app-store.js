@@ -6,7 +6,7 @@
   var NEW_DAYS = 7;
   var RECENT_N = 5;
 
-  var state = { q: '', sort: 'default' };
+  var state = { q: '', sort: 'default', section: (location.hash === '#games' ? 'games' : 'apps') };
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -137,6 +137,11 @@
     return g.versions[g.sel || 0] || g.primary;
   }
 
+  // Раздел карточки: игры — отдельно от приложений
+  function secOf(g) {
+    return (g.primary && g.primary.category === 'games') ? 'games' : 'apps';
+  }
+
   function matches(g) {
     var q = state.q;
     if (!q) return true;
@@ -160,14 +165,29 @@
   }
 
   function render() {
-    var list = sortList(GROUPS.filter(matches));
+    var base = GROUPS.filter(function (g) { return secOf(g) === state.section; });
+    var list = sortList(base.filter(matches));
     var html = list.length
       ? '<div class="apps">' + list.map(cardHtml).join('') + '</div>'
       : '<div class="empty">Ничего не нашлось. Попробуй другой запрос.</div>';
 
     container.innerHTML = html;
     document.getElementById('shown-count').textContent = list.length;
-    document.getElementById('total-count').textContent = GROUPS.length;
+    document.getElementById('total-count').textContent = base.length;
+
+    var nApps = GROUPS.filter(function (g) { return secOf(g) === 'apps'; }).length;
+    var nGames = GROUPS.filter(function (g) { return secOf(g) === 'games'; }).length;
+    document.getElementById('tab-n-apps').textContent = nApps;
+    document.getElementById('tab-n-games').textContent = nGames;
+
+    document.querySelectorAll('#tabs .tab').forEach(function (t) {
+      var on = t.getAttribute('data-sec') === state.section;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+
+    var s = document.getElementById('search');
+    s.placeholder = state.section === 'games' ? 'Поиск игры...' : 'Поиск приложения...';
     mount();
   }
 
@@ -341,6 +361,18 @@
   document.getElementById('search').addEventListener('input', function (e) {
     state.q = (e.target.value || '').toLowerCase().trim();
     render();
+  });
+  document.querySelectorAll('#tabs .tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      var sec = t.getAttribute('data-sec');
+      if (sec === state.section) return;
+      state.section = sec;
+      document.getElementById('search').value = '';
+      state.q = '';
+      if (history.replaceState) history.replaceState(null, '', sec === 'games' ? '#games' : location.pathname + location.search);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    });
   });
   document.getElementById('sort').addEventListener('change', function (e) {
     state.sort = e.target.value;
