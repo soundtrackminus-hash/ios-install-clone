@@ -15,7 +15,7 @@
   "categoryTitle": "Транспорт и авто"
  },
  {
-  "name": "Anero",
+  "name": "Авито",
   "version": "230.1",
   "slug": "anero",
   "bundleId": "online.anero.app",
@@ -165,7 +165,7 @@
   "categoryTitle": "Игры"
  },
  {
-  "name": "csr4c3",
+  "name": "CSR Racing",
   "version": "5.1.5",
   "slug": "csr4c3",
   "bundleId": "com.naturalmotion.csr4c3",
@@ -480,7 +480,7 @@
   "categoryTitle": "Игры"
  },
  {
-  "name": "Kafario",
+  "name": "ВТБ инвестиции",
   "version": "2.1.0",
   "slug": "kafario",
   "bundleId": "com.samuelfab.kafario",
@@ -525,7 +525,7 @@
   "categoryTitle": "Соцсети и мессенджеры"
  },
  {
-  "name": "MobileCheck",
+  "name": "Совкомбанк Бизнес",
   "version": "3.18.4",
   "slug": "mobilecheck",
   "bundleId": "com.mobilecheck.survey",
@@ -660,7 +660,7 @@
   "categoryTitle": "Кино и видео"
  },
  {
-  "name": "Online",
+  "name": "Сбербанк",
   "version": "17.6.1",
   "slug": "online",
   "bundleId": "com.inv.gen",
@@ -675,7 +675,7 @@
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "PatrolKit",
+  "name": "Авито",
   "version": "234.0",
   "slug": "patrolkit",
   "bundleId": "ru.patrolkit",
@@ -765,7 +765,7 @@
   "categoryTitle": "Здоровье и спорт"
  },
  {
-  "name": "Room Assist",
+  "name": "Дом.РФ Банк",
   "version": "1.0.2",
   "slug": "room-assist",
   "bundleId": "online.roomtop.householdings",
@@ -915,7 +915,7 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "Spotluma",
+  "name": "Т-Банк",
   "version": "2.8.2",
   "slug": "spotluma",
   "bundleId": "app.cleanorder.hudorban",
@@ -990,7 +990,7 @@
   "categoryTitle": "Игры"
  },
  {
-  "name": "Tropa",
+  "name": "VK Music",
   "version": "1.3",
   "slug": "tropa",
   "bundleId": "com.oxidian.tropa",
@@ -1125,7 +1125,7 @@
   "categoryTitle": "Игры"
  },
  {
-  "name": "Yaqin",
+  "name": "Max",
   "version": "1.3.0",
   "slug": "yaqin",
   "bundleId": "uz.yaqin.app",
@@ -1410,7 +1410,7 @@
   "categoryTitle": "Кино и видео"
  },
  {
-  "name": "Легко",
+  "name": "Лента",
   "version": "6.89.0",
   "slug": "legko",
   "bundleId": "com.timofeykozuylichev.legko",
@@ -1455,7 +1455,7 @@
   "categoryTitle": "VPN и доступ"
  },
  {
-  "name": "Лучше Онлайн",
+  "name": "Лента",
   "version": "1.0.0",
   "slug": "luchshe-onlayn",
   "bundleId": "com.vernerlohmus.luchshe",
@@ -1500,7 +1500,7 @@
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "Мобио",
+  "name": "Сбермобайл",
   "version": "1.0.2",
   "slug": "mobio",
   "bundleId": "ru.tele-tie.app",
@@ -1590,7 +1590,7 @@
   "categoryTitle": "Музыка и аудио"
  },
  {
-  "name": "Сириус",
+  "name": "ВТБ Банк",
   "version": "2.0.1",
   "slug": "sirius",
   "bundleId": "com.sm.FlowTime",
@@ -1605,7 +1605,7 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "Сияние",
+  "name": "Сбер Инвестиции",
   "version": "4.3.0",
   "slug": "siyanie",
   "bundleId": "am.solar.app",
