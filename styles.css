@@ -112,6 +112,24 @@ body::after {
   .header { box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
 }
 
+/* ---------- фоновый снег ---------- */
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* контент всегда поверх снега */
+.header,
+.tabs,
+.toolbar,
+footer.footer,
+#apps-container {
+  position: relative;
+  z-index: 1;
+}
+
 /* ---------- заголовок ---------- */
 .header {
   max-width: 1060px;
