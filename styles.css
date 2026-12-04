@@ -2,17 +2,18 @@
 :root {
   color-scheme: light dark;
   --text: #0b1020;
-  --muted: #4c5666;
+  --muted: #414a5a;
   --accent: #0a7cff;
   --accent-2: #6b4bff;
-  --glass: rgba(255, 255, 255, 0.26);
-  --glass-soft: rgba(255, 255, 255, 0.14);
-  --glass-strong: rgba(255, 255, 255, 0.40);
-  --stroke: rgba(255, 255, 255, 0.62);
-  --stroke-soft: rgba(255, 255, 255, 0.34);
+  --glass: rgba(255, 255, 255, 0.18);
+  --glass-soft: rgba(255, 255, 255, 0.10);
+  --glass-strong: rgba(255, 255, 255, 0.30);
+  --glass-ui: rgba(255, 255, 255, 0.12);
+  --stroke: rgba(255, 255, 255, 0.58);
+  --stroke-soft: rgba(255, 255, 255, 0.30);
   --shadow: 0 18px 40px rgba(16, 24, 40, 0.14), 0 2px 8px rgba(16, 24, 40, 0.06);
   --shadow-sm: 0 6px 18px rgba(16, 24, 40, 0.10);
-  --blur: 13px;
+  --blur: 11px;
   --radius: 26px;
 }
 
@@ -22,9 +23,10 @@
     --muted: #a8b1c2;
     --accent: #4aa3ff;
     --accent-2: #9b7bff;
-    --glass: rgba(22, 26, 40, 0.26);
-    --glass-soft: rgba(22, 26, 40, 0.14);
-    --glass-strong: rgba(28, 32, 48, 0.40);
+    --glass: rgba(18, 22, 36, 0.18);
+    --glass-soft: rgba(18, 22, 36, 0.10);
+    --glass-strong: rgba(22, 26, 42, 0.30);
+    --glass-ui: rgba(255, 255, 255, 0.07);
     --stroke: rgba(255, 255, 255, 0.16);
     --stroke-soft: rgba(255, 255, 255, 0.09);
     --shadow: 0 18px 44px rgba(0, 0, 0, 0.5), 0 2px 10px rgba(0, 0, 0, 0.35);
@@ -100,7 +102,7 @@ body::after {
   -webkit-backdrop-filter: blur(var(--blur)) saturate(180%);
   backdrop-filter: blur(var(--blur)) saturate(180%);
   border: 1px solid var(--stroke);
-  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.40);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -230,7 +232,7 @@ footer.footer,
 .toolbar select {
   font: inherit;
   color: var(--text);
-  background: var(--glass-strong);
+  background: var(--glass-ui);
   border: 1px solid var(--stroke-soft);
   border-radius: 16px;
   padding: 11px 14px;
@@ -272,7 +274,7 @@ footer.footer,
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0) 42%);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 42%);
   pointer-events: none;
 }
 
@@ -294,7 +296,7 @@ footer.footer,
   width: 40px; height: 40px;
   border-radius: 11px;
   overflow: hidden;
-  background: var(--glass-strong);
+  background: var(--glass-ui);
   border: 1px solid var(--stroke-soft);
   box-shadow: 0 4px 12px rgba(16, 24, 40, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
@@ -391,7 +393,7 @@ footer.footer,
 .btn-ghost {
   flex: 1;
   color: var(--text);
-  background: var(--glass-strong);
+  background: var(--glass-ui);
   border-color: var(--stroke-soft);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
@@ -408,7 +410,7 @@ footer.footer,
   font-size: 0.85rem;
 }
 
-.footer span { display: inline-block; padding: 8px 16px; border-radius: 999px; }
+.footer span { display: inline-block; padding: 8px 16px; border-radius: 999px; background: var(--glass-ui); backdrop-filter: blur(var(--blur)) saturate(180%); -webkit-backdrop-filter: blur(var(--blur)) saturate(180%); }
 
 /* ---------- QR ---------- */
 .qr-modal {
@@ -529,7 +531,7 @@ footer.footer,
   width: 30px; height: 30px;
   border-radius: 50%;
   border: 1px solid var(--stroke-soft);
-  background: var(--glass);
+  background: var(--glass-ui);
   color: var(--text);
   font-size: 0.8rem;
   cursor: pointer;
@@ -561,7 +563,7 @@ footer.footer,
   width: 36px; height: 36px;
   border-radius: 10px;
   overflow: hidden;
-  background: var(--glass);
+  background: var(--glass-ui);
   border: 1px solid var(--stroke-soft);
 }
 .ver-item__icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -582,4 +584,21 @@ body.no-scroll { overflow: hidden; }
     padding: 14px 12px calc(14px + env(safe-area-inset-bottom));
   }
   .ver-item { padding: 9px 8px; }
+}
+/* ---------- читаемость мелкого текста на прозрачном стекле ---------- */
+.app-card__name,
+.app-card__meta,
+.ver-item__meta {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.header__note,
+.footer { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45); }
+
+@media (prefers-color-scheme: dark) {
+  .app-card__name,
+  .app-card__meta,
+  .ver-item__meta,
+  .header__note,
+  .footer { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); }
 }
