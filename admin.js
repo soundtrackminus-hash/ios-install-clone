@@ -206,6 +206,7 @@
         '<div class="meta"><div class="nm">' + esc(e.name) + '</div>' +
         '<div class="sub">' + esc(e.slug) + ' · ' + esc(catOf(e) || 'без категории') + ' · ' + fmtSize(e.size || e.ipaSize) + '</div></div>' +
         (e.hidden ? '<span class="tag warn">скрыта</span>' : '') +
+        '<button class="sm" data-link="' + o.i + '" title="ссылка и QR">🔗</button>' +
         '<button class="sm" data-edit="' + o.i + '">✎</button>' +
         '<button class="sm danger" data-del="' + o.i + '">✕</button>' +
         '</div>';
@@ -588,6 +589,33 @@
     return obj(0, 0) || {};
   }
 
+  /* ---------- ссылка и QR для карточки ---------- */
+  function linkModal(e) {
+    if (!e) return;
+    var html = '<p class="muted" style="font-size:13.5px;margin:0 0 10px">Ссылка живёт 10 минут, потом перестаёт работать — так же, как на сайте.</p>' +
+      '<div id="lk" class="card" style="margin:0"><span class="muted">Готовлю ссылку…</span></div>' +
+      '<div class="row" style="margin-top:12px"><button data-close>Закрыть</button></div>';
+    modal('Ссылка на «' + e.name + '»', html, function (host) {
+      fetch(CFG.worker + '/api/link/' + encodeURIComponent(e.slug))
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (j) {
+          var qr = CFG.worker + '/api/qr/' + encodeURIComponent(e.slug) + '.svg?t=' + Date.now();
+          $('#lk', host).innerHTML =
+            '<div class="row" style="gap:10px;align-items:flex-start">' +
+            '<img src="' + esc(qr) + '" alt="QR" style="width:148px;height:148px;background:#fff;border-radius:10px;padding:6px">' +
+            '<div style="flex:1;min-width:150px"><div style="font-size:12.5px;word-break:break-all">' + esc(j.url) + '</div>' +
+            '<label class="muted" style="margin-top:8px">истекает через ' + Math.round((j.ttl || 600) / 60) + ' мин</label>' +
+            '<button class="sm" id="cp">Скопировать ссылку</button></div></div>';
+          $('#cp', host).onclick = function () {
+            (navigator.clipboard ? navigator.clipboard.writeText(j.url) : Promise.reject())
+              .then(function () { toast('Ссылка скопирована', 'ok'); })
+              .catch(function () { toast('Не скопировалось — выделите вручную', 'err'); });
+          };
+        })
+        .catch(function (err) { $('#lk', host).innerHTML = '<span class="tag err">' + esc(err.message) + '</span>'; });
+    });
+  }
+
   /* ---------- статистика ---------- */
   function loadStats() {
     var days = $('#days').value;
@@ -651,11 +679,25 @@
   function runChecks() {
     var rows = (CAT || []).slice(0, 400);
     $('#checks-body').innerHTML = '<p class="muted">Проверяю 0/' + rows.length + '…</p>';
-    var bad = [], done = 0;
+    var bad = [], cache = {}, done = 0;
+    // HEAD работает только для своих файлов (иконки/манифесты на Pages);
+    // файлы релизов проверяем через API GitHub, иначе мешает CORS.
+    function releaseInfo(owner, repo, tag) {
+      var k = owner + '/' + repo + '@' + tag;
+      if (!cache[k]) {
+        cache[k] = ghJson('/repos/' + owner + '/' + repo + '/releases/tags/' + encodeURIComponent(tag))
+          .catch(function () { return null; });
+      }
+      return cache[k];
+    }
     function step(i) {
       if (i >= rows.length) {
-        $('#checks-body').innerHTML = bad.length
-          ? '<div class="card">' + bad.map(function (b) {
+        var uniq = [];
+        bad.forEach(function (b) {
+          if (!uniq.some(function (u) { return u.name === b.name && u.what === b.what && u.res === b.res; })) uniq.push(b);
+        });
+        $('#checks-body').innerHTML = uniq.length
+          ? '<div class="card">' + uniq.map(function (b) {
               return '<div class="kv"><span>' + esc(b.name) + '<br><span class="muted" style="font-size:12px">' + esc(b.what) + '</span></span><span class="tag err">' + esc(b.res) + '</span></div>';
             }).join('') + '</div>'
           : '<div class="card"><span class="tag ok">всё живо</span> Проверено ' + rows.length + ' карточек.</div>';
@@ -663,20 +705,31 @@
         return;
       }
       var e = rows[i];
-      var checks = [
-        ['IPA', e.downloadUrl],
-        ['иконка', iconAbs(e)],
-        ['манифест', e.manifestUrl || (CFG.pages.replace(/\/$/, '') + '/apps/' + e.slug + '/manifest.plist')],
-      ].filter(function (c) { return c[1]; });
-      Promise.all(checks.map(function (c) {
-        return fetch(c[1], { method: 'HEAD' }).then(function (r) {
-          var len = parseInt(r.headers.get('content-length') || '0', 10);
-          var note = '';
-          if (c[0] === 'IPA' && e.size && len && Math.abs(len - e.size) > 1024) note = ' (на сайте ' + fmtSize(e.size) + ', в файле ' + fmtSize(len) + ')';
-          return { what: c[0], ok: r.ok, res: r.ok ? ('200' + note) : ('HTTP ' + r.status) };
-        }).catch(function () { return { what: c[0], ok: false, res: 'сеть недоступна' }; });
-      })).then(function (res) {
-        res.forEach(function (r) { if (!r.ok || / \(|сеть/.test(r.res)) bad.push({ name: e.name, what: r.what, res: r.res }); });
+      var jobs = [];
+      ['иконка', 'манифест'].forEach(function (kind) {
+        var u = kind === 'иконка' ? iconAbs(e) : (e.manifestUrl || (CFG.pages.replace(/\/$/, '') + '/apps/' + e.slug + '/manifest.plist'));
+        if (!u) return;
+        jobs.push(fetch(u, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+          return { what: kind, ok: r.ok, res: 'HTTP ' + r.status };
+        }).catch(function () { return { what: kind, ok: false, res: 'нет ответа' }; }));
+      });
+      var m = String(e.downloadUrl || '').match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/releases\/download\/([^/]+)\/(.+)$/);
+      if (m) {
+        jobs.push(releaseInfo(m[1], m[2], decodeURIComponent(m[3])).then(function (rel) {
+          if (!rel) return { what: 'IPA', ok: false, res: 'релиз ' + m[1] + '/' + m[2] + '@' + decodeURIComponent(m[3]) + ' не найден' };
+          var file = decodeURIComponent(m[4]);
+          var a = (rel.assets || []).filter(function (x) { return x.name === file; })[0] || (rel.assets || [])[0];
+          if (!a) return { what: 'IPA', ok: false, res: 'в релизе нет файла' };
+          if (e.size && a.size && Math.abs(a.size - e.size) > 1024) {
+            return { what: 'IPA', ok: false, res: 'размер: на сайте ' + fmtSize(e.size) + ', в релизе ' + fmtSize(a.size) };
+          }
+          return { what: 'IPA', ok: true, res: 'ок, ' + fmtSize(a.size) };
+        }));
+      } else if (e.downloadUrl) {
+        jobs.push(Promise.resolve({ what: 'IPA', ok: false, res: 'ссылка не на релиз — проверьте вручную' }));
+      }
+      Promise.all(jobs).then(function (res) {
+        res.forEach(function (r) { if (!r.ok) bad.push({ name: e.name, what: r.what, res: r.res }); });
         done++;
         $('#checks-body').innerHTML = '<p class="muted">Проверяю ' + done + '/' + rows.length + '… найдено проблем: ' + bad.length + '</p>';
         step(i + 1);
@@ -776,6 +829,7 @@
 
     $('#list').addEventListener('click', function (ev) {
       var t = ev.target.closest('button');
+      if (t && t.hasAttribute('data-link')) return linkModal(CAT[+t.getAttribute('data-link')]);
       if (t && t.hasAttribute('data-edit')) return editModal(+t.getAttribute('data-edit'));
       if (t && t.hasAttribute('data-del')) {
         var i = +t.getAttribute('data-del');
