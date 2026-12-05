@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Админка · ios-install-clone</title>
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#121a33; --card:#172041; --line:#26315c; --txt:#e8ecff; --dim:#96a0c8;
+    --acc:#5b8cff; --acc2:#7c5cff; --ok:#38d39f; --warn:#ffc861; --err:#ff6b81; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:linear-gradient(180deg,#0b1020,#0d1428 60%,#0b1020);color:var(--txt);
+    font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-text-size-adjust:100%}
+  a{color:var(--acc)}
+  .wrap{max-width:1100px;margin:0 auto;padding:14px 12px 90px}
+  header.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  header.top h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.2px}
+  .pill{font-size:12px;color:var(--dim);background:#141d3a;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+  .pill.ok{color:var(--ok);border-color:#1e5f4a}
+  .spacer{flex:1}
+  button{font:inherit;color:var(--txt);background:#1d2750;border:1px solid var(--line);border-radius:10px;
+    padding:8px 12px;cursor:pointer;transition:.15s}
+  button:hover{background:#233060;border-color:#3a4a86}
+  button:active{transform:translateY(1px)}
+  button.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;font-weight:600}
+  button.ghost{background:transparent}
+  button.danger{background:#3a1526;border-color:#6d2540;color:#ffb3c2}
+  button.sm{padding:4px 9px;font-size:13px;border-radius:8px}
+  button:disabled{opacity:.5;cursor:default}
+  input,select,textarea{font:inherit;color:var(--txt);background:#0f1730;border:1px solid var(--line);
+    border-radius:10px;padding:9px 11px;width:100%;-webkit-appearance:none}
+  textarea{min-height:74px;resize:vertical}
+  label{display:block;font-size:12.5px;color:var(--dim);margin:0 0 4px}
+  .field{margin-bottom:10px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:620px){.grid2{grid-template-columns:1fr}}
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{white-space:nowrap;border-radius:999px}
+  .tabs button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:10px}
+  .app{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:9px 10px;margin-bottom:7px}
+  .app img{width:44px;height:44px;border-radius:11px;flex:0 0 auto;background:#0e1530;object-fit:cover}
+  .app .meta{min-width:0;flex:1}
+  .app .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .app .sub{font-size:12px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .app.hid{opacity:.55}
+  .tag{font-size:11px;padding:1px 7px;border-radius:999px;background:#222d5c;color:#c7d2ff}
+  .tag.warn{background:#4a3a12;color:var(--warn)}
+  .tag.err{background:#4a1626;color:var(--err)}
+  .tag.ok{background:#123a2e;color:var(--ok)}
+  .muted{color:var(--dim)}
+  .hidden{display:none !important}
+  #overlay{position:fixed;inset:0;background:rgba(4,7,18,.72);backdrop-filter:blur(3px);z-index:40}
+  .modal{position:fixed;z-index:50;inset:0;overflow:auto;padding:14px}
+  .modal .inner{max-width:640px;margin:12px auto;background:linear-gradient(180deg,#151d3d,#121a33);
+    border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+  .modal h2{margin:0 0 10px;font-size:17px}
+  .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;background:#16204a;
+    border:1px solid #33427c;border-radius:12px;padding:10px 14px;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .toast.err{border-color:#7a2a40;background:#2a1420}
+  .toast.ok{border-color:#1e6b52;background:#10281f}
+  .bar{height:9px;background:#1b2450;border-radius:6px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed #222c55;font-size:14px}
+  .kv:last-child{border-bottom:0}
+  .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}
+  .stat .b{background:#141d3a;border:1px solid var(--line);border-radius:12px;padding:10px}
+  .stat .b b{display:block;font-size:22px;line-height:1.1}
+  .stat .b span{font-size:12px;color:var(--dim)}
+  code{background:#0d1430;border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:12.5px}
+  .chk input{width:auto}
+  .drop{border:1.5px dashed #3b4a86;border-radius:12px;padding:16px;text-align:center;color:var(--dim)}
+  .drop.over{border-color:var(--acc);color:var(--txt);background:#141d3a}
+  footer.note{font-size:12px;color:var(--dim);margin-top:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>🛠 Админка клона</h1>
+    <span class="pill" id="who">не вошла</span>
+    <span class="pill" id="branch-pill">—</span>
+    <span class="spacer"></span>
+    <button class="sm ghost hidden" id="btn-logout">Выйти</button>
+  </header>
+
+  <!-- ЭКРАН ВХОДА -->
+  <section id="login" class="card">
+    <h2 style="margin:0 0 6px;font-size:16px">Вход</h2>
+    <p class="muted" style="margin:0 0 10px;font-size:13.5px">
+      Нужен GitHub-токен <b>fine-grained</b> с доступом только к репозиторию
+      <code>soundtrackminus-hash/ios-install-clone</code> и правами
+      <b>Contents: Read and write</b> + <b>Releases: Read and write</b>.
+      Токен остаётся в этом браузере и никуда, кроме GitHub, не уходит.
+    </p>
+    <div class="field">
+      <label for="tok">Токен</label>
+      <input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+    </div>
+    <label class="chk row" style="gap:6px"><input type="checkbox" id="remember"> запомнить на этом устройстве</label>
+    <div class="row" style="margin-top:10px">
+      <button class="primary" id="btn-login">Войти</button>
+      <span class="muted" id="login-msg" style="font-size:13px"></span>
+    </div>
+  </section>
+
+  <!-- ПРИЛОЖЕНИЯ -->
+  <section id="panel" class="hidden">
+    <div class="tabs">
+      <button class="on" data-tab="apps">Приложения</button>
+      <button data-tab="stats">Статистика</button>
+      <button data-tab="checks">Проверки</button>
+      <button data-tab="hist">История</button>
+      <button data-tab="set">Настройки</button>
+    </div>
+
+    <div id="tab-apps">
+      <div class="card">
+        <div class="row">
+          <input id="q" placeholder="Поиск по названию, слагу, тегам…" style="flex:1;min-width:180px">
+          <button class="primary" id="btn-add">+ Добавить</button>
+        </div>
+        <div class="row" style="margin-top:9px;font-size:13px">
+          <select id="f-cat" style="width:auto"><option value="">все категории</option></select>
+          <select id="f-flag" style="width:auto">
+            <option value="">все карточки</option>
+            <option value="visible">только видимые</option>
+            <option value="hidden">только скрытые</option>
+          </select>
+          <span class="spacer"></span>
+          <span class="muted" id="cnt">—</span>
+        </div>
+        <div class="row" id="bulk" style="margin-top:9px;display:none">
+          <span class="muted" id="bulk-n">0 выбрано</span>
+          <select id="bulk-cat" style="width:auto"><option value="">сменить категорию…</option></select>
+          <button class="sm" id="bulk-hide">Скрыть</button>
+          <button class="sm" id="bulk-show">Показать</button>
+          <button class="sm danger" id="bulk-del">Удалить</button>
+          <button class="sm ghost" id="bulk-clear">Снять</button>
+        </div>
+      </div>
+      <div id="list"></div>
+    </div>
+
+    <div id="tab-stats" class="hidden">
+      <div class="card">
+        <div class="row">
+          <label style="margin:0">Период:</label>
+          <select id="days" style="width:auto">
+            <option value="7">7 дней</option>
+            <option value="30" selected>30 дней</option>
+            <option value="90">90 дней</option>
+            <option value="365">год</option>
+          </select>
+          <button class="sm" id="btn-reload-stats">Обновить</button>
+          <span class="spacer"></span>
+          <button class="sm" id="btn-csv">Скачать CSV</button>
+        </div>
+      </div>
+      <div id="stats-body"><p class="muted">Нажмите «Обновить».</p></div>
+    </div>
+
+    <div id="tab-checks" class="hidden">
+      <div class="card">
+        <p class="muted" style="margin:0 0 9px;font-size:13.5px">Проверяю, что ссылки на IPA, иконки и манифесты живые (HEAD-запросы).</p>
+        <button class="primary" id="btn-check">Проверить все</button>
+        <button class="sm" id="btn-sync">Сверить с основным сайтом</button>
+        <span class="muted" id="check-msg" style="font-size:13px"></span>
+      </div>
+      <div id="checks-body"></div>
+    </div>
+
+    <div id="tab-hist" class="hidden">
+      <div class="card">
+        <p class="muted" style="margin:0 0 9px;font-size:13.5px">Последние изменения каталога. «Восстановить» — вернёт каталог к состоянию того коммита (новым коммитом, история не теряется).</p>
+        <button class="sm" id="btn-hist">Обновить список</button>
+      </div>
+      <div id="hist-body"></div>
+    </div>
+
+    <div id="tab-set" class="hidden">
+      <div class="card">
+        <div class="grid2">
+          <div class="field"><label>Репозиторий</label><input id="cfg-repo"></div>
+          <div class="field"><label>Ветка</label><input id="cfg-branch"></div>
+          <div class="field"><label>Базовый адрес сайта (Pages)</label><input id="cfg-pages"></div>
+          <div class="field"><label>Адрес воркера</label><input id="cfg-worker"></div>
+          <div class="field"><label>Каталог по умолчанию</label><input id="cfg-catalog"></div>
+          <div class="field"><label>Основной сайт (для сверки)</label><input id="cfg-main"></div>
+        </div>
+        <div class="row">
+          <button class="primary" id="btn-save-cfg">Сохранить</button>
+          <button class="sm" id="btn-export">Скачать каталог JSON</button>
+          <button class="sm" id="btn-import">Загрузить каталог JSON…</button>
+          <input type="file" id="file-import" accept=".json" class="hidden">
+        </div>
+        <div class="row" style="margin-top:9px">
+          <button class="danger sm" id="btn-forget">Забыть токен и выйти</button>
+        </div>
+        <p class="muted" style="font-size:12.5px;margin:10px 0 0">
+          Токен хранится локально: при галочке «запомнить» — в localStorage браузера, иначе только до закрытия вкладки.
+          Доступ к воркеру статистики тот же токен подтверждает у GitHub, поэтому отдельного пароля не нужно.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="note">Открывайте эту страницу только со своих устройств. Адрес: <code id="self-url"></code></footer>
+</div>
+
+<div id="overlay" class="hidden"></div>
+<div id="modal-host"></div>
+<div id="toast-host"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>

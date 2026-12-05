@@ -380,7 +380,7 @@
   });
 
   fetch(window.CATALOG_URL || 'catalog.json').then(function (r) { return r.json(); }).then(function (list) {
-    GROUPS = buildGroups(Array.isArray(list) ? list : []);
+    GROUPS = buildGroups((Array.isArray(list) ? list : []).filter(function (a) { return !a.hidden; }));
     render();
   }).catch(function () {
     container.innerHTML = '<div class="empty">Не удалось загрузить каталог.</div>';

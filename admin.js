@@ -1,0 +1,871 @@
+/* Админка клона ios-install: правки каталога коммитами в GitHub, статистика из воркера.
+   Токен живёт только в этом браузере. Ничего не уходит, кроме api.github.com и воркера. */
+(function () {
+  'use strict';
+
+  var DEFAULTS = {
+    repo: 'soundtrackminus-hash/ios-install-clone',
+    branch: 'main',
+    pages: 'https://soundtrackminus-hash.github.io/ios-install-clone',
+    worker: 'https://ios-install-qr.smoothe.workers.dev',
+    catalog: 'catalog.json',
+    main: 'https://soundtrackminus-hash.github.io/ios-install/catalog.json',
+  };
+  var CATS = ['catalog.json', 'catalog-other.json', 'catalog-soundtrackminus.json', 'catalog-sharleen.json'];
+  var T_CAT = 'cloneAdminTok', T_SES = 'cloneAdminTokSession', T_CFG = 'cloneAdminCfg';
+  var CFG = Object.assign({}, DEFAULTS, safeParse(localStorage.getItem(T_CFG)) || {});
+  var TOKEN = localStorage.getItem(T_CAT) || sessionStorage.getItem(T_SES) || '';
+  var USER = '';
+  var CAT = null;          // текущий каталог (массив)
+  var CAT_FILE = CFG.catalog;
+  var SHA = '';            // sha файла каталога
+  var SELECTED = new Set();
+  var MAIN_CAT = null;
+
+  /* ---------- утилиты ---------- */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+  function safeParse(s) { try { return JSON.parse(s); } catch (e) { return null; } }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function fmtSize(n) {
+    if (!n || isNaN(n)) return '—';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(0) + ' КБ';
+    return (n / 1048576).toFixed(1) + ' МБ';
+  }
+  function toast(msg, kind) {
+    var host = $('#toast-host');
+    var d = document.createElement('div');
+    d.className = 'toast' + (kind ? ' ' + kind : '');
+    d.textContent = msg;
+    host.appendChild(d);
+    setTimeout(function () { d.remove(); }, kind === 'err' ? 6500 : 3200);
+  }
+  function b64ToText(b64) {
+    var bin = atob(String(b64).replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function textToB64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var chunk = 0x8000, out = '';
+    for (var i = 0; i < bytes.length; i += chunk) {
+      out += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(out);
+  }
+  function bytesToB64(bytes) {
+    var chunk = 0x8000, out = '';
+    for (var i = 0; i < bytes.length; i += chunk) {
+      out += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(out);
+  }
+
+  /* ---------- GitHub API ---------- */
+  function gh(path, opts) {
+    opts = opts || {};
+    var url = /^https?:/.test(path) ? path : 'https://api.github.com' + path;
+    var h = Object.assign({
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+    }, opts.headers || {});
+    if (TOKEN) h['Authorization'] = 'Bearer ' + TOKEN;
+    if (opts.body && !h['Content-Type']) h['Content-Type'] = 'application/json';
+    return fetch(url, Object.assign({}, opts, { headers: h }));
+  }
+  function ghJson(path, opts) {
+    return gh(path, opts).then(function (r) {
+      return r.text().then(function (t) {
+        var j = safeParse(t);
+        if (!r.ok) {
+          var m = (j && j.message) ? j.message : ('HTTP ' + r.status);
+          throw new Error(m);
+        }
+        return j;
+      });
+    });
+  }
+  function fileUrl(file) { return '/repos/' + CFG.repo + '/contents/' + file; }
+  function getFile(file, ref) {
+    return ghJson(fileUrl(file) + (ref ? '?ref=' + encodeURIComponent(ref) : '')).then(function (j) {
+      if (Array.isArray(j)) throw new Error('это папка, а не файл');
+      return { sha: j.sha, text: b64ToText(j.content) };
+    });
+  }
+  function putFile(file, text, message, sha) {
+    var body = { message: message, content: textToB64(text), branch: CFG.branch };
+    if (sha) body.sha = sha;
+    return ghJson(fileUrl(file), { method: 'PUT', body: JSON.stringify(body) });
+  }
+  function putBinary(file, bytes, message, sha) {
+    var body = { message: message, content: bytesToB64(bytes), branch: CFG.branch };
+    if (sha) body.sha = sha;
+    return ghJson(fileUrl(file), { method: 'PUT', body: JSON.stringify(body) });
+  }
+  function delFile(file, message, sha) {
+    return ghJson(fileUrl(file), { method: 'DELETE', body: JSON.stringify({ message: message, sha: sha, branch: CFG.branch }) });
+  }
+
+  /* ---------- вход ---------- */
+  function updateWho() {
+    $('#who').textContent = TOKEN ? ('вошла: ' + (USER || '…')) : 'не вошла';
+    $('#who').className = 'pill' + (TOKEN ? ' ok' : '');
+    $('#branch-pill').textContent = CFG.branch;
+    $('#btn-logout').classList.toggle('hidden', !TOKEN);
+  }
+  function login(tok, remember) {
+    TOKEN = tok;
+    return ghJson('/repos/' + CFG.repo).then(function (j) {
+      if (!(j.permissions && j.permissions.push)) throw new Error('у токена нет прав на запись в ' + CFG.repo);
+      USER = (j.owner && j.owner.login) || 'ok';
+      if (remember) { localStorage.setItem(T_CAT, tok); sessionStorage.removeItem(T_SES); }
+      else { sessionStorage.setItem(T_SES, tok); localStorage.removeItem(T_CAT); }
+      $('#login').classList.add('hidden');
+      $('#panel').classList.remove('hidden');
+      updateWho();
+      loadCatalog();
+    });
+  }
+  function logout() {
+    TOKEN = ''; USER = ''; CAT = null;
+    localStorage.removeItem(T_CAT); sessionStorage.removeItem(T_SES);
+    $('#login').classList.remove('hidden');
+    $('#panel').classList.add('hidden');
+    updateWho();
+  }
+
+  /* ---------- загрузка каталога ---------- */
+  function loadCatalog() {
+    return getFile(CAT_FILE).then(function (f) {
+      SHA = f.sha;
+      CAT = safeParse(f.text);
+      if (!Array.isArray(CAT)) throw new Error('каталог не массив');
+      fillCatSelects();
+      renderList();
+    }).catch(function (e) { toast('Каталог: ' + e.message, 'err'); });
+  }
+  function saveCatalog(msg) {
+    var text = JSON.stringify(CAT, null, 1) + '\n';
+    return putFile(CAT_FILE, text, msg, SHA).then(function (r) {
+      SHA = (r.content && r.content.sha) || SHA;
+      toast('Сохранено: ' + msg, 'ok');
+    }).catch(function (e) {
+      if (/does not match|conflict|422/i.test(e.message)) {
+        return loadCatalog().then(function () { toast('Каталог изменился, обновите правку', 'err'); });
+      }
+      toast('Ошибка сохранения: ' + e.message, 'err');
+      throw e;
+    });
+  }
+
+  function catOf(e) { return e.categoryTitle || e.category || ''; }
+  function fillCatSelects() {
+    var seen = {};
+    (CAT || []).forEach(function (e) { if (e.categoryTitle) seen[e.categoryTitle] = e.category; });
+    [['#f-cat', 'все категории'], ['#bulk-cat', 'сменить категорию…']].forEach(function (p) {
+      var sel = $(p[0]); if (!sel) return;
+      var cur = sel.value;
+      sel.innerHTML = '<option value="">' + p[1] + '</option>' + Object.keys(seen).sort().map(function (t) {
+        return '<option value="' + esc(seen[t]) + '">' + esc(t) + '</option>';
+      }).join('');
+      sel.value = cur;
+    });
+    var ec = $('#e-cat');
+    if (ec) {
+      ec.innerHTML = Object.keys(seen).sort().map(function (t) {
+        return '<option value="' + esc(seen[t]) + '">' + esc(t) + '</option>';
+      }).join('');
+    }
+  }
+
+  function filtered() {
+    var q = $('#q').value.trim().toLowerCase();
+    var c = $('#f-cat').value, fl = $('#f-flag').value;
+    return (CAT || []).map(function (e, i) { return { e: e, i: i }; }).filter(function (o) {
+      var e = o.e;
+      if (c && e.category !== c) return false;
+      if (fl === 'visible' && e.hidden) return false;
+      if (fl === 'hidden' && !e.hidden) return false;
+      if (!q) return true;
+      return [e.name, e.slug, e.description, e.bundleId, (e.searchTags || '')].join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  function renderList() {
+    var rows = filtered();
+    $('#cnt').textContent = rows.length + ' из ' + (CAT || []).length;
+    $('#list').innerHTML = rows.map(function (o) {
+      var e = o.e;
+      return '<div class="app' + (e.hidden ? ' hid' : '') + '">' +
+        '<input type="checkbox" data-sel="' + o.i + '"' + (SELECTED.has(o.i) ? ' checked' : '') + ' style="width:auto">' +
+        '<img loading="lazy" src="' + esc(iconAbs(e)) + '" alt="" onerror="this.style.visibility=\'hidden\'">' +
+        '<div class="meta"><div class="nm">' + esc(e.name) + '</div>' +
+        '<div class="sub">' + esc(e.slug) + ' · ' + esc(catOf(e) || 'без категории') + ' · ' + fmtSize(e.size || e.ipaSize) + '</div></div>' +
+        (e.hidden ? '<span class="tag warn">скрыта</span>' : '') +
+        '<button class="sm" data-edit="' + o.i + '">✎</button>' +
+        '<button class="sm danger" data-del="' + o.i + '">✕</button>' +
+        '</div>';
+    }).join('') || '<div class="card muted">Ничего не нашлось.</div>';
+    $('#bulk').style.display = SELECTED.size ? 'flex' : 'none';
+    $('#bulk-n').textContent = SELECTED.size + ' выбрано';
+  }
+  function iconAbs(e) {
+    var u = e.iconUrl || e.icon || '';
+    if (!u) return '';
+    if (/^https?:/.test(u)) return u;
+    return CFG.pages.replace(/\/$/, '') + '/' + u.replace(/^\//, '');
+  }
+
+  /* ---------- модалка ---------- */
+  function modal(title, bodyHtml, onOpen) {
+    $('#overlay').classList.remove('hidden');
+    var host = $('#modal-host');
+    host.innerHTML = '<div class="modal"><div class="inner"><h2>' + esc(title) + '</h2>' + bodyHtml + '</div></div>';
+    var close = function () { host.innerHTML = ''; $('#overlay').classList.add('hidden'); };
+    $('#overlay').onclick = close;
+    $$('[data-close]', host).forEach(function (b) { b.onclick = close; });
+    if (onOpen) onOpen(host, close);
+    return { close: close, host: host };
+  }
+
+  function editModal(idx) {
+    var isNew = idx == null;
+    var e = isNew ? { slug: '', name: '', description: '', category: '', categoryTitle: '', version: '', bundleId: '', size: '', iconUrl: '', downloadUrl: '', manifestUrl: '', searchTags: '', addedAt: new Date().toISOString().slice(0, 10) }
+      : (CAT[idx] && Object.assign({}, CAT[idx])) || null;
+    if (!e) return;
+    var cats = {};
+    (CAT || []).forEach(function (x) { if (x.categoryTitle) cats[x.categoryTitle] = x.category; });
+    var html =
+      '<div class="grid2">' +
+        '<div class="field"><label>Название (как на карточке)</label><input id="e-name" value="' + esc(e.name) + '"></div>' +
+        '<div class="field"><label>Слаг (латиницей)</label><input id="e-slug" value="' + esc(e.slug) + '"' + (isNew ? '' : ' readonly') + '></div>' +
+      '</div>' +
+      '<div class="field"><label>Описание</label><textarea id="e-desc">' + esc(e.description || '') + '</textarea></div>' +
+      '<div class="grid2">' +
+        '<div class="field"><label>Категория</label><select id="e-cat">' + Object.keys(cats).sort().map(function (t) {
+            return '<option value="' + esc(cats[t]) + '"' + (e.category === cats[t] ? ' selected' : '') + '>' + esc(t) + '</option>';
+          }).join('') + '</select></div>' +
+        '<div class="field"><label>Новая категория (заголовок)</label><input id="e-catt" value="' + esc(e.categoryTitle || '') + '" placeholder="напр. Банки и финансы"></div>' +
+      '</div>' +
+      '<div class="grid2">' +
+        '<div class="field"><label>Версия</label><input id="e-ver" value="' + esc(e.version || '') + '"></div>' +
+        '<div class="field"><label>Bundle ID</label><input id="e-bid" value="' + esc(e.bundleId || '') + '"></div>' +
+      '</div>' +
+      '<div class="grid2">' +
+        '<div class="field"><label>Размер, байт</label><input id="e-size" value="' + esc(e.size || e.ipaSize || '') + '"></div>' +
+        '<div class="field"><label>Дата добавления</label><input id="e-ad" value="' + esc(e.addedAt || '') + '"></div>' +
+      '</div>' +
+      '<div class="field"><label>Ссылка на IPA</label><input id="e-dl" value="' + esc(e.downloadUrl || '') + '"></div>' +
+      '<div class="field"><label>Иконка (путь или URL)</label><input id="e-icon" value="' + esc(e.iconUrl || e.icon || '') + '"></div>' +
+      '<div class="field"><label>Манифест</label><input id="e-man" value="' + esc(e.manifestUrl || '') + '"></div>' +
+      '<div class="field"><label>Теги поиска (через пробел)</label><input id="e-tags" value="' + esc(e.searchTags || '') + '"></div>' +
+      '<label class="chk row" style="gap:6px"><input type="checkbox" id="e-hid"' + (e.hidden ? ' checked' : '') + '> скрыть карточку с сайта</label>' +
+      '<div class="row" style="margin-top:12px">' +
+        '<button class="primary" id="e-save">Сохранить</button>' +
+        '<button data-close>Отмена</button>' +
+        (isNew ? '' : '<span class="spacer"></span><button class="danger sm" id="e-del">Удалить</button>') +
+      '</div>';
+
+    modal(isNew ? 'Новая карточка' : ('Правка · ' + e.name), html, function (host, close) {
+      function collect() {
+        var o = Object.assign({}, e);
+        o.name = $('#e-name', host).value.trim();
+        o.slug = $('#e-slug', host).value.trim();
+        o.description = $('#e-desc', host).value.trim();
+        o.categoryTitle = $('#e-catt', host).value.trim();
+        o.category = $('#e-cat', host).value || e.category || '';
+        o.version = $('#e-ver', host).value.trim();
+        o.bundleId = $('#e-bid', host).value.trim();
+        var sz = parseInt($('#e-size', host).value, 10);
+        if (!isNaN(sz)) o.size = sz;
+        o.addedAt = $('#e-ad', host).value.trim();
+        o.downloadUrl = $('#e-dl', host).value.trim();
+        var ic = $('#e-icon', host).value.trim();
+        if (ic) o.iconUrl = ic;
+        o.manifestUrl = $('#e-man', host).value.trim();
+        o.searchTags = $('#e-tags', host).value.trim();
+        o.hidden = $('#e-hid', host).checked;
+        return o;
+      }
+      $('#e-save', host).onclick = function () {
+        var o = collect();
+        if (!o.slug || !/^[a-z0-9-]{1,64}$/.test(o.slug)) return toast('Слаг: только латиница, цифры и дефис', 'err');
+        if (!o.name) return toast('Нужно название', 'err');
+        if (!o.categoryTitle) { o.categoryTitle = o.category || 'Прочее'; if (!o.category) o.category = 'other'; }
+        if (!o.manifestUrl) o.manifestUrl = CFG.pages.replace(/\/$/, '') + '/apps/' + o.slug + '/manifest.plist';
+        if (!o.iconUrl) o.iconUrl = 'icons/' + o.slug + '.png';
+        if (isNew) {
+          if ((CAT || []).some(function (x) { return x.slug === o.slug; })) return toast('Такой слаг уже есть', 'err');
+          CAT.push(o);
+        } else {
+          CAT[idx] = o;
+        }
+        var ensureManifest = isNew ? ensureManifestFor(o) : Promise.resolve();
+        $('#e-save', host).disabled = true;
+        ensureManifest.then(function () { return saveCatalog((isNew ? 'Добавлена карточка: ' : 'Правка карточки: ') + o.name); })
+          .then(function () { renderList(); close(); })
+          .catch(function () { $('#e-save', host).disabled = false; });
+      };
+      var d = $('#e-del', host);
+      if (d) d.onclick = function () {
+        if (!confirm('Удалить карточку «' + e.name + '» из каталога?')) return;
+        CAT.splice(idx, 1);
+        saveCatalog('Удалена карточка: ' + e.name).then(function () { renderList(); close(); });
+      };
+    });
+  }
+
+  function ensureManifestFor(o) {
+    var path = 'apps/' + o.slug + '/manifest.plist';
+    var plist = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n' +
+      '<plist version="1.0"><dict>\n' +
+      '  <key>items</key><array><dict>\n' +
+      '    <key>assets</key><array><dict>\n' +
+      '      <key>kind</key><string>software-package</string>\n' +
+      '      <key>url</key><string>' + o.downloadUrl + '</string>\n' +
+      '    </dict><dict>\n' +
+      '      <key>kind</key><string>display-image</string>\n' +
+      '      <key>needs-shine</key><false/>\n' +
+      '      <key>url</key><string>' + CFG.pages.replace(/\/$/, '') + '/' + String(o.iconUrl).replace(/^\//, '') + '</string>\n' +
+      '    </dict></array>\n' +
+      '    <key>metadata</key><dict>\n' +
+      '      <key>bundle-identifier</key><string>' + (o.bundleId || '') + '</string>\n' +
+      '      <key>bundle-version</key><string>' + (o.version || '') + '</string>\n' +
+      '      <key>kind</key><string>software</string>\n' +
+      '      <key>title</key><string>' + esc(o.name) + '</string>\n' +
+      '    </dict>\n' +
+      '  </dict></array>\n' +
+      '</dict></plist>\n';
+    return getFile(path).then(function (f) {
+      return putFile(path, plist, 'Манифест: ' + o.slug, f.sha);
+    }, function () {
+      return putFile(path, plist, 'Манифест: ' + o.slug, null);
+    });
+  }
+
+  /* ---------- добавление из релиза / загрузка IPA ---------- */
+  function importFromRelease(host, base) {
+    var list = $('#rel-list', host);
+    list.innerHTML = '<option>загружаю релизы…</option>';
+    return ghJson('/repos/' + CFG.repo + '/releases?per_page=100').then(function (rels) {
+      list.innerHTML = rels.map(function (r, i) {
+        var a = (r.assets || [])[0] || {};
+        return '<option value="' + i + '">' + esc(r.tag_name) + ' — ' + esc(a.name || 'без файла') + ' · ' + fmtSize(a.size) + '</option>';
+      }).join('') || '<option>релизов нет</option>';
+      host.__rels = rels;
+    }).catch(function (e) { list.innerHTML = '<option>' + esc(e.message) + '</option>'; });
+  }
+
+  function addModal() {
+    var html =
+      '<p class="muted" style="font-size:13.5px;margin:0 0 10px">Проще всего: выбрать готовый релиз (проставит ссылку, размер, версию) — или загрузить новый IPA прямо отсюда.</p>' +
+      '<div class="field"><label>Взять из релиза</label><div class="row"><select id="rel-list" style="flex:1"><option>…</option></select><button class="sm" id="rel-use">Заполнить</button></div></div>' +
+      '<div class="drop" id="drop">Перетащите сюда IPA или <button class="sm" id="pick">выберите файл</button>' +
+        '<input type="file" id="ipa" accept=".ipa" class="hidden">' +
+        '<div class="muted" style="font-size:12.5px;margin-top:6px" id="up-msg">Файл уйдёт в GitHub-релиз клона; на моём хосте ничего не остаётся.</div></div>' +
+      '<div class="row" style="margin-top:12px"><button class="primary" id="a-next" disabled>Далее: карточка</button><button data-close>Отмена</button></div>';
+    modal('Добавить приложение', html, function (host, close) {
+      importFromRelease(host, null);
+      var picked = null;
+
+      function metaFromRelease(r) {
+        var a = (r.assets || [])[0] || {};
+        picked = picked || {};
+        picked.tag = r.tag_name;
+        picked.name = r.name || r.tag_name;
+        picked.version = String(r.tag_name).match(/(\d+(?:\.\d+)*)\s*$/);
+        picked.version = picked.version ? picked.version[1] : '';
+        picked.downloadUrl = a.browser_download_url || '';
+        picked.size = a.size || '';
+        return picked;
+      }
+      $('#rel-use', host).onclick = function () {
+        var rels = host.__rels || [];
+        var r = rels[+$('#rel-list', host).value];
+        if (!r) return toast('Релиз не выбран', 'err');
+        metaFromRelease(r);
+        toast('Данные из релиза ' + r.tag_name, 'ok');
+        $('#up-msg', host).textContent = 'Релиз: ' + r.tag_name;
+      };
+
+      $('#pick', host).onclick = function () { $('#ipa', host).click(); };
+      var drop = $('#drop', host);
+      ['dragenter', 'dragover'].forEach(function (ev) {
+        drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
+      });
+      ['dragleave', 'drop'].forEach(function (ev) {
+        drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); });
+      });
+      drop.addEventListener('drop', function (e) {
+        var f = e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) uploadIpa(f, host);
+      });
+      $('#ipa', host).onchange = function () { if (this.files[0]) uploadIpa(this.files[0], host); if ($('#a-next', host)) $('#a-next', host).disabled = false; };
+
+      function uploadIpa(file, host) {
+        var msg = $('#up-msg', host);
+        msg.textContent = 'Читаю ' + file.name + '…';
+        var slug = (file.name.replace(/\.ipa$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')) || ('app-' + Date.now());
+        readIpaMeta(file).catch(function (e) { toast('Метаданные: ' + e.message, 'err'); return {}; }).then(function (meta) {
+          meta = meta || {};
+          var tag = (meta.bundleId ? slug : slug) + (meta.version ? '-' + meta.version : '-' + Date.now());
+          msg.textContent = 'Создаю релиз ' + tag + '…';
+          return ghJson('/repos/' + CFG.repo + '/releases', {
+            method: 'POST',
+            body: JSON.stringify({ tag_name: tag, name: file.name.replace(/\.ipa$/i, ''), target_commitish: CFG.branch }),
+          }).then(function (rel) {
+            msg.textContent = 'Заливаю ' + fmtSize(file.size) + ' (не закрывайте страницу)…';
+            var url = 'https://uploads.github.com/repos/' + CFG.repo + '/releases/' + rel.id + '/assets?name=' + encodeURIComponent(slug + '.ipa');
+            return fetch(url, {
+              method: 'POST',
+              headers: { 'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/octet-stream', 'Accept': 'application/vnd.github+json' },
+              body: file,
+            }).then(function (r) {
+              if (!r.ok) return r.text().then(function (t) { throw new Error('заливка: ' + t.slice(0, 120)); });
+              return r.json();
+            }).then(function (a) {
+              picked = {
+                tag: tag,
+                name: meta.name || file.name.replace(/\.ipa$/i, ''),
+                version: meta.version || '',
+                bundleId: meta.bundleId || '',
+                size: a.size || file.size,
+                downloadUrl: a.browser_download_url,
+              };
+              if (meta.iconPng) {
+                msg.textContent = 'Сохраняю иконку…';
+                return getFile('icons/' + slug + '.png').then(
+                  function (f) { return putBinary('icons/' + slug + '.png', meta.iconPng, 'Иконка: ' + slug, f.sha); },
+                  function () { return putBinary('icons/' + slug + '.png', meta.iconPng, 'Иконка: ' + slug, null); }
+                ).then(function () { picked.iconUrl = 'icons/' + slug + '.png'; }).catch(function () { });
+              }
+            });
+          });
+        }).then(function () {
+          if (!picked) return;
+          msg.textContent = 'Готово: ' + picked.tag + ' · ' + fmtSize(picked.size);
+          var b = $('#a-next', host); if (b) b.disabled = false;
+          host.__picked = picked;
+          toast('IPA залит в релиз ' + picked.tag, 'ok');
+        }).catch(function (e) { msg.textContent = 'Ошибка: ' + e.message; toast('Ошибка: ' + e.message, 'err'); });
+      }
+
+      $('#a-next', host).onclick = function () {
+        var p = picked || host.__picked;
+        if (!p) return toast('Сначала выберите релиз или загрузите IPA', 'err');
+        var slug = (p.downloadUrl || '').split('/').pop().replace(/\.ipa$/i, '').toLowerCase();
+        if (!slug || !/^[a-z0-9-]{1,64}$/.test(slug)) slug = (p.name || 'app').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        var e = {
+          slug: slug, name: p.name || slug, description: '', category: '', categoryTitle: '',
+          version: p.version || '', bundleId: p.bundleId || '', size: p.size || '',
+          iconUrl: p.iconUrl || ('icons/' + slug + '.png'),
+          downloadUrl: p.downloadUrl || '',
+          manifestUrl: CFG.pages.replace(/\/$/, '') + '/apps/' + slug + '/manifest.plist',
+          searchTags: '', addedAt: new Date().toISOString().slice(0, 10),
+        };
+        if (!CAT.some(function (x) { return x.slug === e.slug; })) CAT.push(e);
+        else return toast('Карточка с таким слагом уже есть', 'err');
+        ensureManifestFor(e).then(function () { return saveCatalog('Добавлено: ' + e.name); })
+          .then(function () { renderList(); close(); editModal(CAT.findIndex(function (x) { return x.slug === e.slug; })); });
+      };
+    });
+  }
+
+  /* ---------- чтение метаданных IPA в браузере ---------- */
+  function readIpaMeta(file) {
+    return file.arrayBuffer().then(function (buf) {
+      var u8 = new Uint8Array(buf);
+      var entries = zipEntries(u8);
+      var plist = entries.find(function (e) { return /^Payload\/[^/]+\.app\/Info\.plist$/.test(e.name); });
+      if (!plist) throw new Error('в IPA нет Info.plist');
+      return zipRead(u8, plist).then(function (bytes) {
+        var info = parsePlist(bytes);
+        // иконка: самый крупный PNG в корне .app
+        var pngs = entries.filter(function (e) { return /^Payload\/[^/]+\.app\/[^/]*\.png$/.test(e.name); });
+        var best = null;
+        return pngs.reduce(function (p, e) { return p.then(function (acc) {
+          if (acc && acc.size >= 12000) return acc;
+          if (e.size < 8000) return acc;
+          return zipRead(u8, e).then(function (b) { return { name: e.name, size: b.length, bytes: b }; }).catch(function () { return acc; });
+        }); }, Promise.resolve(null)).then(function (icon) {
+          return {
+            bundleId: info.CFBundleIdentifier || '',
+            version: info.CFBundleShortVersionString || '',
+            name: info.CFBundleDisplayName || info.CFBundleName || '',
+            iconPng: icon ? icon.bytes : null,
+          };
+        });
+      });
+    });
+  }
+  function zipEntries(u8) {
+    var out = [], i = u8.length - 22;
+    for (; i >= 0 && !(u8[i] === 0x50 && u8[i + 1] === 0x4b && u8[i + 2] === 0x05 && u8[i + 3] === 0x06); i--) { }
+    if (i < 0) throw new Error('не похоже на zip');
+    var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    var cnt = dv.getUint16(i + 10, true), off = dv.getUint32(i + 16, true);
+    var p = off;
+    for (var n = 0; n < cnt; n++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      var method = dv.getUint16(p + 10, true);
+      var csize = dv.getUint32(p + 20, true);
+      var usize = dv.getUint32(p + 24, true);
+      var nlen = dv.getUint16(p + 28, true), elen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+      var lho = dv.getUint32(p + 42, true);
+      var name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nlen));
+      out.push({ name: name, method: method, csize: csize, usize: usize, lho: lho, size: usize || csize });
+      p += 46 + nlen + elen + clen;
+    }
+    return out;
+  }
+  function zipRead(u8, ent) {
+    var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    var p = ent.lho;
+    if (dv.getUint32(p, true) !== 0x04034b50) return Promise.reject(new Error('плохая запись zip'));
+    var nlen = dv.getUint16(p + 26, true), elen = dv.getUint16(p + 28, true);
+    var start = p + 30 + nlen + elen;
+    var data = u8.subarray(start, start + ent.csize);
+    if (ent.method === 0) return Promise.resolve(data);
+    if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('браузер не умеет распаковку'));
+    var ds = new DecompressionStream('deflate-raw');
+    var w = ds.writable.getWriter();
+    w.write(data); w.close();
+    return new Response(ds.readable).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+  }
+  function parsePlist(bytes) {
+    var txt = new TextDecoder('utf-8').decode(bytes);
+    if (txt.indexOf('<?xml') !== -1 || txt.indexOf('<plist') !== -1) {
+      var doc = new DOMParser().parseFromString(txt, 'text/xml');
+      var d = doc.querySelector('plist > dict');
+      return d ? plistDict(d) : {};
+    }
+    return bplistParse(bytes);
+  }
+  function plistDict(dict) {
+    var out = {}, kids = [].slice.call(dict.children);
+    for (var i = 0; i < kids.length - 1; i += 2) {
+      if (kids[i].tagName !== 'key') continue;
+      var k = kids[i].textContent, v = kids[i + 1];
+      out[k] = v.tagName === 'string' || v.tagName === 'integer' || v.tagName === 'real' ? v.textContent : (v.tagName === 'true' ? true : (v.tagName === 'false' ? false : ''));
+    }
+    return out;
+  }
+  function bplistParse(bytes) {
+    var dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    var offSize = dv.getUint8(6), nObj = dv.getUint32(8, false), tableOff = dv.getUint32(13, false);
+    var offTable = [];
+    for (var i = 0; i < nObj; i++) offTable.push(dv.getUint32(tableOff + i * offSize, false));
+    function readLen(p, hi) { return (hi & 0x0f) === 0x0f ? readInt(p) : { v: hi & 0x0f, p: p }; }
+    function readInt(p) {
+      var b = dv.getUint8(p), hi = b >> 4, n = 1 << (b & 0x0f);
+      if (hi === 0x1) return { v: n === 2 ? dv.getUint16(p + 1, false) : dv.getUint32(p + 1, false), p: p + 1 + n };
+      return { v: 0, p: p + 1 };
+    }
+    function obj(idx, depth) {
+      if (depth > 12) return '';
+      var p = offTable[idx], b = dv.getUint8(p), hi = b >> 4, lo = b & 0x0f;
+      if (hi === 0x0) return null;
+      if (hi === 0x1) { var r = lo === 3 ? dv.getInt32(p + 1, false) : (lo === 0 ? dv.getUint8(p + 1) : (lo === 1 ? dv.getUint16(p + 1, false) : dv.getUint32(p + 1, false))); return r; }
+      if (hi === 0x2) return lo === 3 ? dv.getFloat64(p + 1, false) : 0;
+      if (hi === 0x3) return lo === 0x8 ? false : true;
+      if (hi === 0x5) { var r2 = readLen(p + 1, lo); var s = ''; for (var j = 0; j < r2.v; j++) s += String.fromCharCode(dv.getUint8(r2.p + j)); return s; }
+      if (hi === 0x6) { var r3 = readLen(p + 1, lo); var s2 = new TextDecoder().decode(bytes.subarray(r3.p, r3.p + r3.v * 2)); return s2.replace(/\u0000/g, ''); }
+      if (hi === 0x8 || hi === 0xa) { var r4 = readLen(p + 1, lo); var arr = []; for (var k = 0; k < r4.v; k++) arr.push(obj(dv.getUint8(r4.p + k), depth + 1)); return hi === 0xa ? arr : arr; }
+      if (hi === 0xd) {
+        var r5 = readLen(p + 1, lo), res = {}, keys = [], vals = [];
+        for (var m = 0; m < r5.v; m++) keys.push(obj(dv.getUint8(r5.p + m), depth + 1));
+        for (var m2 = 0; m2 < r5.v; m2++) vals.push(obj(dv.getUint8(r5.p + r5.v + m2), depth + 1));
+        keys.forEach(function (k, ix) { res[k] = vals[ix]; });
+        return res;
+      }
+      return '';
+    }
+    return obj(0, 0) || {};
+  }
+
+  /* ---------- статистика ---------- */
+  function loadStats() {
+    var days = $('#days').value;
+    $('#stats-body').innerHTML = '<p class="muted">Считаю…</p>';
+    fetch(CFG.worker + '/api/stats?days=' + days, { headers: { 'Authorization': 'Bearer ' + TOKEN } })
+      .then(function (r) { if (r.status === 401) throw new Error('воркер не узнал токен'); return r.json(); })
+      .then(renderStats).catch(function (e) { $('#stats-body').innerHTML = '<p class="muted">Не получилось: ' + esc(e.message) + '</p>'; });
+  }
+  function renderStats(d) {
+    var t = d.totals || {}, apps = d.apps || {}, days = d.days || {};
+    var bySlug = {};
+    Object.keys(apps).forEach(function (s) {
+      var o = apps[s];
+      bySlug[s] = { view: 0, install: 0 };
+      Object.keys(o).forEach(function (k) {
+        if (k.indexOf('@') !== -1) return;
+        if (bySlug[s][k] != null) bySlug[s][k] = o[k];
+      });
+    });
+    var top = Object.keys(bySlug).map(function (s) {
+      var e = (CAT || []).find(function (x) { return x.slug === s; });
+      return { slug: s, name: (e && e.name) || s, install: bySlug[s].install || 0, view: bySlug[s].view || 0 };
+    }).sort(function (a, b) { return b.install - a.install || b.view - a.view; });
+    var maxI = Math.max.apply(null, [1].concat(top.map(function (x) { return x.install; })));
+    var dayKeys = Object.keys(days).sort();
+    var maxD = Math.max.apply(null, [1].concat(dayKeys.map(function (k) { return days[k].install || 0; })));
+    var html = '<div class="card"><div class="stat">' +
+      '<div class="b"><b>' + (t.install || 0) + '</b><span>установок (нажатий «Установить»)</span></div>' +
+      '<div class="b"><b>' + (t.view || 0) + '</b><span>открытий страницы установки</span></div>' +
+      '<div class="b"><b>' + top.length + '</b><span>приложений со статистикой</span></div>' +
+      '<div class="b"><b>' + (t.install && t.view ? Math.round(100 * t.install / t.view) : 0) + '%</b><span>конверсия в установку</span></div>' +
+      '</div></div>';
+    html += '<div class="card"><h3 style="margin:0 0 8px;font-size:15px">Топ приложений</h3>' +
+      (top.length ? top.slice(0, 25).map(function (x) {
+        return '<div style="margin-bottom:8px"><div class="row" style="font-size:13.5px"><span>' + esc(x.name) + '</span><span class="spacer"></span>' +
+          '<span class="muted">' + x.install + ' устан. / ' + x.view + ' откр.</span></div>' +
+          '<div class="bar"><i style="width:' + Math.round(100 * x.install / maxI) + '%"></i></div></div>';
+      }).join('') : '<p class="muted" style="margin:0">Пока пусто — статистика появится, когда кто-то начнёт ставить приложения через сайт.</p>') + '</div>';
+    html += '<div class="card"><h3 style="margin:0 0 8px;font-size:15px">По дням</h3>' +
+      (dayKeys.length ? dayKeys.map(function (k) {
+        var v = days[k].install || 0;
+        return '<div class="kv"><span>' + esc(k) + '</span><span>' + v + ' устан. · ' + (days[k].view || 0) + ' откр.</span></div>';
+      }).join('') : '<p class="muted" style="margin:0">Нет данных.</p>') + '</div>';
+    $('#stats-body').innerHTML = html;
+    $('#stats-body').__top = top;
+  }
+  function statsCsv() {
+    var top = ($('#stats-body').__top) || [];
+    var rows = [['slug', 'name', 'installs', 'views']].concat(top.map(function (x) { return [x.slug, x.name, x.install, x.view]; }));
+    var csv = '\ufeff' + rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(';'); }).join('\n');
+    download('stats-' + new Date().toISOString().slice(0, 10) + '.csv', csv);
+  }
+  function download(name, text, mime) {
+    var b = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = name; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+
+  /* ---------- проверки ---------- */
+  function runChecks() {
+    var rows = (CAT || []).slice(0, 400);
+    $('#checks-body').innerHTML = '<p class="muted">Проверяю 0/' + rows.length + '…</p>';
+    var bad = [], done = 0;
+    function step(i) {
+      if (i >= rows.length) {
+        $('#checks-body').innerHTML = bad.length
+          ? '<div class="card">' + bad.map(function (b) {
+              return '<div class="kv"><span>' + esc(b.name) + '<br><span class="muted" style="font-size:12px">' + esc(b.what) + '</span></span><span class="tag err">' + esc(b.res) + '</span></div>';
+            }).join('') + '</div>'
+          : '<div class="card"><span class="tag ok">всё живо</span> Проверено ' + rows.length + ' карточек.</div>';
+        $('#check-msg').textContent = '';
+        return;
+      }
+      var e = rows[i];
+      var checks = [
+        ['IPA', e.downloadUrl],
+        ['иконка', iconAbs(e)],
+        ['манифест', e.manifestUrl || (CFG.pages.replace(/\/$/, '') + '/apps/' + e.slug + '/manifest.plist')],
+      ].filter(function (c) { return c[1]; });
+      Promise.all(checks.map(function (c) {
+        return fetch(c[1], { method: 'HEAD' }).then(function (r) {
+          var len = parseInt(r.headers.get('content-length') || '0', 10);
+          var note = '';
+          if (c[0] === 'IPA' && e.size && len && Math.abs(len - e.size) > 1024) note = ' (на сайте ' + fmtSize(e.size) + ', в файле ' + fmtSize(len) + ')';
+          return { what: c[0], ok: r.ok, res: r.ok ? ('200' + note) : ('HTTP ' + r.status) };
+        }).catch(function () { return { what: c[0], ok: false, res: 'сеть недоступна' }; });
+      })).then(function (res) {
+        res.forEach(function (r) { if (!r.ok || / \(|сеть/.test(r.res)) bad.push({ name: e.name, what: r.what, res: r.res }); });
+        done++;
+        $('#checks-body').innerHTML = '<p class="muted">Проверяю ' + done + '/' + rows.length + '… найдено проблем: ' + bad.length + '</p>';
+        step(i + 1);
+      });
+    }
+    step(0);
+  }
+
+  /* ---------- история ---------- */
+  function loadHistory() {
+    $('#hist-body').innerHTML = '<p class="muted">Читаю историю…</p>';
+    ghJson('/repos/' + CFG.repo + '/commits?path=' + encodeURIComponent(CAT_FILE) + '&per_page=30').then(function (cs) {
+      $('#hist-body').innerHTML = '<div class="card">' + cs.map(function (c) {
+        var d = new Date(c.commit.author.date);
+        return '<div class="kv"><span>' + esc(c.commit.message.split('\n')[0]) +
+          '<br><span class="muted" style="font-size:12px">' + d.toLocaleString('ru-RU') + ' · ' + esc(c.sha.slice(0, 7)) + '</span></span>' +
+          '<button class="sm" data-restore="' + esc(c.sha) + '">Восстановить</button></div>';
+      }).join('') + '</div>';
+      $$('[data-restore]', $('#hist-body')).forEach(function (b) {
+        b.onclick = function () {
+          var sha = b.getAttribute('data-restore');
+          if (!confirm('Вернуть каталог к состоянию ' + sha.slice(0, 7) + '? Текущее состояние останется в истории.')) return;
+          getFile(CAT_FILE, sha).then(function (f) {
+            return putFile(CAT_FILE, f.text, 'Откат каталога к ' + sha.slice(0, 7), SHA);
+          }).then(function (r) {
+            SHA = (r.content && r.content.sha) || SHA;
+            toast('Каталог восстановлен', 'ok');
+            loadCatalog();
+          }).catch(function (e) { toast('Откат: ' + e.message, 'err'); });
+        };
+      });
+    }).catch(function (e) { $('#hist-body').innerHTML = '<p class="muted">' + esc(e.message) + '</p>'; });
+  }
+
+  /* ---------- сверка с основным сайтом ---------- */
+  function syncMain() {
+    fetch(CFG.main + '?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (main) {
+      MAIN_CAT = main;
+      var have = {};
+      (CAT || []).forEach(function (e) { have[e.slug] = e; });
+      var missing = main.filter(function (m) { return !have[m.slug]; });
+      var diff = [];
+      main.forEach(function (m) {
+        var c = have[m.slug];
+        if (c && c.name !== m.name && /\(.+\)\s*$/.test(m.name)) diff.push({ slug: m.slug, from: c.name, to: m.name, tags: m.searchTags });
+      });
+      var html = '<div class="card"><h3 style="margin:0 0 8px;font-size:15px">Чего нет на клоне (' + missing.length + ')</h3>' +
+        (missing.length ? '<p class="muted" style="font-size:13.5px">' + missing.slice(0, 60).map(function (m) { return esc(m.name); }).join(' · ') + '</p>'
+          : '<p class="muted" style="margin:0">Всё есть.</p>') + '</div>';
+      html += '<div class="card"><h3 style="margin:0 0 8px;font-size:15px">Разъехались названия (' + diff.length + ')</h3>' +
+        (diff.length ? '<button class="primary sm" id="btn-sync-names">Подтянуть все названия</button>' +
+          diff.map(function (d) { return '<div class="kv"><span>' + esc(d.from) + ' → <b>' + esc(d.to) + '</b></span><span class="muted" style="font-size:12px">' + esc(d.slug) + '</span></div>'; }).join('')
+          : '<p class="muted" style="margin:0">Названия совпадают.</p>') + '</div>';
+      $('#checks-body').innerHTML = html;
+      var b = $('#btn-sync-names');
+      if (b) b.onclick = function () {
+        diff.forEach(function (d) {
+          var c = have[d.slug];
+          c.name = d.to;
+          if (d.tags) c.searchTags = d.tags;
+        });
+        saveCatalog('Названия подтянуты с основного сайта (' + diff.length + ')').then(renderList);
+      };
+    }).catch(function (e) { toast('Сверка: ' + e.message, 'err'); });
+  }
+
+  /* ---------- события ---------- */
+  function bind() {
+    $('#self-url').textContent = location.href;
+
+    $('#btn-login').onclick = function () {
+      var t = $('#tok').value.trim();
+      if (!t) return;
+      $('#login-msg').textContent = 'Проверяю…';
+      login(t, $('#remember').checked).then(function () { $('#login-msg').textContent = ''; })
+        .catch(function (e) { $('#login-msg').textContent = e.message; });
+    };
+    $('#tok').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('#btn-login').click(); });
+    $('#btn-logout').onclick = logout;
+    $('#btn-forget').onclick = logout;
+
+    $$('.tabs button').forEach(function (b) {
+      b.onclick = function () {
+        $$('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        ['apps', 'stats', 'checks', 'hist', 'set'].forEach(function (t) {
+          $('#tab-' + t).classList.toggle('hidden', t !== b.getAttribute('data-tab'));
+        });
+        if (b.getAttribute('data-tab') === 'stats' && !$('#stats-body').innerHTML.trim()) loadStats();
+        if (b.getAttribute('data-tab') === 'hist') loadHistory();
+      };
+    });
+
+    $('#q').oninput = renderList;
+    $('#f-cat').onchange = renderList;
+    $('#f-flag').onchange = renderList;
+    $('#btn-add').onclick = addModal;
+
+    $('#list').addEventListener('click', function (ev) {
+      var t = ev.target.closest('button');
+      if (t && t.hasAttribute('data-edit')) return editModal(+t.getAttribute('data-edit'));
+      if (t && t.hasAttribute('data-del')) {
+        var i = +t.getAttribute('data-del');
+        if (confirm('Удалить «' + CAT[i].name + '» из каталога?')) {
+          var nm = CAT[i].name;
+          CAT.splice(i, 1);
+          saveCatalog('Удалена карточка: ' + nm).then(renderList);
+        }
+      }
+    });
+    $('#list').addEventListener('change', function (ev) {
+      var cb = ev.target.closest('input[data-sel]');
+      if (!cb) return;
+      var i = +cb.getAttribute('data-sel');
+      if (cb.checked) SELECTED.add(i); else SELECTED.delete(i);
+      $('#bulk').style.display = SELECTED.size ? 'flex' : 'none';
+      $('#bulk-n').textContent = SELECTED.size + ' выбрано';
+    });
+    $('#bulk-clear').onclick = function () { SELECTED.clear(); renderList(); };
+    $('#bulk-cat').onchange = function () {
+      var c = this.value; if (!c || !SELECTED.size) return;
+      var title = (CAT.find(function (x) { return x.category === c; }) || {}).categoryTitle || c;
+      SELECTED.forEach(function (i) { CAT[i].category = c; CAT[i].categoryTitle = title; });
+      var n = SELECTED.size; SELECTED.clear();
+      saveCatalog('Категория изменена у ' + n + ' карточек').then(renderList);
+    };
+    $('#bulk-hide').onclick = function () {
+      if (!SELECTED.size) return;
+      SELECTED.forEach(function (i) { CAT[i].hidden = true; });
+      var n = SELECTED.size; SELECTED.clear();
+      saveCatalog('Скрыто карточек: ' + n).then(renderList);
+    };
+    $('#bulk-show').onclick = function () {
+      if (!SELECTED.size) return;
+      SELECTED.forEach(function (i) { delete CAT[i].hidden; });
+      var n = SELECTED.size; SELECTED.clear();
+      saveCatalog('Показано карточек: ' + n).then(renderList);
+    };
+    $('#bulk-del').onclick = function () {
+      if (!SELECTED.size || !confirm('Удалить ' + SELECTED.size + ' карточек?')) return;
+      var idx = [].slice.call(SELECTED).sort(function (a, b) { return b - a; });
+      idx.forEach(function (i) { CAT.splice(i, 1); });
+      var n = idx.length; SELECTED.clear();
+      saveCatalog('Удалено карточек: ' + n).then(renderList);
+    };
+
+    $('#btn-reload-stats').onclick = loadStats;
+    $('#days').onchange = loadStats;
+    $('#btn-csv').onclick = statsCsv;
+    $('#btn-check').onclick = runChecks;
+    $('#btn-hist').onclick = loadHistory;
+    $('#btn-sync').onclick = syncMain;
+
+    $('#cfg-repo').value = CFG.repo;
+    $('#cfg-branch').value = CFG.branch;
+    $('#cfg-pages').value = CFG.pages;
+    $('#cfg-worker').value = CFG.worker;
+    $('#cfg-catalog').value = CFG.catalog;
+    $('#cfg-main').value = CFG.main;
+    $('#btn-save-cfg').onclick = function () {
+      CFG = {
+        repo: $('#cfg-repo').value.trim(), branch: $('#cfg-branch').value.trim(), pages: $('#cfg-pages').value.trim(),
+        worker: $('#cfg-worker').value.trim(), catalog: $('#cfg-catalog').value.trim(), main: $('#cfg-main').value.trim(),
+      };
+      localStorage.setItem(T_CFG, JSON.stringify(CFG));
+      toast('Настройки сохранены', 'ok');
+      updateWho();
+      loadCatalog();
+    };
+    $('#btn-export').onclick = function () { download(CAT_FILE, JSON.stringify(CAT, null, 1)); };
+    $('#btn-import').onclick = function () { $('#file-import').click(); };
+    $('#file-import').onchange = function () {
+      var f = this.files[0]; if (!f) return;
+      f.text().then(function (t) {
+        var d = safeParse(t);
+        if (!Array.isArray(d)) return toast('Это не массив карточек', 'err');
+        CAT = d;
+        saveCatalog('Импорт каталога (' + d.length + ' карточек)').then(renderList);
+      });
+    };
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    bind();
+    updateWho();
+    if (TOKEN) {
+      login(TOKEN, !!localStorage.getItem(T_CAT)).catch(function () {
+        logout();
+        $('#login-msg').textContent = 'Токен больше не подходит — войдите заново.';
+      });
+    }
+  });
+})();
