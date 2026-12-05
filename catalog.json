@@ -12,7 +12,9 @@
   "searchTags": "alrosa_air_company_auto",
   "addedAt": "2026-10-08",
   "category": "auto",
-  "categoryTitle": "Транспорт и авто"
+  "categoryTitle": "Транспорт и авто",
+  "description": "ТЕСТ ПРОВЕРКА АДМИНКИ",
+  "hidden": false
  },
  {
   "name": "Авито",
