@@ -127,7 +127,9 @@ body::after {
 .tabs,
 .toolbar,
 footer.footer,
-#apps-container {
+#apps-container,
+.apps,
+.info-line {
   position: relative;
   z-index: 1;
 }

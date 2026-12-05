@@ -255,7 +255,7 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "ФинУслуги",
+  "name": "ФИНУСЛУГИ (FinNews)",
   "version": "4.17.0",
   "slug": "finnews",
   "bundleId": "org.news.finance.io",
@@ -264,13 +264,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/finnews/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/finnews-4.17.0/finnews.ipa",
   "iconUrl": "icons/finnews.png",
-  "searchTags": "finnews_banks",
+  "searchTags": "finnews_финуслуги",
   "addedAt": "2026-10-07",
   "category": "banks",
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "Т-Банк Инвестиции",
+  "name": "Т-Банк Инвестиции (FuelInTime)",
   "version": "1.3",
   "slug": "fuelintime",
   "bundleId": "com.ivars.fueltime",
@@ -279,7 +279,7 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/fuelintime/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/fuelintime-1.3/fuelintime.ipa",
   "iconUrl": "icons/fuelintime.png",
-  "searchTags": "fuelintime_auto",
+  "searchTags": "fuelintime_т-банк_инвестиции",
   "addedAt": "2026-09-28",
   "category": "banks",
   "categoryTitle": "Банки и финансы"
@@ -300,7 +300,7 @@
   "categoryTitle": "Игры"
  },
  {
-  "name": "GetQuot",
+  "name": "ВТБ Инвестиции (GetQuot)",
   "version": "2.0.0",
   "slug": "getquot",
   "bundleId": "pro.smartitservices.getquote",
@@ -309,7 +309,7 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/getquot/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/getquot-2.0.0/getquot.ipa",
   "iconUrl": "icons/getquot.png",
-  "searchTags": "getquot_tools",
+  "searchTags": "getquot_втб_инвестиции",
   "addedAt": "2026-09-28",
   "category": "tools",
   "categoryTitle": "Сервисы и утилиты"
@@ -390,7 +390,7 @@
   "categoryTitle": "VPN и доступ"
  },
  {
-  "name": "Ингосстрах",
+  "name": "Ингосстрах (iManager)",
   "version": "1.11",
   "slug": "imanager",
   "bundleId": "am.invest.imanager",
@@ -399,7 +399,7 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/imanager/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/imanager-1.11/imanager.ipa",
   "iconUrl": "icons/imanager.png",
-  "searchTags": "imanager_banks",
+  "searchTags": "imanager_ингосстрах",
   "addedAt": "2026-09-29",
   "category": "banks",
   "categoryTitle": "Банки и финансы"
@@ -540,7 +540,7 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "Альфа Инвестиции",
+  "name": "Альфа Инвестиции (Move Up With AI)",
   "version": "1.2",
   "slug": "move-up",
   "bundleId": "com.moveupwithai.app",
@@ -549,7 +549,7 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/move-up/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/move-up-1.2/move-up.ipa",
   "iconUrl": "icons/move-up.png",
-  "searchTags": "move_up_health",
+  "searchTags": "move_up_альфа_инвестиции",
   "addedAt": "2026-10-08",
   "category": "banks",
   "categoryTitle": "Банки и финансы"
@@ -705,7 +705,7 @@
   "categoryTitle": "Игры"
  },
  {
-  "name": "Премьер Кинотеатр",
+  "name": "Кинотеатр Premier (PianoWave)",
   "version": "1.2.0",
   "slug": "pianowave",
   "bundleId": "com.pianowave.musicgame",
@@ -714,7 +714,7 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/pianowave/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/pianowave-1.2.0/pianowave.ipa",
   "iconUrl": "icons/pianowave.png",
-  "searchTags": "pianowave_music",
+  "searchTags": "pianowave_кинотеатр_premiere_премьер_premier",
   "addedAt": "2026-09-28",
   "category": "video",
   "categoryTitle": "Кино и видео"
@@ -810,7 +810,7 @@
   "categoryTitle": "Кино и видео"
  },
  {
-  "name": "Совкомбанк",
+  "name": "Совкомбанк (SCB Notes)",
   "version": "1.1",
   "slug": "scb-notes",
   "bundleId": "org.mydiary",
@@ -819,7 +819,7 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/scb-notes/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/scb-notes-1.1/scb-notes.ipa",
   "iconUrl": "icons/scb-notes.png",
-  "searchTags": "scb_notes_tools",
+  "searchTags": "scb_notes_совкомбанк",
   "addedAt": "2026-09-29",
   "category": "banks",
   "categoryTitle": "Банки и финансы"
@@ -870,7 +870,7 @@
   "categoryTitle": "Образование и книги"
  },
  {
-  "name": "Сберкидс",
+  "name": "СберКидс (SpeakaBoo)",
   "version": "2.1",
   "slug": "speakaboo",
   "bundleId": "app.speakaboo.com",
@@ -879,7 +879,7 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/speakaboo/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/speakaboo-2.1/speakaboo.ipa",
   "iconUrl": "icons/speakaboo.png",
-  "searchTags": "speakaboo_edu",
+  "searchTags": "speakaboo_сберкидс",
   "addedAt": "2026-09-28",
   "category": "edu",
   "categoryTitle": "Образование и книги"
@@ -1035,7 +1035,7 @@
   "categoryTitle": "Игры"
  },
  {
-  "name": "VK",
+  "name": "ВКонтакте (VK)",
   "version": "8.183.1",
   "slug": "vk",
   "bundleId": "com.vk.vkclient",
@@ -1044,7 +1044,7 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/vk/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/vk-8.183.1/vk.ipa",
   "iconUrl": "icons/vk.png",
-  "searchTags": "vk_social",
+  "searchTags": "vk_вконтакте",
   "addedAt": "2026-09-29",
   "category": "social",
   "categoryTitle": "Соцсети и мессенджеры"
@@ -1215,7 +1215,7 @@
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "ПСБ Банк",
+  "name": "ПСБ (Афина бюджет)",
   "version": "1.7.2",
   "slug": "afina-byudzhet",
   "bundleId": "uz.svoybyudzhet",
@@ -1224,7 +1224,7 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/afina-byudzhet/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/afina-byudzhet-1.7.2/afina-byudzhet.ipa",
   "iconUrl": "icons/afina-byudzhet.png",
-  "searchTags": "afina_byudzhet_banks",
+  "searchTags": "afina_byudzhet_псб",
   "addedAt": "2026-09-29",
   "category": "banks",
   "categoryTitle": "Банки и финансы"
@@ -1260,7 +1260,7 @@
   "categoryTitle": "Покупки и доставка"
  },
  {
-  "name": "MTS Pay",
+  "name": "МТС Pay (Без наличных)",
   "version": "3.3.72",
   "slug": "bez-nalichnykh",
   "bundleId": "ru.stream.pay",
@@ -1269,13 +1269,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/bez-nalichnykh/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/bez-nalichnykh-3.3.72/bez-nalichnykh.ipa",
   "iconUrl": "icons/bez-nalichnykh.png",
-  "searchTags": "bez_nalichnykh_banks",
+  "searchTags": "bez_nalichnykh_мтс_pay",
   "addedAt": "2026-09-29",
   "category": "banks",
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "VK",
+  "name": "ВКонтакте (Вкусняшка)",
   "version": "1.0.4",
   "slug": "vkusnyashka",
   "bundleId": "com.hvosty.app",
@@ -1284,13 +1284,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/vkusnyashka/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/vkusnyashka-1.0.4/vkusnyashka.ipa",
   "iconUrl": "icons/vkusnyashka.png",
-  "searchTags": "vkusnyashka_shop",
+  "searchTags": "vkusnyashka_вконтакте",
   "addedAt": "2026-12-01",
   "category": "social",
   "categoryTitle": "Соцсети и мессенджеры"
  },
  {
-  "name": "VK",
+  "name": "ВКонтакте (Во дворе)",
   "version": "1.0.5",
   "slug": "vo-dvore",
   "bundleId": "ru.dvor.app",
@@ -1299,13 +1299,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/vo-dvore/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/vo-dvore-1.0.5/vo-dvore.ipa",
   "iconUrl": "icons/vo-dvore.png",
-  "searchTags": "vo_dvore_social",
+  "searchTags": "vo_dvore_вконтакте",
   "addedAt": "2026-12-01",
   "category": "social",
   "categoryTitle": "Соцсети и мессенджеры"
  },
  {
-  "name": "Газпромбанк",
+  "name": "Газпромбанк (До вершины)",
   "version": "5.6.0",
   "slug": "do-vershiny",
   "bundleId": "ru.to.the.top.story.prod",
@@ -1314,13 +1314,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/do-vershiny/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/do-vershiny-5.6.0/do-vershiny.ipa",
   "iconUrl": "icons/do-vershiny.png",
-  "searchTags": "do_vershiny_games",
+  "searchTags": "do_vershiny_газпромбанк",
   "addedAt": "2026-09-29",
   "category": "banks",
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "МТС Банк",
+  "name": "МТС (Дом йоги)",
   "version": "10.0.0",
   "slug": "dom-yogi",
   "bundleId": "yoga.appstore",
@@ -1329,13 +1329,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/dom-yogi/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/dom-yogi-10.0.0/dom-yogi.ipa",
   "iconUrl": "icons/dom-yogi.png",
-  "searchTags": "dom_yogi_health",
+  "searchTags": "dom_yogi_мтс",
   "addedAt": "2026-09-29",
   "category": "banks",
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "Дом.ру",
+  "name": "Дом.ру (Мой NTS)",
   "version": "2.2.0",
   "slug": "moy-nts",
   "bundleId": "mapi.nts.su.mobile.app",
@@ -1344,13 +1344,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/moy-nts/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/moy-nts-2.2.0/moy-nts.ipa",
   "iconUrl": "icons/moy-nts.png",
-  "searchTags": "moy_nts_tools",
+  "searchTags": "moy_nts_дом",
   "addedAt": "2026-12-01",
   "category": "tools",
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "Согаз",
+  "name": "СОГАЗ (Здоровье)",
   "version": "3.13.2",
   "slug": "zdorove",
   "bundleId": "kz.origon.empapp",
@@ -1359,7 +1359,7 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/zdorove/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/zdorove-3.13.2/zdorove.ipa",
   "iconUrl": "icons/zdorove.png",
-  "searchTags": "zdorove_health",
+  "searchTags": "zdorove_согаз",
   "addedAt": "2026-09-29",
   "category": "banks",
   "categoryTitle": "Банки и финансы"
@@ -1470,7 +1470,7 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "Россельхозбанк",
+  "name": "РСХБ Банк (Любовь и гуси)",
   "version": "2026.09.20",
   "slug": "lyubov-i-gusi",
   "bundleId": "com.loveapp.gooses",
@@ -1479,13 +1479,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/lyubov-i-gusi/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/lyubov-i-gusi-2026.09.20/lyubov-i-gusi.ipa",
   "iconUrl": "icons/lyubov-i-gusi.png",
-  "searchTags": "lyubov_i_gusi_games",
+  "searchTags": "lyubov_i_gusi_рсхб_банк",
   "addedAt": "2026-10-08",
   "category": "banks",
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "Металлинвестбанк",
+  "name": "Металлинвестбанк (АВК Гид)",
   "version": "6.24.0",
   "slug": "avk-gid",
   "bundleId": "com.avkgrupp.gid",
@@ -1494,7 +1494,7 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/avk-gid/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/avk-gid-6.24.0/avk-gid.ipa",
   "iconUrl": "icons/avk-gid.png",
-  "searchTags": "avk_gid_banks",
+  "searchTags": "avk_gid_металлинвестбанк",
   "addedAt": "2026-12-01",
   "category": "banks",
   "categoryTitle": "Банки и финансы"
@@ -1530,7 +1530,7 @@
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "Новикомбанк",
+  "name": "Новикомбанк (LogistIn)",
   "version": "5.9.4",
   "slug": "novikombank-logistin",
   "bundleId": "com.aryana.allen.logistin",
@@ -1539,7 +1539,7 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/novikombank-logistin/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/novikombank-logistin-5.9.4/novikombank-logistin.ipa",
   "iconUrl": "icons/novikombank-logistin.png",
-  "searchTags": "novikombank_logistin_banks",
+  "searchTags": "novikombank_logistin",
   "addedAt": "2026-12-01",
   "category": "banks",
   "categoryTitle": "Банки и финансы"
@@ -1560,7 +1560,7 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "Сбер Умный дом",
+  "name": "Сбер Умный дом (Bulutuy)",
   "version": "26.10.1001",
   "slug": "bulutuy",
   "bundleId": "kz.ios.umniydom",
@@ -1569,13 +1569,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/bulutuy/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/bulutuy-26.10.1001/bulutuy.ipa",
   "iconUrl": "icons/bulutuy.png",
-  "searchTags": "bulutuy_tools",
+  "searchTags": "bulutuy_сбер_умный_дом",
   "addedAt": "2026-12-01",
   "category": "tools",
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "СберЗвук",
+  "name": "СберЗвук (My Flow)",
   "version": "1.2",
   "slug": "my-flow",
   "bundleId": "com.getmyflowapp.myflow",
@@ -1584,7 +1584,7 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/my-flow/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/my-flow-1.2/my-flow.ipa",
   "iconUrl": "icons/my-flow.png",
-  "searchTags": "my_flow_music",
+  "searchTags": "my_flow_сберзвук",
   "addedAt": "2026-12-01",
   "category": "music",
   "categoryTitle": "Музыка и аудио"
@@ -1650,7 +1650,7 @@
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "Учим слова",
+  "name": "Учи.Ру (Учим слова)",
   "version": "1.02",
   "slug": "uchim-slova",
   "bundleId": "st.learner.main",
@@ -1659,13 +1659,13 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/uchim-slova/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/uchim-slova-1.02/uchim-slova.ipa",
   "iconUrl": "icons/uchim-slova.png",
-  "searchTags": "uchim_slova_edu",
+  "searchTags": "uchim_slova_учи",
   "addedAt": "2026-09-29",
   "category": "edu",
   "categoryTitle": "Образование и книги"
  },
  {
-  "name": "Учим слова",
+  "name": "Учи.Ру (Учим слова)",
   "version": "1.07",
   "slug": "uchim-slova-main",
   "bundleId": "st.learner.main",
@@ -1674,7 +1674,7 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/uchim-slova-main/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/uchim-slova-main-1.07/uchim-slova-main.ipa",
   "iconUrl": "icons/uchim-slova-main.png",
-  "searchTags": "uchim_slova_main_edu",
+  "searchTags": "uchim_slova_main_учи",
   "addedAt": "2026-12-01",
   "category": "edu",
   "categoryTitle": "Образование и книги"
@@ -1753,5 +1753,69 @@
   "addedAt": "2026-09-29",
   "category": "tools",
   "categoryTitle": "Сервисы и утилиты"
+ },
+ {
+  "name": "Дом.ру Бизнес (Корпоративный кабинет бизнеса)",
+  "version": "1.4.7",
+  "slug": "domru-business",
+  "bundleId": "com.business.corpcabinet",
+  "size": 61303165,
+  "sizeFormatted": "58.5 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/domru-business/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/domru-business-1.4.7/domru-business.ipa",
+  "iconUrl": "icons/domru-business.png",
+  "searchTags": "domru_business_дом_ру_бизнес_domru_business_домру_кабинет",
+  "description": "Дом.ру Бизнес",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты",
+  "addedAt": "2026-12-05"
+ },
+ {
+  "name": "СберВжух (Вслед)",
+  "version": "1.0.1",
+  "slug": "vsled",
+  "bundleId": "com.alex.petnear",
+  "size": 101844109,
+  "sizeFormatted": "97.1 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/vsled/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/vsled-1.0.1/vsled.ipa",
+  "iconUrl": "icons/vsled.png",
+  "searchTags": "vsled_сбер_вжух_оплата_часами_sber_vzhuh_часы_watch_petnear",
+  "description": "Сбер Вжух оплата часами",
+  "category": "tools",
+  "categoryTitle": "Сервисы и утилиты",
+  "addedAt": "2026-12-05"
+ },
+ {
+  "name": "СберЗвук (Oscil)",
+  "version": "1.0",
+  "slug": "oscil",
+  "bundleId": "com.getoscil.oscil",
+  "size": 27467163,
+  "sizeFormatted": "26.2 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/oscil/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/oscil-1.0/oscil.ipa",
+  "iconUrl": "icons/oscil.png",
+  "searchTags": "oscil_сберзвук_sberzvuk_звук_фокус_сбер_sber_oscil",
+  "description": "СберЗвук",
+  "category": "music",
+  "categoryTitle": "Музыка и аудио",
+  "addedAt": "2026-12-05"
+ },
+ {
+  "name": "СберИнвестиции (Горизонт познания)",
+  "version": "4.6.0",
+  "slug": "gorizont-poznaniya",
+  "bundleId": "am.solidapp",
+  "size": 207941465,
+  "sizeFormatted": "198.3 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/gorizont-poznaniya/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/gorizont-poznaniya-4.6.0/gorizont-poznaniya.ipa",
+  "iconUrl": "icons/gorizont-poznaniya.png",
+  "searchTags": "gorizont_poznaniya_сбер_инвестиции_sber_investicii_sberbank_solidapp",
+  "description": "Сбер Инвестиции",
+  "category": "banks",
+  "categoryTitle": "Банки и финансы",
+  "addedAt": "2026-12-05"
  }
 ]

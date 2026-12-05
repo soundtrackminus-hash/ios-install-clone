@@ -85,7 +85,7 @@
   "size": 141476499,
   "slug": "sharleen-getquot",
   "entry": {
-   "name": "GetQuot",
+   "name": "ВТБ Инвестиции (GetQuot)",
    "version": "2.0.0",
    "slug": "sharleen-getquot",
    "bundleId": "pro.smartitservices.getquote",
@@ -94,7 +94,7 @@
    "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/sharleen-getquot/manifest.plist",
    "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/sharleen-getquot-2.0.0/6775435476.ipa",
    "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/sharleen-getquot.png",
-   "searchTags": "sharleen_getquot"
+   "searchTags": "sharleen_getquot_втб_инвестиции"
   },
   "name": "GetQuot",
   "description": "ВТБ инвестиции старое"
@@ -105,7 +105,7 @@
   "size": 38575581,
   "slug": "sharleen-kafario",
   "entry": {
-   "name": "Kafario",
+   "name": "ВТБ Инвестиции (Kafario)",
    "version": "2.1.0",
    "slug": "sharleen-kafario",
    "bundleId": "com.samuelfab.kafario",
@@ -114,7 +114,7 @@
    "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/sharleen-kafario/manifest.plist",
    "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/sharleen-kafario-2.1.0/6803519628.ipa",
    "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/sharleen-kafario.png",
-   "searchTags": "sharleen_kafario"
+   "searchTags": "sharleen_kafario_втб_инвестиции"
   },
   "name": "Kafario",
   "description": "ВТБ инвестиции"
@@ -125,7 +125,7 @@
   "size": 7105099,
   "slug": "sharleen-logistin",
   "entry": {
-   "name": "LogistIn",
+   "name": "Новикомбанк (LogistIn)",
    "version": "5.9.1",
    "slug": "sharleen-logistin",
    "bundleId": "com.aryana.allen.logistin",
@@ -134,7 +134,7 @@
    "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/sharleen-logistin/manifest.plist",
    "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/sharleen-logistin-5.9.1/LogistIn.ipa",
    "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/sharleen-logistin.png",
-   "searchTags": "sharleen_logistin"
+   "searchTags": "sharleen_logistin_новикомбанк"
   },
   "name": "LogistIn",
   "description": "Новиком банк"
@@ -165,7 +165,7 @@
   "size": 26330624,
   "slug": "sharleen-myflow",
   "entry": {
-   "name": "My Flow",
+   "name": "СберЗвук (My Flow)",
    "version": "1.2",
    "slug": "sharleen-myflow",
    "bundleId": "com.getmyflowapp.myflow",
@@ -174,7 +174,7 @@
    "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/sharleen-myflow/manifest.plist",
    "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/sharleen-myflow-1.2/MyFlow.ipa",
    "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/sharleen-myflow.png",
-   "searchTags": "sharleen_myflow"
+   "searchTags": "sharleen_myflow_сберзвук"
   },
   "name": "My Flow",
   "description": "СберЗвук"
@@ -347,7 +347,7 @@
   "size": 99046090,
   "slug": "sharleen-zdorove",
   "entry": {
-   "name": "Здоровье",
+   "name": "СОГАЗ (Здоровье)",
    "version": "3.13.2",
    "slug": "sharleen-zdorove",
    "bundleId": "kz.origon.empapp",
@@ -356,7 +356,7 @@
    "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/sharleen-zdorove/manifest.plist",
    "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/sharleen-zdorove-3.13.2/6448322800.ipa",
    "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/sharleen-zdorove.png",
-   "searchTags": "sharleen_zdorove"
+   "searchTags": "sharleen_zdorove_согаз"
   },
   "name": "Здоровье",
   "description": "СОГАЗ"

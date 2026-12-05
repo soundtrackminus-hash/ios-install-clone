@@ -26,7 +26,7 @@
   "description": "Йота"
  },
  {
-  "name": "Bulutuy",
+  "name": "Сбер Умный дом (Bulutuy)",
   "version": "26.6.1000",
   "slug": "sm-bulutuy-26.6.1000",
   "bundleId": "kz.ios.umniydom",
@@ -35,11 +35,11 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/sm-bulutuy-26.6.1000/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/sm-bulutuy-26.6.1000/umniydom.ipa",
   "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/sm-bulutuy-26.6.1000.png",
-  "searchTags": "sm_bulutuy_26_6_1000",
+  "searchTags": "sm_bulutuy_26_6_1000_сбер_умный_дом",
   "description": "Умный дом Сбера"
  },
  {
-  "name": "GetQuot",
+  "name": "ВТБ Инвестиции (GetQuot)",
   "version": "2.0.0",
   "slug": "o-getquot",
   "bundleId": "pro.smartitservices.getquote",
@@ -48,11 +48,11 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-getquot/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-getquot-2.0.0/o-getquot.ipa",
   "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-getquot.png",
-  "searchTags": "o_getquot",
+  "searchTags": "o_getquot_втб_инвестиции",
   "description": "ВТБ инвестиции старое"
  },
  {
-  "name": "Kafario",
+  "name": "ВТБ Инвестиции (Kafario)",
   "version": "2.1.0",
   "slug": "o-kafario",
   "bundleId": "com.samuelfab.kafario",
@@ -61,11 +61,11 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-kafario/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-kafario-2.1.0/o-kafario.ipa",
   "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-kafario.png",
-  "searchTags": "o_kafario",
+  "searchTags": "o_kafario_втб_инвестиции",
   "description": "ВТБ инвестиции"
  },
  {
-  "name": "LogistIn",
+  "name": "Новикомбанк (LogistIn)",
   "version": "5.9.1",
   "slug": "sm-logistin",
   "bundleId": "com.aryana.allen.logistin",
@@ -74,7 +74,7 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/sm-logistin/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/sm-logistin-5.9.1/LogistIn.ipa",
   "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/sm-logistin.png",
-  "searchTags": "sm_logistin",
+  "searchTags": "sm_logistin_новикомбанк",
   "description": "Новиком банк"
  },
  {
@@ -91,7 +91,7 @@
   "description": "Совкомбанк Бизнес"
  },
  {
-  "name": "My Flow",
+  "name": "СберЗвук (My Flow)",
   "version": "1.2",
   "slug": "sm-myflow",
   "bundleId": "com.getmyflowapp.myflow",
@@ -100,7 +100,7 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/sm-myflow/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/sm-myflow-1.2/MyFlow.ipa",
   "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/sm-myflow.png",
-  "searchTags": "sm_myflow",
+  "searchTags": "sm_myflow_сберзвук",
   "description": "СберЗвук"
  },
  {
@@ -117,7 +117,7 @@
   "description": "Фотогалерея Photos"
  },
  {
-  "name": "PianoWave",
+  "name": "Кинотеатр Premier (PianoWave)",
   "version": "1.2.0",
   "slug": "o-pianowave",
   "bundleId": "com.pianowave.musicgame",
@@ -126,7 +126,7 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-pianowave/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-pianowave-1.2.0/o-pianowave.ipa",
   "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-pianowave.png",
-  "searchTags": "o_pianowave",
+  "searchTags": "o_pianowave_кинотеатр_premiere_премьер_premier",
   "description": "Музыкальное приложение PianoWave"
  },
  {
@@ -195,7 +195,7 @@
   "description": "Газпромнефть"
  },
  {
-  "name": "Здоровье",
+  "name": "СОГАЗ (Здоровье)",
   "version": "3.13.2",
   "slug": "sm-zdorove",
   "bundleId": "kz.origon.empapp",
@@ -204,7 +204,7 @@
   "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/sm-zdorove/manifest.plist",
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/sm-zdorove-3.13.2/sm-zdorove.ipa",
   "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/sm-zdorove.png",
-  "searchTags": "sm_zdorove",
+  "searchTags": "sm_zdorove_согаз",
   "description": "СОГАЗ"
  },
  {

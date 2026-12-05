@@ -22,16 +22,16 @@
 
   function makeFlake(initial) {
     var rnd = Math.random();
-    var radius = (rnd < 0.72 ? 1 : rnd < 0.94 ? 2 : 3) * dpr * (0.75 + Math.random() * 0.6);
+    var radius = (rnd < 0.66 ? 1.4 : rnd < 0.92 ? 2.8 : 4.2) * dpr * (0.8 + Math.random() * 0.55);
     return {
       x: Math.random() * W,
       y: initial ? Math.random() * H : -radius * 4,
       r: radius,
-      vy: (0.28 + Math.random() * 0.85) * dpr * (radius / dpr > 2 ? 1.25 : 1),
+      vy: (0.30 + Math.random() * 0.85) * dpr * (radius / dpr > 2.6 ? 1.3 : 1),
       vx: (Math.random() - 0.5) * 0.28 * dpr,
       phase: Math.random() * Math.PI * 2,
       speed: 0.008 + Math.random() * 0.018,
-      alpha: 0.3 + Math.random() * 0.5
+      alpha: 0.5 + Math.random() * 0.45
     };
   }
 
@@ -67,7 +67,7 @@
       if (f.x > W + f.r * 2) f.x = -f.r;
 
       if (light) {
-        ctx.fillStyle = 'rgba(104, 143, 199, ' + (f.alpha * 0.95).toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(86, 126, 191, ' + (f.alpha * 0.98).toFixed(3) + ')';
       } else {
         ctx.fillStyle = 'rgba(255, 255, 255, ' + f.alpha.toFixed(3) + ')';
       }
@@ -76,12 +76,12 @@
       ctx.fill();
 
       // у крупных — мягкое свечение
-      if (f.r > 2 * dpr) {
+      if (f.r > 2.4 * dpr) {
         ctx.fillStyle = light
-          ? 'rgba(140, 178, 225, ' + (f.alpha * 0.22).toFixed(3) + ')'
-          : 'rgba(255, 255, 255, ' + (f.alpha * 0.22).toFixed(3) + ')';
+          ? 'rgba(126, 165, 222, ' + (f.alpha * 0.30).toFixed(3) + ')'
+          : 'rgba(255, 255, 255, ' + (f.alpha * 0.30).toFixed(3) + ')';
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r * 2.1, 0, Math.PI * 2);
+        ctx.arc(f.x, f.y, f.r * 2.3, 0, Math.PI * 2);
         ctx.fill();
       }
     }
