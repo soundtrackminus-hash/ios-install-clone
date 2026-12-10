@@ -604,3 +604,74 @@ body.no-scroll { overflow: hidden; }
   .header__note,
   .footer { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); }
 }
+/* ---------- группы: карточка внутри карточки ---------- */
+.app-card--group { gap: 0; }
+
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.group-head .app-card__icon { width: 46px; height: 46px; }
+
+.group-head .app-card__info { display: block; }
+
+.group-head .app-card__name { display: block; }
+
+.group-head .app-card__meta { display: block; }
+
+.group-mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  height: 100%;
+}
+
+.group-mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.group-arrow {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 13px;
+  transition: transform 0.22s ease;
+}
+
+.app-card--group.is-open .group-arrow { transform: rotate(180deg); }
+
+.group-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 11px;
+  padding-top: 11px;
+  border-top: 1px dashed var(--stroke-soft);
+}
+
+.group-body .app-card {
+  background: var(--glass-soft);
+  box-shadow: none;
+}
+
+.group-body .app-card__name { font-size: 0.86rem; }
+
+.ver-item__def {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--accent);
+  border: 1px solid rgba(10, 124, 255, 0.35);
+  background: rgba(10, 124, 255, 0.08);
+  vertical-align: 1px;
+}

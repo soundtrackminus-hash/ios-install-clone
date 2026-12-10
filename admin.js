@@ -240,6 +240,30 @@
     if (!e) return;
     var cats = {};
     (CAT || []).forEach(function (x) { if (x.categoryTitle) cats[x.categoryTitle] = x.category; });
+
+    // все версии этого же приложения (по ключу карточки на сайте)
+    var sib = [];
+    if (!isNew && e.name) {
+      var ek = appKey(e.name);
+      (CAT || []).forEach(function (x, i) { if (appKey(x.name) === ek) sib.push({ i: i, e: x }); });
+    }
+    var defBlock = '';
+    if (sib.length > 1) {
+      var anyDef = sib.some(function (x) { return x.e['default'] === true; });
+      defBlock = '<div class="field"><label>Версия по умолчанию на карточке сайта</label>' +
+        '<div style="border:1px solid var(--line);border-radius:12px;padding:6px">' +
+        sib.map(function (x) {
+          return '<label class="row chk" style="gap:8px;padding:5px 6px;margin:0">' +
+            '<input type="radio" name="e-def" value="' + x.i + '"' + (x.e['default'] === true ? ' checked' : '') + '>' +
+            '<span style="color:var(--txt);font-size:14px">v' + esc(x.e.version || '?') + '</span>' +
+            '<span class="muted" style="font-size:12px">' + esc(x.e.addedAt || '') + ' · ' + fmtSize(x.e.size || x.e.ipaSize) + '</span>' +
+          '</label>';
+        }).join('') +
+        '<label class="row chk" style="gap:8px;padding:5px 6px;margin:0">' +
+          '<input type="radio" name="e-def" value="-1"' + (anyDef ? '' : ' checked') + '>' +
+          '<span style="color:var(--txt);font-size:14px">самая новая (авто)</span>' +
+        '</label></div></div>';
+    }
     var html =
       '<div class="grid2">' +
         '<div class="field"><label>Название (как на карточке)</label><input id="e-name" value="' + esc(e.name) + '"></div>' +
@@ -252,6 +276,7 @@
           }).join('') + '</select></div>' +
         '<div class="field"><label>Новая категория (заголовок)</label><input id="e-catt" value="' + esc(e.categoryTitle || '') + '" placeholder="напр. Банки и финансы"></div>' +
       '</div>' +
+      defBlock +
       '<div class="grid2">' +
         '<div class="field"><label>Версия</label><input id="e-ver" value="' + esc(e.version || '') + '"></div>' +
         '<div class="field"><label>Bundle ID</label><input id="e-bid" value="' + esc(e.bundleId || '') + '"></div>' +
@@ -304,6 +329,13 @@
           CAT.push(o);
         } else {
           CAT[idx] = o;
+        }
+        // версия по умолчанию: снимаем флаг со всех версий, ставим на выбранную
+        var pick = $('input[name="e-def"]:checked', host);
+        if (sib.length > 1) {
+          var pi = pick ? +pick.value : -1;
+          sib.forEach(function (x) { delete CAT[x.i]['default']; });
+          if (pi >= 0) CAT[pi]['default'] = true;
         }
         var ensureManifest = isNew ? ensureManifestFor(o) : Promise.resolve();
         $('#e-save', host).disabled = true;
@@ -796,6 +828,193 @@
     }).catch(function (e) { toast('Сверка: ' + e.message, 'err'); });
   }
 
+
+  /* ---------- группы: карточка внутри карточки ---------- */
+  var GRP_FILE = 'groups.json';
+  var GRP = null, GRP_SHA = '';
+
+  function normName(n) { return String(n || '').replace(/\s*\([^)]*\)\s*$/, '').trim(); }
+  function appKey(n) { return normName(n).toLowerCase().replace(/[\s\-–—.,:;'"«»()\/]/g, ''); }
+
+  // уникальные карточки текущего каталога (по ключу, как на сайте)
+  function cardsOfCat() {
+    var map = {}, list = [];
+    (CAT || []).forEach(function (e) {
+      var k = appKey(e.name);
+      if (!map[k]) { map[k] = { key: k, name: normName(e.name), n: 0 }; list.push(map[k]); }
+      map[k].n++;
+    });
+    return list.sort(function (a, b) { return a.name.localeCompare(b.name, 'ru'); });
+  }
+
+  function loadGroups() {
+    return getFile(GRP_FILE).then(function (f) {
+      GRP_SHA = f.sha;
+      GRP = safeParse(f.text);
+      if (!Array.isArray(GRP)) GRP = [];
+      renderGroups();
+    }).catch(function (e) {
+      if (/Not Found|404/i.test(e.message)) { GRP = []; GRP_SHA = ''; renderGroups(); return; }
+      toast('Группы: ' + e.message, 'err');
+    });
+  }
+  function saveGroups(msg) {
+    var text = JSON.stringify(GRP, null, 1) + '\n';
+    return putFile(GRP_FILE, text, msg, GRP_SHA).then(function (r) {
+      GRP_SHA = (r.content && r.content.sha) || GRP_SHA;
+      toast('Сохранено: ' + msg, 'ok');
+    }).catch(function (e) {
+      if (/does not match|conflict|422/i.test(e.message)) {
+        return loadGroups().then(function () { toast('groups.json изменился, обновите', 'err'); });
+      }
+      toast('Ошибка сохранения: ' + e.message, 'err');
+      throw e;
+    });
+  }
+
+  function renderGroups() {
+    var host = $('#groups-body');
+    if (!host) return;
+    if (!GRP) { host.innerHTML = '<p class="muted">Загружаю…</p>'; return; }
+    var cards = cardsOfCat(), byKey = {};
+    cards.forEach(function (c) { byKey[c.key] = c; });
+
+    var html = '<div class="card"><div class="row">' +
+      '<button class="primary" id="grp-add">+ Новая группа</button>' +
+      '<span class="spacer"></span>' +
+      '<span class="muted" style="font-size:13px">groups.json · ' + GRP.length + '</span>' +
+      '</div><p class="muted" style="font-size:12.5px;margin:9px 0 0">' +
+      'Группа — это карточка на главной, внутри которой лежат другие приложения «карточками в карточке». ' +
+      'Участники убираются из общего списка. «Порядок»: чем меньше число, тем выше группа.</p></div>';
+
+    html += GRP.map(function (gd, i) {
+      var mem = (gd.members || []).map(function (m) { return byKey[m.key] || { name: m.name || m.key, n: 0 }; });
+      return '<div class="card">' +
+        '<div class="row">' +
+          '<b style="font-size:15px">' + esc(gd.title || '(без названия)') + '</b>' +
+          '<span class="tag">' + mem.length + ' прилож.</span>' +
+          (gd.section === 'games' ? '<span class="tag">Игры</span>' : '') +
+          '<span class="spacer"></span>' +
+          '<button class="sm" data-gup="' + i + '" title="выше">↑</button>' +
+          '<button class="sm" data-gdown="' + i + '" title="ниже">↓</button>' +
+          '<button class="sm" data-gedit="' + i + '">✎</button>' +
+          '<button class="sm danger" data-gdel="' + i + '">✕</button>' +
+        '</div>' +
+        (gd.subtitle ? '<div class="muted" style="font-size:13px;margin-top:4px">' + esc(gd.subtitle) + '</div>' : '') +
+        '<div class="muted" style="font-size:12.5px;margin-top:6px">' +
+          (mem.length
+            ? mem.map(function (m) { return esc(m.name) + (m.n > 1 ? ' (' + m.n + ' вер.)' : ''); }).join(' · ')
+            : 'пусто — отметьте приложения в правке') +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    if (!GRP.length) html += '<div class="card muted">Групп пока нет. Нажми «+ Новая группа».</div>';
+    host.innerHTML = html;
+
+    $('#grp-add').onclick = function () { groupModal(-1); };
+    $$('[data-gedit]', host).forEach(function (b) { b.onclick = function () { groupModal(+b.getAttribute('data-gedit')); }; });
+    $$('[data-gup]', host).forEach(function (b) { b.onclick = function () { moveGroup(+b.getAttribute('data-gup'), -1); }; });
+    $$('[data-gdown]', host).forEach(function (b) { b.onclick = function () { moveGroup(+b.getAttribute('data-gdown'), 1); }; });
+    $$('[data-gdel]', host).forEach(function (b) {
+      b.onclick = function () {
+        var i = +b.getAttribute('data-gdel');
+        if (!confirm('Удалить группу «' + (GRP[i].title || '') + '»? Приложения вернутся в общий список.')) return;
+        var t = GRP[i].title;
+        GRP.splice(i, 1);
+        saveGroups('Удалена группа: ' + t).then(function () { renderGroups(); renderList(); });
+      };
+    });
+  }
+
+  function moveGroup(i, dir) {
+    var j = i + dir;
+    if (j < 0 || j >= GRP.length) return;
+    var a = GRP[i], b = GRP[j];
+    var oa = (a.order == null ? i + 1 : a.order), ob = (b.order == null ? j + 1 : b.order);
+    a.order = ob; b.order = oa;
+    if (a.order === b.order) GRP.forEach(function (g, k) { g.order = k + 1; });
+    GRP.splice(j, 0, GRP.splice(i, 1)[0]);
+    saveGroups('Порядок групп изменён').then(renderGroups);
+  }
+
+  function groupModal(i) {
+    var isNew = i < 0;
+    var gd = isNew
+      ? { id: '', title: '', subtitle: '', icon: '', order: (GRP && GRP.length
+          ? Math.max.apply(null, GRP.map(function (g) { return g.order || 0; })) + 10 : 10),
+          section: 'apps', members: [] }
+      : JSON.parse(JSON.stringify(GRP[i]));
+    var have = {};
+    (gd.members || []).forEach(function (m) { have[m.key] = true; });
+    var cards = cardsOfCat();
+
+    var html =
+      '<div class="grid2">' +
+        '<div class="field"><label>Название группы</label><input id="g-title" value="' + esc(gd.title || '') + '" placeholder="напр. Сбер"></div>' +
+        '<div class="field"><label>Порядок (меньше — выше)</label><input id="g-order" value="' + esc(gd.order == null ? 10 : gd.order) + '"></div>' +
+      '</div>' +
+      '<div class="field"><label>Подпись под названием</label><input id="g-sub" value="' + esc(gd.subtitle || '') + '" placeholder="напр. Все продукты Сбера"></div>' +
+      '<div class="grid2">' +
+        '<div class="field"><label>Иконка (пусто = мозаика из иконок приложений)</label><input id="g-icon" value="' + esc(gd.icon || '') + '" placeholder="icons/group-sber.png"></div>' +
+        '<div class="field"><label>Раздел</label><select id="g-sec">' +
+          '<option value="apps"' + (gd.section !== 'games' ? ' selected' : '') + '>Приложения</option>' +
+          '<option value="games"' + (gd.section === 'games' ? ' selected' : '') + '>Игры</option>' +
+        '</select></div>' +
+      '</div>' +
+      '<div class="field"><label>Поиск приложения по названию</label><input id="g-q" placeholder="напр. сбер"></div>' +
+      '<div id="g-list" style="max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px"></div>' +
+      '<div class="row" style="margin-top:12px">' +
+        '<button class="primary" id="g-save">Сохранить</button>' +
+        '<button data-close>Отмена</button>' +
+        '<span class="muted" id="g-n" style="font-size:13px"></span>' +
+      '</div>';
+
+    modal(isNew ? 'Новая группа' : ('Группа · ' + (gd.title || '')), html, function (host, close) {
+      function paint() {
+        var q = $('#g-q', host).value.trim().toLowerCase();
+        var list = cards.filter(function (c) { return !q || c.name.toLowerCase().indexOf(q) !== -1; }).slice(0, 400);
+        $('#g-list', host).innerHTML = list.map(function (c) {
+          return '<label class="row chk" style="gap:8px;padding:5px 6px;margin:0;border-radius:8px">' +
+            '<input type="checkbox" data-gk="' + esc(c.key) + '"' + (have[c.key] ? ' checked' : '') + '>' +
+            '<span style="color:var(--txt);font-size:14px">' + esc(c.name) + '</span>' +
+            (c.n > 1 ? '<span class="muted" style="font-size:12px">' + c.n + ' вер.</span>' : '') +
+          '</label>';
+        }).join('') || '<p class="muted" style="margin:6px">Ничего не нашлось.</p>';
+        $('#g-n', host).textContent = Object.keys(have).length + ' отмечено';
+      }
+      paint();
+      $('#g-q', host).oninput = paint;
+      $('#g-list', host).addEventListener('change', function (ev) {
+        var cb = ev.target.closest('input[data-gk]');
+        if (!cb) return;
+        var k = cb.getAttribute('data-gk');
+        if (cb.checked) have[k] = true; else delete have[k];
+        paint();
+      });
+      $('#g-save', host).onclick = function () {
+        var t = $('#g-title', host).value.trim();
+        if (!t) return toast('Нужно название группы', 'err');
+        gd.title = t;
+        gd.subtitle = $('#g-sub', host).value.trim();
+        gd.icon = $('#g-icon', host).value.trim();
+        gd.section = $('#g-sec', host).value;
+        var ord = parseInt($('#g-order', host).value, 10);
+        gd.order = isNaN(ord) ? 10 : ord;
+        gd.members = Object.keys(have).map(function (k) {
+          var c = cards.filter(function (x) { return x.key === k; })[0];
+          return { key: k, name: c ? c.name : k };
+        });
+        if (!gd.id) gd.id = 'g' + Date.now().toString(36);
+        if (isNew) GRP.push(gd); else GRP[i] = gd;
+        $('#g-save', host).disabled = true;
+        saveGroups((isNew ? 'Новая группа: ' : 'Правка группы: ') + gd.title)
+          .then(function () { renderGroups(); renderList(); close(); })
+          .catch(function () { $('#g-save', host).disabled = false; });
+      };
+    });
+  }
+
   /* ---------- события ---------- */
   function bind() {
     $('#self-url').textContent = location.href;
@@ -814,11 +1033,12 @@
     $$('.tabs button').forEach(function (b) {
       b.onclick = function () {
         $$('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
-        ['apps', 'stats', 'checks', 'hist', 'set'].forEach(function (t) {
+        ['apps', 'groups', 'stats', 'checks', 'hist', 'set'].forEach(function (t) {
           $('#tab-' + t).classList.toggle('hidden', t !== b.getAttribute('data-tab'));
         });
         if (b.getAttribute('data-tab') === 'stats' && !$('#stats-body').innerHTML.trim()) loadStats();
         if (b.getAttribute('data-tab') === 'hist') loadHistory();
+        if (b.getAttribute('data-tab') === 'groups') { if (GRP === null) loadGroups(); else renderGroups(); }
       };
     });
 
@@ -849,6 +1069,45 @@
       $('#bulk-n').textContent = SELECTED.size + ' выбрано';
     });
     $('#bulk-clear').onclick = function () { SELECTED.clear(); renderList(); };
+    $('#bulk-group').onclick = function () {
+      if (!SELECTED.size) return;
+      if (GRP === null) return loadGroups().then(function () { $('#bulk-group').click(); });
+      var keys = {};
+      SELECTED.forEach(function (i) { keys[appKey(CAT[i].name)] = normName(CAT[i].name); });
+      var html = '<p class="muted" style="font-size:13.5px">Отмечено приложений: ' + Object.keys(keys).length + '</p>' +
+        (GRP.length ? GRP.map(function (gd, i) {
+          return '<label class="row chk" style="gap:8px;padding:6px 4px;margin:0">' +
+            '<input type="radio" name="bg-g" value="' + i + '">' +
+            '<span style="color:var(--txt)">' + esc(gd.title) + '</span>' +
+            '<span class="muted" style="font-size:12px">' + (gd.members || []).length + ' прилож.</span>' +
+          '</label>';
+        }).join('') : '<p class="muted">Групп пока нет — создайте их во вкладке «Группы».</p>') +
+        '<div class="row" style="margin-top:12px">' +
+          '<button class="primary" id="bg-save">Добавить в группу</button>' +
+          '<button data-close>Отмена</button>' +
+        '</div>';
+      modal('Добавить в группу', html, function (host, close) {
+        var b = $('#bg-save', host);
+        if (!b) return;
+        b.onclick = function () {
+          var r = $('input[name="bg-g"]:checked', host);
+          if (!r) return toast('Выберите группу', 'err');
+          var gd = GRP[+r.value], have = {};
+          (gd.members || []).forEach(function (m) { have[m.key] = true; });
+          var added = 0;
+          Object.keys(keys).forEach(function (k) {
+            if (have[k]) return;
+            gd.members.push({ key: k, name: keys[k] });
+            added++;
+          });
+          if (!added) { close(); return toast('Эти приложения уже в группе «' + gd.title + '»'); }
+          b.disabled = true;
+          saveGroups('В группу «' + gd.title + '» добавлено: ' + added)
+            .then(function () { SELECTED.clear(); renderGroups(); renderList(); close(); })
+            .catch(function () { b.disabled = false; });
+        };
+      });
+    };
     $('#bulk-cat').onchange = function () {
       var c = this.value; if (!c || !SELECTED.size) return;
       var title = (CAT.find(function (x) { return x.category === c; }) || {}).categoryTitle || c;

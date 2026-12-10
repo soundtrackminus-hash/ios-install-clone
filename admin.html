@@ -116,6 +116,7 @@
     <div class="tabs">
       <button class="on" data-tab="apps">Приложения</button>
       <button data-tab="stats">Статистика</button>
+      <button data-tab="groups">Группы</button>
       <button data-tab="checks">Проверки</button>
       <button data-tab="hist">История</button>
       <button data-tab="set">Настройки</button>
@@ -140,6 +141,7 @@
         <div class="row" id="bulk" style="margin-top:9px;display:none">
           <span class="muted" id="bulk-n">0 выбрано</span>
           <select id="bulk-cat" style="width:auto"><option value="">сменить категорию…</option></select>
+          <button class="sm" id="bulk-group">В группу…</button>
           <button class="sm" id="bulk-hide">Скрыть</button>
           <button class="sm" id="bulk-show">Показать</button>
           <button class="sm danger" id="bulk-del">Удалить</button>
@@ -147,6 +149,10 @@
         </div>
       </div>
       <div id="list"></div>
+    </div>
+
+    <div id="tab-groups" class="hidden">
+      <div id="groups-body"><p class="muted">Загружаю…</p></div>
     </div>
 
     <div id="tab-stats" class="hidden">

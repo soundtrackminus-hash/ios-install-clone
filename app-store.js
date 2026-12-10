@@ -3,10 +3,12 @@
 
   var container = document.getElementById('apps-container');
   var GROUPS = [];
+  var GROUPS_DEF = [];
+  var GROUPS_BY_ID = {};
   var NEW_DAYS = 7;
   var RECENT_N = 5;
 
-  var state = { q: '', sort: 'default', section: (location.hash === '#games' ? 'games' : 'apps') };
+  var state = { q: '', sort: 'default', section: (location.hash === '#games' ? 'games' : 'apps'), open: {} };
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -66,7 +68,7 @@
       var nm = normName(a.name);
       // ключ не зависит от пробелов/дефисов: «Альфа Банк» = «Альфа-Банк»
       var key = nm.toLowerCase().replace(/[\s\-–—.,:;'"«»()\/]/g, '');
-      if (!map[key]) { map[key] = { name: nm, versions: [], names: {} }; groups.push(map[key]); }
+      if (!map[key]) { map[key] = { name: nm, key: key, versions: [], names: {} }; groups.push(map[key]); }
       map[key].versions.push(a);
       map[key].names[nm] = (map[key].names[nm] || 0) + 1;
     });
@@ -85,8 +87,12 @@
         return cmpVer(b.version, a.version) ||
           String(b.addedAt || '').localeCompare(String(a.addedAt || ''));
       });
-      g.primary = g.versions[0];          // последняя версия — по умолчанию
-      g.sel = 0;
+      // версия по умолчанию: флаг default:true в каталоге; иначе — самая новая
+      var di = -1;
+      g.versions.forEach(function (v, i) { if (v['default'] === true && di < 0) di = i; });
+      g.defIdx = di;
+      g.primary = g.versions[0];
+      g.sel = di >= 0 ? di : 0;
       g.latest = g.versions.reduce(function (m, v) {
         var d = String(v.addedAt || '');
         return d > m ? d : m;
@@ -164,21 +170,111 @@
     return list;
   }
 
+  /* ---------- группы (карточки внутри карточки) ---------- */
+  function dirOf(url) { return String(url).replace(/[^\/]*$/, ''); }
+
+  function groupOf(g) {
+    return (g.groupIds || []).map(function (id) { return GROUPS_BY_ID[id]; }).filter(Boolean);
+  }
+
+  function membersOf(gd) {
+    return GROUPS.filter(function (g) {
+      return (g.groupIds || []).indexOf(gd.id) !== -1;
+    });
+  }
+
+  function groupIcon(gd, members) {
+    if (gd.icon) return '<img src="' + esc(gd.icon) + '" alt="" loading="lazy">';
+    var ms = members.slice(0, 4);
+    return '<span class="group-mosaic">' + ms.map(function (g) {
+      var v = g.versions[g.sel || 0];
+      return '<img src="' + esc(v.iconUrl) + '" alt="" loading="lazy">';
+    }).join('') + '</span>';
+  }
+
+  function groupCardHtml(gd, members, open) {
+    var body = open
+      ? '<div class="group-body">' + members.map(cardHtml).join('') + '</div>'
+      : '';
+    var n = members.length;
+    var meta = (gd.subtitle ? esc(gd.subtitle) + ' · ' : '') +
+      n + ' ' + plural(n, 'приложение', 'приложения', 'приложений');
+    return '<article class="app-card app-card--group' + (open ? ' is-open' : '') + '"' +
+        ' data-group="' + esc(gd.id) + '">' +
+      '<button type="button" class="group-head" data-group-toggle="' + esc(gd.id) + '"' +
+        ' aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<span class="app-card__icon group-icon">' + groupIcon(gd, members) + '</span>' +
+        '<span class="app-card__info">' +
+          '<span class="app-card__name">' + esc(gd.title) + '</span>' +
+          '<span class="app-card__meta">' + meta + '</span>' +
+        '</span>' +
+        '<span class="group-arrow">\u25BE</span>' +
+      '</button>' + body +
+    '</article>';
+  }
+
+  // сколько карточек в разделе: группы считаются за одну + свободные карточки
+  function nCount(sec) {
+    var inGroup = {};
+    GROUPS_DEF.forEach(function (gd) {
+      gd.members.forEach(function (m) { inGroup[m.key] = true; });
+    });
+    var cards = GROUPS.filter(function (g) {
+      return secOf(g) === sec && !inGroup[g.key] && !(g.groupIds && g.groupIds.length);
+    }).length;
+    var grs = GROUPS_DEF.filter(function (gd) {
+      var ms = membersOf(gd);
+      if (!ms.length) return false;
+      return (gd.section || secOf(ms[0])) === sec;
+    }).length;
+    return cards + grs;
+  }
+
   function render() {
-    var base = GROUPS.filter(function (g) { return secOf(g) === state.section; });
-    var list = sortList(base.filter(matches));
-    var html = list.length
-      ? '<div class="apps">' + list.map(cardHtml).join('') + '</div>'
-      : '<div class="empty">Ничего не нашлось. Попробуй другой запрос.</div>';
+    var sec = state.section;
+    var q = state.q;
+
+    // карточки, которые лежат внутри какой-нибудь группы
+    var inGroup = {};
+    GROUPS_DEF.forEach(function (gd) {
+      gd.members.forEach(function (m) { inGroup[m.key] = true; });
+    });
+
+    var shownGroups = [], shownCards = 0, totalCards = 0, totalGroups = 0;
+
+    GROUPS_DEF.forEach(function (gd) {
+      var members = membersOf(gd);
+      if (!members.length) return;
+      var msec = gd.section || secOf(members[0]);
+      if (msec !== sec) return;
+      totalGroups++;
+      var titleHit = q && gd.title.toLowerCase().indexOf(q) !== -1;
+      var hit = q ? members.filter(matches) : members;
+      if (q && !titleHit && !hit.length) return;
+      var open = !!state.open[gd.id] || (!!q && !!(titleHit || hit.length));
+      var show = (!q || titleHit) ? members : hit;
+      shownGroups.push(groupCardHtml(gd, show, open));
+      if (open) shownCards += show.length; else shownCards += 1;
+      totalCards += 1;
+    });
+
+    var flatAll = GROUPS.filter(function (g) {
+      return secOf(g) === sec && !inGroup[g.key] && !(g.groupIds && g.groupIds.length);
+    });
+    var list = sortList(flatAll.filter(matches));
+    shownCards += list.length;
+    totalCards += flatAll.length;
+
+    var html = shownGroups.join('') +
+      (list.length ? '<div class="apps">' + list.map(cardHtml).join('') + '</div>' : '');
+    if (!html) html = '<div class="empty">Ничего не нашлось. Попробуй другой запрос.</div>';
 
     container.innerHTML = html;
-    document.getElementById('shown-count').textContent = list.length;
-    document.getElementById('total-count').textContent = base.length;
+    document.getElementById('shown-count').textContent = shownCards;
+    document.getElementById('total-count').textContent = totalCards;
 
-    var nApps = GROUPS.filter(function (g) { return secOf(g) === 'apps'; }).length;
-    var nGames = GROUPS.filter(function (g) { return secOf(g) === 'games'; }).length;
-    document.getElementById('tab-n-apps').textContent = nApps;
-    document.getElementById('tab-n-games').textContent = nGames;
+    document.getElementById('tab-n-apps').textContent = nCount('apps');
+    document.getElementById('tab-n-games').textContent = nCount('games');
 
     document.querySelectorAll('#tabs .tab').forEach(function (t) {
       var on = t.getAttribute('data-sec') === state.section;
@@ -241,6 +337,14 @@
         openVerSheet(GROUPS[+btn.getAttribute('data-ver')]);
       });
     });
+
+    container.querySelectorAll('[data-group-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-group-toggle');
+        state.open[id] = !state.open[id];
+        render();
+      });
+    });
   }
 
   /* ---------- окно выбора версии ---------- */
@@ -253,10 +357,12 @@
 
     list.innerHTML = g.versions.map(function (v, i) {
       var active = (i === (g.sel || 0));
+      var isDef = (i === g.defIdx);
       return '<button type="button" class="ver-item' + (active ? ' is-active' : '') + '" data-i="' + i + '">' +
         '<span class="ver-item__icon"><img src="' + esc(v.iconUrl) + '" alt="" loading="lazy"></span>' +
         '<span class="ver-item__body">' +
-          '<span class="ver-item__name">' + esc(normName(v.name)) + ' <b>v' + esc(v.version || '?') + '</b></span>' +
+          '<span class="ver-item__name">' + esc(normName(v.name)) + ' <b>v' + esc(v.version || '?') + '</b>' +
+            (isDef ? ' <span class="ver-item__def">по умолчанию</span>' : '') + '</span>' +
           '<span class="ver-item__meta">' + esc(v.sizeFormatted || '') +
             ' · добавлено ' + esc(formatDate(v.addedAt)) + '</span>' +
         '</span>' +
@@ -379,9 +485,44 @@
     render();
   });
 
+  function loadGroups(cb) {
+    var url = dirOf(window.CATALOG_URL || 'catalog.json') + 'groups.json';
+    fetch(url, { cache: 'no-cache' }).then(function (r) {
+      return r.ok ? r.json() : [];
+    }).then(function (x) {
+      cb(Array.isArray(x) ? x : ((x && x.groups) || []));
+    }).catch(function () { cb([]); });
+  }
+
   fetch(window.CATALOG_URL || 'catalog.json').then(function (r) { return r.json(); }).then(function (list) {
     GROUPS = buildGroups((Array.isArray(list) ? list : []).filter(function (a) { return !a.hidden; }));
-    render();
+    GROUPS.forEach(function (g, i) { g.id = i; });
+    var byKey = {};
+    GROUPS.forEach(function (g) { if (!byKey[g.key]) byKey[g.key] = g; });
+
+    loadGroups(function (list2) {
+      GROUPS_DEF = list2.map(function (gd, i) {
+        gd = Object.assign({}, gd);
+        gd.id = gd.id || ('g' + i);
+        gd.members = (gd.members || []).map(function (m) {
+          return (typeof m === 'string') ? { key: m } : m;
+        });
+        return gd;
+      }).filter(function (gd) { return gd.title; })
+        .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+
+      GROUPS_BY_ID = {};
+      GROUPS_DEF.forEach(function (gd) {
+        GROUPS_BY_ID[gd.id] = gd;
+        gd.members.forEach(function (m) {
+          var g = byKey[m.key];
+          if (!g) return;
+          if (!g.groupIds) g.groupIds = [];
+          g.groupIds.push(gd.id);
+        });
+      });
+      render();
+    });
   }).catch(function () {
     container.innerHTML = '<div class="empty">Не удалось загрузить каталог.</div>';
   });
