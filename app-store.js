@@ -23,19 +23,36 @@
     return Math.floor((Date.now() - t) / 86400000);
   }
 
-  function workerBase() {
-    var w = window.QR_WORKER || '';
-    return (w && !/_REPLACE_/.test(w)) ? w.replace(/\/+$/, '') : '';
+  /* ---------- ссылки и QR: считаем прямо в браузере, без внешних серверов ---------- */
+  var TTL = 600;                    // ссылка живёт 10 минут
+  var QR_LIB = 'vendor/qrcode.js';  // локальная копия qrcode-generator (MIT)
+
+  // Корень сайта (там же, где каталог) — работает и на основном сайте, и на клоне.
+  function siteBase() {
+    var d = dirOf(window.CATALOG_URL || 'catalog.json');
+    return new URL(d, location.href).href.replace(/\/+$/, '') + '/';
   }
 
-  // Выпустить ссылку на 10 минут у воркера.
-  function mintLink(slug) {
-    var w = workerBase();
-    if (!w) return Promise.reject(new Error('worker не настроен'));
-    return fetch(w + '/api/link/' + encodeURIComponent(slug)).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    });
+  function b64url(str) {
+    return btoa(unescape(encodeURIComponent(str)))
+      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  // Токен = base64url({"s":слаг,"e":время истечения}). Секрета нет — только срок жизни.
+  function makeToken(slug, ttl) {
+    return b64url(JSON.stringify({ s: slug, e: Math.floor(Date.now() / 1000) + (ttl || TTL) }));
+  }
+
+  function buildLink(slug) { return siteBase() + 'i/?t=' + encodeURIComponent(makeToken(slug)); }
+
+  function installHref(slug) {
+    var manifest = siteBase() + 'apps/' + encodeURIComponent(slug) + '/manifest.plist';
+    return 'itms-services://?action=download-manifest&url=' + encodeURIComponent(manifest);
+  }
+
+  function isIOS() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   }
 
   // «Сбер Умный дом (Bulutuy)» -> «Сбер Умный дом»
@@ -290,36 +307,16 @@
   function mount() {
     container.querySelectorAll('[data-go]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var g = GROUPS[+btn.getAttribute('data-go')];
-        var v = chosen(g);
-        if (!workerBase()) { btn.textContent = 'Сервер не настроен'; return; }
-        var old = btn.textContent;
-        btn.textContent = 'Готовим...';
-        btn.disabled = true;
-        mintLink(v.slug).then(function (r) {
-          window.location.href = r.url;
-        }).catch(function (err) {
-          btn.textContent = 'Ошибка: ' + err.message;
-          btn.disabled = false;
-          setTimeout(function () { btn.textContent = old; }, 2500);
-        });
+        var v = chosen(GROUPS[+btn.getAttribute('data-go')]);
+        window.location.href = isIOS() ? installHref(v.slug) : buildLink(v.slug);
       });
     });
 
     container.querySelectorAll('[data-copy]').forEach(function (btn) {
       btn.addEventListener('click', function (e) {
         e.preventDefault();
-        var g = GROUPS[+btn.getAttribute('data-copy')];
-        var v = chosen(g);
-        var label = 'Ссылка';
-        if (!workerBase()) { btn.textContent = 'Нет сервера'; return; }
-        btn.textContent = '...';
-        mintLink(v.slug).then(function (r) {
-          copyText(r.url, btn, label);
-        }).catch(function () {
-          btn.textContent = 'Ошибка';
-          setTimeout(function () { btn.textContent = label; }, 2500);
-        });
+        var v = chosen(GROUPS[+btn.getAttribute('data-copy')]);
+        copyText(buildLink(v.slug), btn, 'Ссылка');
       });
     });
 
@@ -438,26 +435,45 @@
     setTimeout(function () { btn.classList.remove('copied'); btn.textContent = label; }, 1600);
   }
 
+  // Библиотека QR подгружается один раз и только когда её действительно попросили.
+  var qrPromise = null;
+  function loadQr() {
+    if (window.qrcode) return Promise.resolve(window.qrcode);
+    if (qrPromise) return qrPromise;
+    qrPromise = new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = siteBase() + QR_LIB;
+      s.onload = function () { res(window.qrcode); };
+      s.onerror = function () { rej(new Error('qr lib')); };
+      document.head.appendChild(s);
+    });
+    return qrPromise;
+  }
+
   function showQr(slug, name) {
     var modal = document.getElementById('qr-modal');
     document.getElementById('qr-title').textContent = name;
     var img = document.getElementById('qr-image');
     var hint = document.getElementById('qr-hint');
-    var worker = workerBase();
-    if (!worker) {
-      img.style.display = 'none';
-      hint.textContent = 'Генерация QR-кода недоступна (сервер не настроен).';
-      modal.classList.remove('hidden');
-      document.getElementById('qr-close').onclick = hideQr;
-      modal.onclick = function (e) { if (e.target === modal) hideQr(); };
-      return;
-    }
+    var url = buildLink(slug);
+
+    img.removeAttribute('src');
     img.style.display = '';
     hint.textContent = 'Код действует 10 минут, потом перестаёт работать. Наведите камеру телефона, чтобы начать установку.';
-    img.src = worker + '/api/qr/' + encodeURIComponent(slug) + '.svg?t=' + Date.now();
     modal.classList.remove('hidden');
-    document.getElementById('qr-close').onclick = hideQr;
+    document.getElementById('qr-close').onclick = function () { hideQr(); };
     modal.onclick = function (e) { if (e.target === modal) hideQr(); };
+
+    loadQr().then(function (lib) {
+      var q = lib(0, 'M');
+      q.addData(url);
+      q.make();
+      img.src = 'data:image/svg+xml;charset=utf-8,' +
+        encodeURIComponent(q.createSvgTag({ cellSize: 5, margin: 2, scalable: true }));
+    }).catch(function () {
+      img.style.display = 'none';
+      hint.textContent = 'Не удалось построить QR-код. Нажми «Скопировать ссылку» и отправь её на телефон.';
+    });
   }
 
   function hideQr() {
