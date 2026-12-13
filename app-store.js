@@ -38,12 +38,31 @@
       .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
 
-  // Токен = base64url({"s":слаг,"e":время истечения}). Секрета нет — только срок жизни.
-  function makeToken(slug, ttl) {
-    return b64url(JSON.stringify({ s: slug, e: Math.floor(Date.now() / 1000) + (ttl || TTL) }));
+  // В токене едет всё, что нужно странице установки: слаг, срок жизни, имя, версия,
+  // размер и иконка. Каталог гостю читать незачем — он закрыт паролем.
+  function makeToken(app, ttl) {
+    return b64url(JSON.stringify({
+      s: app.slug,
+      e: Math.floor(Date.now() / 1000) + (ttl || TTL),
+      n: app.name || '',
+      v: app.version || '',
+      z: app.sizeFormatted || '',
+      i: app.iconUrl || ''
+    }));
   }
 
-  function buildLink(slug) { return siteBase() + 'i/?t=' + encodeURIComponent(makeToken(slug)); }
+  function buildLink(app) { return siteBase() + 'i/?t=' + encodeURIComponent(makeToken(app)); }
+
+  // Группа каталога + выбранная версия -> объект для ссылки/QR.
+  function asApp(g, v) {
+    return {
+      slug: v.slug,
+      name: g.name,
+      version: v.version,
+      sizeFormatted: v.sizeFormatted,
+      iconUrl: v.iconUrl
+    };
+  }
 
   function installHref(slug) {
     var manifest = siteBase() + 'apps/' + encodeURIComponent(slug) + '/manifest.plist';
@@ -307,16 +326,17 @@
   function mount() {
     container.querySelectorAll('[data-go]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var v = chosen(GROUPS[+btn.getAttribute('data-go')]);
-        window.location.href = isIOS() ? installHref(v.slug) : buildLink(v.slug);
+        var g = GROUPS[+btn.getAttribute('data-go')];
+        var v = chosen(g);
+        window.location.href = isIOS() ? installHref(v.slug) : buildLink(asApp(g, v));
       });
     });
 
     container.querySelectorAll('[data-copy]').forEach(function (btn) {
       btn.addEventListener('click', function (e) {
         e.preventDefault();
-        var v = chosen(GROUPS[+btn.getAttribute('data-copy')]);
-        copyText(buildLink(v.slug), btn, 'Ссылка');
+        var g2 = GROUPS[+btn.getAttribute('data-copy')];
+        copyText(buildLink(asApp(g2, chosen(g2))), btn, 'Ссылка');
       });
     });
 
@@ -325,7 +345,7 @@
         var g = GROUPS[+btn.getAttribute('data-qr')];
         var v = chosen(g);
         var name = g.name + (g.versions.length > 1 ? ' v' + v.version : '');
-        showQr(v.slug, name);
+        showQr(asApp(g, v), name);
       });
     });
 
@@ -450,12 +470,12 @@
     return qrPromise;
   }
 
-  function showQr(slug, name) {
+  function showQr(app, name) {
     var modal = document.getElementById('qr-modal');
     document.getElementById('qr-title').textContent = name;
     var img = document.getElementById('qr-image');
     var hint = document.getElementById('qr-hint');
-    var url = buildLink(slug);
+    var url = buildLink(app);
 
     img.removeAttribute('src');
     img.style.display = '';
@@ -510,7 +530,10 @@
     }).catch(function () { cb([]); });
   }
 
-  fetch(window.CATALOG_URL || 'catalog.json').then(function (r) { return r.json(); }).then(function (list) {
+  // Каталог отдаёт gate.js после входа (window.GATE_READY). Без пароля адреса нет.
+  Promise.resolve(window.GATE_READY || window.CATALOG_URL || 'catalog.json')
+    .then(function (u) { window.CATALOG_URL = u; return fetch(u, { cache: 'no-store' }); })
+    .then(function (r) { return r.json(); }).then(function (list) {
     GROUPS = buildGroups((Array.isArray(list) ? list : []).filter(function (a) { return !a.hidden; }));
     GROUPS.forEach(function (g, i) { g.id = i; });
     var byKey = {};

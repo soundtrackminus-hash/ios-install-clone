@@ -29,13 +29,17 @@
   <p id="go-error" class="qr-modal__hint"></p>
 </main>
 
+<script src="gate.js" data-catalog="catalog.json"></script>
 <script>
 (function () {
   var params = new URLSearchParams(window.location.search);
   var slug = params.get('slug');
   if (!slug) { fail('Не указано приложение'); return; }
 
-  fetch('catalog.json').then(function (r) { return r.json(); }).then(function (catalog) {
+  // Имя каталога выводится из пароля экраном входа (gate.js) — напрямую его не угадать.
+  Promise.resolve(window.GATE_READY || window.CATALOG_URL || 'catalog.json')
+    .then(function (u) { return fetch(u); })
+    .then(function (r) { return r.json(); }).then(function (catalog) {
     var app = catalog.filter(function (a) { return a.slug === slug; })[0];
     if (!app) { fail('Приложение не найдено'); return; }
     document.getElementById('go-icon').src = app.iconUrl;

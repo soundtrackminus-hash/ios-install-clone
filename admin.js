@@ -17,7 +17,12 @@
   var TOKEN = localStorage.getItem(T_CAT) || sessionStorage.getItem(T_SES) || '';
   var USER = '';
   var CAT = null;          // текущий каталог (массив)
-  var CAT_FILE = CFG.catalog;
+  // Имя файла каталога выводится из пароля (см. gate.js): без пароля файла в репозитории
+  // не найти. Префикс кладёт gate.js в window.CATALOG_PREFIX после разблокировки.
+  function catFile() {
+    return (window.CATALOG_PREFIX ? window.CATALOG_PREFIX + '.' : '') + CFG.catalog;
+  }
+  var CAT_FILE = CFG.catalog;   // только для показа в настройках и экспорта
   var SHA = '';            // sha файла каталога
   var SELECTED = new Set();
   var MAIN_CAT = null;
@@ -139,8 +144,14 @@
   }
 
   /* ---------- загрузка каталога ---------- */
+  // Ждём разблокировку экрана входа: только после неё известно имя файла каталога.
+  function gateReady() {
+    return Promise.resolve(window.GATE_READY).catch(function () {});
+  }
   function loadCatalog() {
-    return getFile(CAT_FILE).then(function (f) {
+    return gateReady().then(function () {
+      return getFile(catFile());
+    }).then(function (f) {
       SHA = f.sha;
       CAT = safeParse(f.text);
       if (!Array.isArray(CAT)) throw new Error('каталог не массив');
@@ -150,7 +161,7 @@
   }
   function saveCatalog(msg) {
     var text = JSON.stringify(CAT, null, 1) + '\n';
-    return putFile(CAT_FILE, text, msg, SHA).then(function (r) {
+    return putFile(catFile(), text, msg, SHA).then(function (r) {
       SHA = (r.content && r.content.sha) || SHA;
       toast('Сохранено: ' + msg, 'ok');
     }).catch(function (e) {
@@ -200,7 +211,7 @@
     $('#cnt').textContent = rows.length + ' из ' + (CAT || []).length;
     $('#list').innerHTML = rows.map(function (o) {
       var e = o.e;
-      return '<div class="app' + (e.hidden ? ' hid' : '') + '">' +
+      return '<div class="app' + (e.hidden ? ' hid' : '') + (SELECTED.has(o.i) ? ' sel' : '') + '" data-row="' + o.i + '">' +
         '<input type="checkbox" data-sel="' + o.i + '"' + (SELECTED.has(o.i) ? ' checked' : '') + ' style="width:auto">' +
         '<img loading="lazy" src="' + esc(iconAbs(e)) + '" alt="" onerror="this.style.visibility=\'hidden\'">' +
         '<div class="meta"><div class="nm">' + esc(e.name) + '</div>' +
@@ -622,29 +633,73 @@
   }
 
   /* ---------- ссылка и QR для карточки ---------- */
+  // Ссылку считаем прямо в браузере: внутрь зашиты данные одного приложения,
+  // поэтому гостю не нужны ни каталог, ни пароль, ни воркер. Живёт 10 минут.
+  var TTL = 600;
+  var qrPromise = null;
+
+  function b64url(str) {
+    return btoa(unescape(encodeURIComponent(str)))
+      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function makeToken(app, ttl) {
+    return b64url(JSON.stringify({
+      s: app.slug,
+      e: Math.floor(Date.now() / 1000) + (ttl || TTL),
+      n: app.name || '',
+      v: app.version || '',
+      z: app.sizeFormatted || '',
+      i: app.iconUrl || ''
+    }));
+  }
+  function siteRoot() {
+    return /^https?:/i.test(location.protocol)
+      ? location.origin + '/'
+      : CFG.pages.replace(/\/+$/, '') + '/';
+  }
+  function linkFor(app) { return siteRoot() + 'i/?t=' + encodeURIComponent(makeToken(app)); }
+
+  function loadQr() {
+    if (window.qrcode) return Promise.resolve(window.qrcode);
+    if (qrPromise) return qrPromise;
+    qrPromise = new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = 'vendor/qrcode.js';
+      s.onload = function () { res(window.qrcode); };
+      s.onerror = function () { rej(new Error('qr lib')); };
+      document.head.appendChild(s);
+    });
+    return qrPromise;
+  }
+
   function linkModal(e) {
     if (!e) return;
-    var html = '<p class="muted" style="font-size:13.5px;margin:0 0 10px">Ссылка живёт 10 минут, потом перестаёт работать — так же, как на сайте.</p>' +
-      '<div id="lk" class="card" style="margin:0"><span class="muted">Готовлю ссылку…</span></div>' +
+    var url = linkFor(e);
+    var html =
+      '<p class="muted" style="font-size:13.5px;margin:0 0 10px">Ссылка живёт 10 минут, потом перестаёт работать. ' +
+        'Пароль гостю не нужен: в ссылке только это приложение.</p>' +
+      '<div class="card" style="margin:0"><div class="row" style="gap:10px;align-items:flex-start">' +
+      '<img id="lk-qr" alt="QR" style="width:148px;height:148px;background:#fff;border-radius:10px;padding:6px">' +
+      '<div style="flex:1;min-width:150px"><div style="font-size:12.5px;word-break:break-all">' + esc(url) + '</div>' +
+      '<label class="muted" style="margin-top:8px">истекает через ' + Math.round(TTL / 60) + ' мин</label>' +
+      '<button class="sm" id="cp">Скопировать ссылку</button></div></div></div>' +
       '<div class="row" style="margin-top:12px"><button data-close>Закрыть</button></div>';
     modal('Ссылка на «' + e.name + '»', html, function (host) {
-      fetch(CFG.worker + '/api/link/' + encodeURIComponent(e.slug))
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (j) {
-          var qr = CFG.worker + '/api/qr/' + encodeURIComponent(e.slug) + '.svg?t=' + Date.now();
-          $('#lk', host).innerHTML =
-            '<div class="row" style="gap:10px;align-items:flex-start">' +
-            '<img src="' + esc(qr) + '" alt="QR" style="width:148px;height:148px;background:#fff;border-radius:10px;padding:6px">' +
-            '<div style="flex:1;min-width:150px"><div style="font-size:12.5px;word-break:break-all">' + esc(j.url) + '</div>' +
-            '<label class="muted" style="margin-top:8px">истекает через ' + Math.round((j.ttl || 600) / 60) + ' мин</label>' +
-            '<button class="sm" id="cp">Скопировать ссылку</button></div></div>';
-          $('#cp', host).onclick = function () {
-            (navigator.clipboard ? navigator.clipboard.writeText(j.url) : Promise.reject())
-              .then(function () { toast('Ссылка скопирована', 'ok'); })
-              .catch(function () { toast('Не скопировалось — выделите вручную', 'err'); });
-          };
-        })
-        .catch(function (err) { $('#lk', host).innerHTML = '<span class="tag err">' + esc(err.message) + '</span>'; });
+      loadQr().then(function (lib) {
+        var q = lib(0, 'M');
+        q.addData(url);
+        q.make();
+        $('#lk-qr', host).src = 'data:image/svg+xml;charset=utf-8,' +
+          encodeURIComponent(q.createSvgTag({ cellSize: 5, margin: 2, scalable: true }));
+      }).catch(function () {
+        var img = $('#lk-qr', host);
+        if (img) img.style.display = 'none';
+      });
+      $('#cp', host).onclick = function () {
+        (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+          .then(function () { toast('Ссылка скопирована', 'ok'); })
+          .catch(function () { toast('Не скопировалось — выделите вручную', 'err'); });
+      };
     });
   }
 
@@ -773,7 +828,9 @@
   /* ---------- история ---------- */
   function loadHistory() {
     $('#hist-body').innerHTML = '<p class="muted">Читаю историю…</p>';
-    ghJson('/repos/' + CFG.repo + '/commits?path=' + encodeURIComponent(CAT_FILE) + '&per_page=30').then(function (cs) {
+    gateReady().then(function () {
+    return ghJson('/repos/' + CFG.repo + '/commits?path=' + encodeURIComponent(catFile()) + '&per_page=30');
+    }).then(function (cs) {
       $('#hist-body').innerHTML = '<div class="card">' + cs.map(function (c) {
         var d = new Date(c.commit.author.date);
         return '<div class="kv"><span>' + esc(c.commit.message.split('\n')[0]) +
@@ -784,8 +841,8 @@
         b.onclick = function () {
           var sha = b.getAttribute('data-restore');
           if (!confirm('Вернуть каталог к состоянию ' + sha.slice(0, 7) + '? Текущее состояние останется в истории.')) return;
-          getFile(CAT_FILE, sha).then(function (f) {
-            return putFile(CAT_FILE, f.text, 'Откат каталога к ' + sha.slice(0, 7), SHA);
+          getFile(catFile(), sha).then(function (f) {
+            return putFile(catFile(), f.text, 'Откат каталога к ' + sha.slice(0, 7), SHA);
           }).then(function (r) {
             SHA = (r.content && r.content.sha) || SHA;
             toast('Каталог восстановлен', 'ok');
@@ -797,8 +854,16 @@
   }
 
   /* ---------- сверка с основным сайтом ---------- */
+  // Каталог основного сайта тоже спрятан под именем, выведенным из пароля.
+  function mainCatalogUrl() {
+    var base = CFG.main.replace(/\/[^\/]*\.json$/, '/');
+    return base.replace(/\/+$/, '') + '/' +
+      (window.CATALOG_PREFIX ? window.CATALOG_PREFIX + '.' : '') + CFG.catalog;
+  }
   function syncMain() {
-    fetch(CFG.main + '?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (main) {
+    gateReady().then(function () {
+    return fetch(mainCatalogUrl() + '?t=' + Date.now());
+    }).then(function (r) { return r.json(); }).then(function (main) {
       MAIN_CAT = main;
       var have = {};
       (CAT || []).forEach(function (e) { have[e.slug] = e; });
@@ -1058,6 +1123,14 @@
           CAT.splice(i, 1);
           saveCatalog('Удалена карточка: ' + nm).then(renderList);
         }
+        return;
+      }
+      // клик по строке (вне кнопок и галочки) — выделить/снять
+      var row = ev.target.closest('.app[data-row]');
+      if (row && !ev.target.closest('button') && !ev.target.closest('input') && !ev.target.closest('a')) {
+        var ri = +row.getAttribute('data-row');
+        if (SELECTED.has(ri)) SELECTED.delete(ri); else SELECTED.add(ri);
+        renderList();
       }
     });
     $('#list').addEventListener('change', function (ev) {
@@ -1065,6 +1138,7 @@
       if (!cb) return;
       var i = +cb.getAttribute('data-sel');
       if (cb.checked) SELECTED.add(i); else SELECTED.delete(i);
+      var rw = cb.closest('.app'); if (rw) rw.classList.toggle('sel', cb.checked);
       $('#bulk').style.display = SELECTED.size ? 'flex' : 'none';
       $('#bulk-n').textContent = SELECTED.size + ' выбрано';
     });
