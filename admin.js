@@ -212,7 +212,7 @@
     $('#list').innerHTML = rows.map(function (o) {
       var e = o.e;
       return '<div class="app' + (e.hidden ? ' hid' : '') + (SELECTED.has(o.i) ? ' sel' : '') + '" data-row="' + o.i + '">' +
-        '<input type="checkbox" data-sel="' + o.i + '"' + (SELECTED.has(o.i) ? ' checked' : '') + ' style="width:auto">' +
+        '<input type="checkbox" class="gchk" data-sel="' + o.i + '"' + (SELECTED.has(o.i) ? ' checked' : '') + '>' +
         '<img loading="lazy" src="' + esc(iconAbs(e)) + '" alt="" onerror="this.style.visibility=\'hidden\'">' +
         '<div class="meta"><div class="nm">' + esc(e.name) + '</div>' +
         '<div class="sub">' + esc(e.slug) + ' · ' + esc(catOf(e) || 'без категории') + ' · ' + fmtSize(e.size || e.ipaSize) + '</div></div>' +
@@ -1071,7 +1071,7 @@
         var list = cards.filter(function (c) { return !q || c.name.toLowerCase().indexOf(q) !== -1; }).slice(0, 400);
         $('#g-list', host).innerHTML = list.map(function (c) {
           return '<label class="row chk" style="gap:8px;padding:5px 6px;margin:0;border-radius:8px">' +
-            '<input type="checkbox" data-gk="' + esc(c.key) + '"' + (have[c.key] ? ' checked' : '') + '>' +
+            '<input type="checkbox" class="gchk" data-gk="' + esc(c.key) + '"' + (have[c.key] ? ' checked' : '') + '>' +
             '<span style="color:var(--txt);font-size:14px">' + esc(c.name) + '</span>' +
             (c.n > 1 ? '<span class="muted" style="font-size:12px">' + c.n + ' вер.</span>' : '') +
           '</label>';
