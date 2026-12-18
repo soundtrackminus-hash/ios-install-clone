@@ -1141,6 +1141,10 @@
     $('#f-cat').onchange = renderList;
     $('#f-flag').onchange = renderList;
     $('#btn-add').onclick = addModal;
+    $('#btn-group-new').onclick = function () {
+      if (GRP === null) return loadGroups().then(function () { groupModal(-1); });
+      groupModal(-1);
+    };
 
     $('#list').addEventListener('click', function (ev) {
       var t = ev.target.closest('button');
@@ -1186,6 +1190,9 @@
             '<span class="muted" style="font-size:12px">' + (gd.members || []).length + ' прилож.</span>' +
           '</label>';
         }).join('') : '<p class="muted">Групп пока нет — создайте их во вкладке «Группы».</p>') +
+        '<div class="field" style="margin-top:12px"><label>Или новая группа из отмеченных приложений</label>' +
+          '<div class="row"><input id="bg-new-title" placeholder="название группы, напр. Сбер" style="flex:1;min-width:150px">' +
+          '<button class="sm primary" id="bg-new">+ Создать группу</button></div></div>' +
         '<div class="row" style="margin-top:12px">' +
           '<button class="primary" id="bg-save">Добавить в группу</button>' +
           '<button data-close>Отмена</button>' +
@@ -1209,6 +1216,20 @@
           saveGroups('В группу «' + gd.title + '» добавлено: ' + added)
             .then(function () { SELECTED.clear(); renderGroups(); renderList(); close(); })
             .catch(function () { b.disabled = false; });
+        };
+        var bn = $('#bg-new', host);
+        if (bn) bn.onclick = function () {
+          var title = $('#bg-new-title', host).value.trim();
+          if (!title) return toast('Введите название группы', 'err');
+          var gd = { id: 'g' + Date.now().toString(36), title: title, subtitle: '', icon: '',
+            order: GRP.length ? Math.max.apply(null, GRP.map(function (g) { return g.order || 0; })) + 10 : 10,
+            section: 'apps',
+            members: Object.keys(keys).map(function (k) { return { key: k, name: keys[k] }; }) };
+          GRP.push(gd);
+          bn.disabled = true;
+          saveGroups('Новая группа: ' + title)
+            .then(function () { SELECTED.clear(); renderGroups(); renderList(); close(); })
+            .catch(function () { bn.disabled = false; });
         };
       });
     };
