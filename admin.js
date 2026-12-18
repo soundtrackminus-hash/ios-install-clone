@@ -300,7 +300,14 @@
       '<div class="field"><label>Иконка (путь или URL)</label><input id="e-icon" value="' + esc(e.iconUrl || e.icon || '') + '"></div>' +
       '<div class="field"><label>Манифест</label><input id="e-man" value="' + esc(e.manifestUrl || '') + '"></div>' +
       '<div class="field"><label>Теги поиска (через пробел)</label><input id="e-tags" value="' + esc(e.searchTags || '') + '"></div>' +
-      '<label class="chk row" style="gap:6px"><input type="checkbox" id="e-hid"' + (e.hidden ? ' checked' : '') + '> скрыть карточку с сайта</label>' +
+      '<label class="chk row" style="gap:6px"><input type="checkbox" id="e-hid"' + (e.hidden ? ' checked' : '') + '> ' + (sib.length > 1 ? 'скрыть эту версию с сайта (остальные версии останутся)' : 'скрыть карточку с сайта') + '</label>' +
+      '<div class="field"><label>Видимость на сайте — быстро</label>' +
+        '<div class="row" style="gap:6px;flex-wrap:wrap">' +
+          (sib.length > 1 ? '<button type="button" class="sm" id="e-only-ver">Только эта версия</button>' : '') +
+          '<button type="button" class="sm" id="e-only-app">Только это приложение</button>' +
+          '<button type="button" class="sm" id="e-show-all">Показать всё</button>' +
+        '</div>' +
+        '<p class="muted" style="font-size:12px;margin:6px 0 0">Применяется сразу и сохраняется в каталог. «Только это приложение» скрывает все остальные карточки — вернуть можно кнопкой «Показать всё».</p></div>' +
       '<div class="row" style="margin-top:12px">' +
         '<button class="primary" id="e-save">Сохранить</button>' +
         '<button data-close>Отмена</button>' +
@@ -359,6 +366,29 @@
         if (!confirm('Удалить карточку «' + e.name + '» из каталога?')) return;
         CAT.splice(idx, 1);
         saveCatalog('Удалена карточка: ' + e.name).then(function () { renderList(); close(); });
+      };
+      // быстрая видимость: только эта версия / только это приложение / показать всё
+      function quickVis(mutate, msg) {
+        mutate();
+        saveCatalog(msg).then(function () { renderList(); close(); });
+      }
+      var ov = $('#e-only-ver', host);
+      if (ov) ov.onclick = function () {
+        if (!confirm('Оставить на сайте только версию v' + (e.version || '?') + ' приложения «' + e.name + '»?\nОстальные его версии будут скрыты.')) return;
+        quickVis(function () {
+          sib.forEach(function (x) { CAT[x.i].hidden = (x.i !== idx); });
+        }, 'Видимость: только версия ' + (e.version || '?') + ' — ' + e.name);
+      };
+      $('#e-only-app', host).onclick = function () {
+        if (!confirm('Оставить на сайте только «' + e.name + '»?\nВсе остальные приложения будут скрыты (вернуть — кнопкой «Показать всё»).')) return;
+        quickVis(function () {
+          var ek = appKey(e.name);
+          (CAT || []).forEach(function (x) { if (appKey(x.name) === ek) delete x.hidden; else x.hidden = true; });
+        }, 'Видимость: только приложение ' + e.name);
+      };
+      $('#e-show-all', host).onclick = function () {
+        if (!confirm('Показать на сайте все приложения и все версии?')) return;
+        quickVis(function () { (CAT || []).forEach(function (x) { delete x.hidden; }); }, 'Видимость: показаны все приложения');
       };
     });
   }

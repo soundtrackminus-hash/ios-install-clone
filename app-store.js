@@ -134,6 +134,8 @@
       // версия по умолчанию: флаг default:true в каталоге; иначе — самая новая
       var di = -1;
       g.versions.forEach(function (v, i) { if (v['default'] === true && di < 0) di = i; });
+      // версия по умолчанию встаёт ПЕРВОЙ в списке версий (её иконка и номер — на карточке)
+      if (di > 0) { g.versions.unshift(g.versions.splice(di, 1)[0]); di = 0; }
       g.defIdx = di;
       g.primary = g.versions[0];
       g.sel = di >= 0 ? di : 0;
