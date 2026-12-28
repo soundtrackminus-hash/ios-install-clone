@@ -435,6 +435,21 @@
   "categoryTitle": "Соцсети и мессенджеры"
  },
  {
+  "name": "MAX (Teens)",
+  "version": "1.0.0",
+  "slug": "maks-teens",
+  "bundleId": "ru.teens.app",
+  "size": 70842413,
+  "sizeFormatted": "67.6 МБ",
+  "manifestUrl": "https://clone.amroque.ru/apps/maks-teens/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/maks-teens-1.0.0/maks-teens.ipa",
+  "iconUrl": "icons/maks-teens.png",
+  "searchTags": "maks_teens_макс_maks_max_teens_мессенджер",
+  "addedAt": "2026-12-14",
+  "category": "social",
+  "categoryTitle": "Соцсети и мессенджеры"
+ },
+ {
   "name": "NFS: Hot Pursuit",
   "version": "1.3.47",
   "slug": "hot-pursuit",
@@ -1036,6 +1051,22 @@
   "addedAt": "2026-12-10"
  },
  {
+  "name": "Альфа-Банк Беларусь (Домовой Хаб)",
+  "version": "2.1.0",
+  "slug": "alfa-bank-belarus-domovoy-hab",
+  "bundleId": "app.domovoyhub.com",
+  "size": 105405014,
+  "sizeFormatted": "100.5 МБ",
+  "manifestUrl": "https://clone.amroque.ru/apps/alfa-bank-belarus-domovoy-hab/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/alfa-bank-belarus-domovoy-hab-2.1.0/alfa-bank-belarus-domovoy-hab.ipa",
+  "iconUrl": "icons/alfa-bank-belarus-domovoy-hab.png",
+  "searchTags": "alfa_bank_belarus_domovoy_hab_альфа_банк_беларусь_альфабанк_беларусь_домовой_хаб",
+  "description": "Альфа-Банк Беларусь",
+  "addedAt": "2026-12-28",
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
+ },
+ {
   "name": "Альфа-Бизнес (Team Assist)",
   "version": "1.2.0",
   "slug": "alfa-biznes",
@@ -1065,6 +1096,22 @@
   "addedAt": "2026-10-08",
   "category": "shop",
   "categoryTitle": "Покупки и доставка"
+ },
+ {
+  "name": "ВК Видео (WatchFlow)",
+  "version": "1.3",
+  "slug": "vk-video-watchflow",
+  "bundleId": "com.watchflow.app",
+  "size": 452620108,
+  "sizeFormatted": "431.7 МБ",
+  "manifestUrl": "https://clone.amroque.ru/apps/vk-video-watchflow/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/vk-video-watchflow-1.3/vk-video-watchflow.ipa",
+  "iconUrl": "icons/vk-video-watchflow.png",
+  "searchTags": "vk_video_watchflow_вк_видео_вконтакте_видео_vk_video_watchflow",
+  "description": "ВК Видео",
+  "addedAt": "2026-12-28",
+  "category": "video",
+  "categoryTitle": "Кино и видео"
  },
  {
   "name": "ВКонтакте (VK)",
@@ -1155,6 +1202,22 @@
   "addedAt": "2026-09-28",
   "category": "tools",
   "categoryTitle": "Сервисы и утилиты"
+ },
+ {
+  "name": "ВТБ Инвестиции (Prilla)",
+  "version": "2.0.0",
+  "slug": "vtb-investicii-prilla",
+  "bundleId": "com.sru.prilla",
+  "size": 72646035,
+  "sizeFormatted": "69.3 МБ",
+  "manifestUrl": "https://clone.amroque.ru/apps/vtb-investicii-prilla/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/vtb-investicii-prilla-2.0.0/vtb-investicii-prilla.ipa",
+  "iconUrl": "icons/vtb-investicii-prilla.png",
+  "searchTags": "vtb_investicii_prilla_втб_инвестиции_втб_инвестиции_vtb_investicii_prilla",
+  "description": "ВТБ Инвестиции",
+  "addedAt": "2026-12-28",
+  "category": "banks",
+  "categoryTitle": "Банки и финансы"
  },
  {
   "name": "Газпромбанк (ReadLoop)",
@@ -1397,21 +1460,6 @@
   "addedAt": "2026-10-08",
   "category": "vpn",
   "categoryTitle": "VPN и доступ"
- },
- {
-  "name": "MAX (Teens)",
-  "version": "1.0.0",
-  "slug": "maks-teens",
-  "bundleId": "ru.teens.app",
-  "size": 70842413,
-  "sizeFormatted": "67.6 МБ",
-  "manifestUrl": "https://clone.amroque.ru/apps/maks-teens/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/maks-teens-1.0.0/maks-teens.ipa",
-  "iconUrl": "icons/maks-teens.png",
-  "searchTags": "maks_teens_макс_maks_max_teens_мессенджер",
-  "addedAt": "2026-12-14",
-  "category": "social",
-  "categoryTitle": "Соцсети и мессенджеры"
  },
  {
   "name": "Металлинвестбанк (АВК Гид)",
