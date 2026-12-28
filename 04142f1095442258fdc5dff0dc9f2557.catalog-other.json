@@ -50,19 +50,6 @@
   "searchTags": "o_billfo"
  },
  {
-  "name": "Сбер Умный дом (Bulutuy)",
-  "version": "26.6.1000",
-  "slug": "o-umniydom",
-  "bundleId": "kz.ios.umniydom",
-  "size": 135889133,
-  "sizeFormatted": "129.6 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-umniydom/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-umniydom-26.6.1000/umniydom.ipa",
-  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-umniydom.png",
-  "searchTags": "o_umniydom_сбер_умный_дом",
-  "description": "Умный дом Сбера"
- },
- {
   "name": "Calendar",
   "version": "2.3",
   "slug": "o-calendar",
@@ -88,57 +75,6 @@
   "searchTags": "o_credit_europe_bank"
  },
  {
-  "name": "ФИНУСЛУГИ (FinNews)",
-  "version": "4.17.0",
-  "slug": "o-finnews",
-  "bundleId": "org.news.finance.io",
-  "size": 194172736,
-  "sizeFormatted": "185.2 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-finnews/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-finnews-4.17.0/o-finnews.ipa",
-  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-finnews.png",
-  "searchTags": "o_finnews_финуслуги"
- },
- {
-  "name": "ВТБ Инвестиции (GetQuot)",
-  "version": "2.0.0",
-  "slug": "o-getquot",
-  "bundleId": "pro.smartitservices.getquote",
-  "size": 141476538,
-  "sizeFormatted": "134.9 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-getquot/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-getquot-2.0.0/o-getquot.ipa",
-  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-getquot.png",
-  "searchTags": "o_getquot_втб_инвестиции",
-  "description": "ВТБ инвестиции старое"
- },
- {
-  "name": "ВТБ Инвестиции (Kafario)",
-  "version": "2.1.0",
-  "slug": "o-kafario",
-  "bundleId": "com.samuelfab.kafario",
-  "size": 38575630,
-  "sizeFormatted": "36.8 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-kafario/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-kafario-2.1.0/o-kafario.ipa",
-  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-kafario.png",
-  "searchTags": "o_kafario_втб_инвестиции",
-  "description": "ВТБ инвестиции"
- },
- {
-  "name": "Новикомбанк (LogistIn)",
-  "version": "5.9.1",
-  "slug": "o-logistin",
-  "bundleId": "com.aryana.allen.logistin",
-  "size": 7105168,
-  "sizeFormatted": "6.8 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-logistin/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-logistin-5.9.1/LogistIn.ipa",
-  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-logistin.png",
-  "searchTags": "o_logistin_новикомбанк",
-  "description": "Новиком банк"
- },
- {
   "name": "MobileCheck",
   "version": "3.18.4",
   "slug": "o-mobile-check",
@@ -147,31 +83,6 @@
   "icon_url": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-mobile-check.png",
   "size": 231070163,
   "description": "Совкомбанк Бизнес"
- },
- {
-  "name": "Альфа Инвестиции (Move Up With AI)",
-  "version": "1.2",
-  "slug": "o-move-up",
-  "bundleId": "com.moveupwithai.app",
-  "size": 287683766,
-  "sizeFormatted": "274.4 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-move-up/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-move-up-1.2/o-move-up.ipa",
-  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-move-up.png",
-  "searchTags": "o_move_up_альфа_инвестиции"
- },
- {
-  "name": "СберЗвук (My Flow)",
-  "version": "1.2",
-  "slug": "o-myflow",
-  "bundleId": "com.getmyflowapp.myflow",
-  "size": 26330682,
-  "sizeFormatted": "25.1 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-myflow/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-myflow-1.2/MyFlow.ipa",
-  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-myflow.png",
-  "searchTags": "o_myflow_сберзвук",
-  "description": "СберЗвук"
  },
  {
   "name": "Ozon Банк",
@@ -198,16 +109,17 @@
   "searchTags": "o_photos"
  },
  {
-  "name": "Кинотеатр Premier (PianoWave)",
-  "version": "1.2.0",
-  "slug": "o-pianowave",
-  "bundleId": "com.pianowave.musicgame",
-  "size": 71603973,
-  "sizeFormatted": "68.3 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-pianowave/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-pianowave-1.2.0/o-pianowave.ipa",
-  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-pianowave.png",
-  "searchTags": "o_pianowave_кинотеатр_premiere_премьер_premier"
+  "name": "Prilla",
+  "version": "2.0.0",
+  "slug": "o-prilla",
+  "bundleId": "com.sru.prilla",
+  "size": 72646089,
+  "sizeFormatted": "69.3 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-prilla/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-prilla-2.0.0/o-prilla.ipa",
+  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-prilla.png",
+  "searchTags": "o_prilla_втб_инвестиции_vtb_invest_втб_банк_брокер_акции_инвестиции_prilla",
+  "description": "ВТБ инвестиции от 28.11"
  },
  {
   "name": "Raiffeisen",
@@ -311,6 +223,18 @@
   "description": "Premier кинотеатр"
  },
  {
+  "name": "Альфа Инвестиции (Move Up With AI)",
+  "version": "1.2",
+  "slug": "o-move-up",
+  "bundleId": "com.moveupwithai.app",
+  "size": 287683766,
+  "sizeFormatted": "274.4 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-move-up/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-move-up-1.2/o-move-up.ipa",
+  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-move-up.png",
+  "searchTags": "o_move_up_альфа_инвестиции"
+ },
+ {
   "name": "АО «МОСКОМБАНК»",
   "version": "5.7.0",
   "slug": "o-ao-moskombank",
@@ -348,17 +272,43 @@
   "description": "Газпромнефть"
  },
  {
-  "name": "СОГАЗ (Здоровье)",
-  "version": "3.13.2",
-  "slug": "o-zdorove",
-  "bundleId": "kz.origon.empapp",
-  "size": 99046136,
-  "sizeFormatted": "94.5 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-zdorove/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-zdorove-3.13.2/o-zdorove.ipa",
-  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-zdorove.png",
-  "searchTags": "o_zdorove_согаз",
-  "description": "СОГАЗ"
+  "name": "ВТБ Инвестиции (GetQuot)",
+  "version": "2.0.0",
+  "slug": "o-getquot",
+  "bundleId": "pro.smartitservices.getquote",
+  "size": 141476538,
+  "sizeFormatted": "134.9 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-getquot/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-getquot-2.0.0/o-getquot.ipa",
+  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-getquot.png",
+  "searchTags": "o_getquot_втб_инвестиции",
+  "description": "ВТБ инвестиции старое"
+ },
+ {
+  "name": "ВТБ Инвестиции (Kafario)",
+  "version": "2.1.0",
+  "slug": "o-kafario",
+  "bundleId": "com.samuelfab.kafario",
+  "size": 38575630,
+  "sizeFormatted": "36.8 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-kafario/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-kafario-2.1.0/o-kafario.ipa",
+  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-kafario.png",
+  "searchTags": "o_kafario_втб_инвестиции",
+  "description": "ВТБ инвестиции"
+ },
+ {
+  "name": "Домовой Хаб",
+  "version": "2.1.0",
+  "slug": "o-domovoy-hab",
+  "bundleId": "app.domovoyhub.com",
+  "size": 105405063,
+  "sizeFormatted": "100.5 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-domovoy-hab/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-domovoy-hab-2.1.0/o-domovoy-hab.ipa",
+  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-domovoy-hab.png",
+  "searchTags": "o_domovoy_hab_альфа_банк_беларусь_alfa_belarus_домовой_хаб_квартира_дом_соседи_domovoy",
+  "description": "Альфа-Банк Беларусь"
  },
  {
   "name": "Календарь: Умный Помощник",
@@ -371,6 +321,18 @@
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-kalendar-umnyy-pomoshchnik-1.4.0/o-kalendar-umnyy-pomoshchnik.ipa",
   "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-kalendar-umnyy-pomoshchnik.png",
   "searchTags": "o_kalendar_umnyy_pomoshchnik"
+ },
+ {
+  "name": "Кинотеатр Premier (PianoWave)",
+  "version": "1.2.0",
+  "slug": "o-pianowave",
+  "bundleId": "com.pianowave.musicgame",
+  "size": 71603973,
+  "sizeFormatted": "68.3 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-pianowave/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-pianowave-1.2.0/o-pianowave.ipa",
+  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-pianowave.png",
+  "searchTags": "o_pianowave_кинотеатр_premiere_премьер_premier"
  },
  {
   "name": "Легко",
@@ -410,16 +372,17 @@
   "description": "Лента"
  },
  {
-  "name": "РСХБ Банк (Любовь и гуси)",
-  "version": "2026.09.20",
-  "slug": "o-lyubov-i-gusi",
-  "bundleId": "com.loveapp.gooses",
-  "size": 181233237,
-  "sizeFormatted": "172.8 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-lyubov-i-gusi/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-lyubov-i-gusi-2026.09.20/o-lyubov-i-gusi.ipa",
-  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-lyubov-i-gusi.png",
-  "searchTags": "o_lyubov_i_gusi_рсхб_банк"
+  "name": "Новикомбанк (LogistIn)",
+  "version": "5.9.1",
+  "slug": "o-logistin",
+  "bundleId": "com.aryana.allen.logistin",
+  "size": 7105168,
+  "sizeFormatted": "6.8 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-logistin/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-logistin-5.9.1/LogistIn.ipa",
+  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-logistin.png",
+  "searchTags": "o_logistin_новикомбанк",
+  "description": "Новиком банк"
  },
  {
   "name": "ОТП Банк",
@@ -432,6 +395,69 @@
   "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-otp-bank-2.18.0/o-otp-bank.ipa",
   "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-otp-bank.png",
   "searchTags": "o_otp_bank"
+ },
+ {
+  "name": "РСХБ Банк (Любовь и гуси)",
+  "version": "2026.09.20",
+  "slug": "o-lyubov-i-gusi",
+  "bundleId": "com.loveapp.gooses",
+  "size": 181233237,
+  "sizeFormatted": "172.8 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-lyubov-i-gusi/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-lyubov-i-gusi-2026.09.20/o-lyubov-i-gusi.ipa",
+  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-lyubov-i-gusi.png",
+  "searchTags": "o_lyubov_i_gusi_рсхб_банк"
+ },
+ {
+  "name": "Сбер Умный дом (Bulutuy)",
+  "version": "26.6.1000",
+  "slug": "o-umniydom",
+  "bundleId": "kz.ios.umniydom",
+  "size": 135889133,
+  "sizeFormatted": "129.6 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-umniydom/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-umniydom-26.6.1000/umniydom.ipa",
+  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-umniydom.png",
+  "searchTags": "o_umniydom_сбер_умный_дом",
+  "description": "Умный дом Сбера"
+ },
+ {
+  "name": "СберЗвук (My Flow)",
+  "version": "1.2",
+  "slug": "o-myflow",
+  "bundleId": "com.getmyflowapp.myflow",
+  "size": 26330682,
+  "sizeFormatted": "25.1 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-myflow/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-myflow-1.2/MyFlow.ipa",
+  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-myflow.png",
+  "searchTags": "o_myflow_сберзвук",
+  "description": "СберЗвук"
+ },
+ {
+  "name": "СОГАЗ (Здоровье)",
+  "version": "3.13.2",
+  "slug": "o-zdorove",
+  "bundleId": "kz.origon.empapp",
+  "size": 99046136,
+  "sizeFormatted": "94.5 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-zdorove/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-zdorove-3.13.2/o-zdorove.ipa",
+  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-zdorove.png",
+  "searchTags": "o_zdorove_согаз",
+  "description": "СОГАЗ"
+ },
+ {
+  "name": "ФИНУСЛУГИ (FinNews)",
+  "version": "4.17.0",
+  "slug": "o-finnews",
+  "bundleId": "org.news.finance.io",
+  "size": 194172736,
+  "sizeFormatted": "185.2 МБ",
+  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/o-finnews/manifest.plist",
+  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/o-finnews-4.17.0/o-finnews.ipa",
+  "iconUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/icons/o-finnews.png",
+  "searchTags": "o_finnews_финуслуги"
  },
  {
   "name": "Яндекс Сим",
