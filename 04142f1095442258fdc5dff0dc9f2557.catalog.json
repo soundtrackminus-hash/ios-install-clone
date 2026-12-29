@@ -885,21 +885,6 @@
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "Альфа-Банк",
-  "version": "12.14.1",
-  "slug": "alfa-bank",
-  "bundleId": "com.alfabank.app",
-  "size": 331775014,
-  "sizeFormatted": "316.4 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/alfa-bank/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/alfa-bank-12.14.1/alfa-bank.ipa",
-  "iconUrl": "icons/alfa-bank.png",
-  "searchTags": "alfa_bank_banks",
-  "addedAt": "2026-10-08",
-  "category": "banks",
-  "categoryTitle": "Банки и финансы"
- },
- {
   "name": "Альфа-Банк (Life Compass)",
   "version": "3.0",
   "slug": "alfa-bank-life-compass",
