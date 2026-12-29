@@ -405,21 +405,6 @@
   "categoryTitle": "Игры"
  },
  {
-  "name": "MAX",
-  "version": "26.17.3",
-  "slug": "max",
-  "bundleId": "ru.oneme.app",
-  "size": 90917202,
-  "sizeFormatted": "86.7 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/max/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/max-26.17.3/max.ipa",
-  "iconUrl": "icons/max.png",
-  "searchTags": "max_social",
-  "addedAt": "2026-09-28",
-  "category": "social",
-  "categoryTitle": "Соцсети и мессенджеры"
- },
- {
   "name": "Max",
   "version": "1.3.0",
   "slug": "yaqin",
