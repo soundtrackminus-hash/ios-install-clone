@@ -1192,21 +1192,6 @@
  },
  {
   "name": "Лента",
-  "version": "6.89.0",
-  "slug": "legko",
-  "bundleId": "com.timofeykozuylichev.legko",
-  "size": 314705412,
-  "sizeFormatted": "300.1 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/legko/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/legko-6.89.0/legko.ipa",
-  "iconUrl": "icons/legko.png",
-  "searchTags": "legko_tools",
-  "addedAt": "2026-09-29",
-  "category": "tools",
-  "categoryTitle": "Сервисы и утилиты"
- },
- {
-  "name": "Лента",
   "version": "1.0.0",
   "slug": "luchshe-onlayn",
   "bundleId": "com.vernerlohmus.luchshe",
