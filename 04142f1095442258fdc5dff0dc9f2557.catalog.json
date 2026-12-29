@@ -886,21 +886,6 @@
  },
  {
   "name": "Альфа-Банк",
-  "version": "28052025.3",
-  "slug": "splitactivities-sapp",
-  "bundleId": "com.splitactivities.app",
-  "size": 421437678,
-  "sizeFormatted": "401.9 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/splitactivities-sapp/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/splitactivities-sapp-28052025.3/splitactivities-sapp.ipa",
-  "iconUrl": "icons/splitactivities-sapp.png",
-  "searchTags": "splitactivities_sapp_tools",
-  "addedAt": "2026-09-29",
-  "category": "banks",
-  "categoryTitle": "Банки и финансы"
- },
- {
-  "name": "Альфа-Банк",
   "version": "12.14.1",
   "slug": "alfa-bank",
   "bundleId": "com.alfabank.app",
