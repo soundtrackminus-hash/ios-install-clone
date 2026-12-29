@@ -1573,21 +1573,6 @@
   "addedAt": "2026-12-10"
  },
  {
-  "name": "Т-Банк Инвестиции (FuelInTime)",
-  "version": "1.3",
-  "slug": "fuelintime",
-  "bundleId": "com.ivars.fueltime",
-  "size": 218825843,
-  "sizeFormatted": "208.7 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/fuelintime/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/fuelintime-1.3/fuelintime.ipa",
-  "iconUrl": "icons/fuelintime.png",
-  "searchTags": "fuelintime_т-банк_инвестиции",
-  "addedAt": "2026-09-28",
-  "category": "banks",
-  "categoryTitle": "Банки и финансы"
- },
- {
   "name": "Т-Бизнес (MysticalMerchant)",
   "version": "1.1",
   "slug": "t-biznes-mystical-merchant",
