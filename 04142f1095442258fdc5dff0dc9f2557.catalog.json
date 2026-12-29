@@ -615,21 +615,6 @@
   "categoryTitle": "Кино и видео"
  },
  {
-  "name": "Rutube Studio",
-  "version": "1.0.2",
-  "slug": "rstudio",
-  "bundleId": "com.tech.rstudio",
-  "size": 44941061,
-  "sizeFormatted": "42.9 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/rstudio/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/rstudio-1.0.2/rstudio.ipa",
-  "iconUrl": "icons/rstudio.png",
-  "searchTags": "rstudio_tools",
-  "addedAt": "2026-10-08",
-  "category": "video",
-  "categoryTitle": "Кино и видео"
- },
- {
   "name": "Shedevrus",
   "version": "11.12.1",
   "slug": "shedevrus",
