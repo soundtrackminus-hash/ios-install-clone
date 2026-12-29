@@ -1606,21 +1606,6 @@
  },
  {
   "name": "Учи.Ру (Учим слова)",
-  "version": "1.02",
-  "slug": "uchim-slova",
-  "bundleId": "st.learner.main",
-  "size": 285945630,
-  "sizeFormatted": "272.7 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/uchim-slova/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/uchim-slova-1.02/uchim-slova.ipa",
-  "iconUrl": "icons/uchim-slova.png",
-  "searchTags": "uchim_slova_учи",
-  "addedAt": "2026-09-29",
-  "category": "edu",
-  "categoryTitle": "Образование и книги"
- },
- {
-  "name": "Учи.Ру (Учим слова)",
   "version": "1.07",
   "slug": "uchim-slova-main",
   "bundleId": "st.learner.main",
