@@ -1055,21 +1055,6 @@
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "Газпромбанк (До вершины)",
-  "version": "5.6.0",
-  "slug": "do-vershiny",
-  "bundleId": "ru.to.the.top.story.prod",
-  "size": 438965631,
-  "sizeFormatted": "418.6 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/do-vershiny/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/do-vershiny-5.6.0/do-vershiny.ipa",
-  "iconUrl": "icons/do-vershiny.png",
-  "searchTags": "do_vershiny_газпромбанк",
-  "addedAt": "2026-09-29",
-  "category": "banks",
-  "categoryTitle": "Банки и финансы"
- },
- {
   "name": "Газпромнефть",
   "version": "1.1.1",
   "slug": "bak-bonus",
