@@ -1434,21 +1434,6 @@
   "categoryTitle": "Музыка"
  },
  {
-  "name": "СберЗвук (My Flow)",
-  "version": "1.2",
-  "slug": "my-flow",
-  "bundleId": "com.getmyflowapp.myflow",
-  "size": 26330634,
-  "sizeFormatted": "25.1 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/my-flow/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/my-flow-1.2/my-flow.ipa",
-  "iconUrl": "icons/my-flow.png",
-  "searchTags": "my_flow_сберзвук",
-  "addedAt": "2026-12-01",
-  "category": "music",
-  "categoryTitle": "Музыка и аудио"
- },
- {
   "name": "СберЗвук (Oscil)",
   "version": "1.0",
   "slug": "oscil",
