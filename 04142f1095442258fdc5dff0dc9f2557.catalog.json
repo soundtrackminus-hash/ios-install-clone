@@ -1161,21 +1161,6 @@
   "categoryTitle": "Покупки и доставка"
  },
  {
-  "name": "Карта Жителя",
-  "version": "2.7.0",
-  "slug": "karta-zhitelya",
-  "bundleId": "ru.akbars.cardj",
-  "size": 96979206,
-  "sizeFormatted": "92.5 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/karta-zhitelya/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/karta-zhitelya-2.7.0/karta-zhitelya.ipa",
-  "iconUrl": "icons/karta-zhitelya.png",
-  "searchTags": "karta_zhitelya_tools",
-  "addedAt": "2026-10-08",
-  "category": "tools",
-  "categoryTitle": "Сервисы и утилиты"
- },
- {
   "name": "Кинодом",
   "version": "1.0.5",
   "slug": "kinodom",
