@@ -1434,22 +1434,6 @@
   "categoryTitle": "Музыка"
  },
  {
-  "name": "СберЗвук (Oscil)",
-  "version": "1.0",
-  "slug": "oscil",
-  "bundleId": "com.getoscil.oscil",
-  "size": 27467163,
-  "sizeFormatted": "26.2 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/oscil/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/oscil-1.0/oscil.ipa",
-  "iconUrl": "icons/oscil.png",
-  "searchTags": "oscil_сберзвук_sberzvuk_звук_фокус_сбер_sber_oscil",
-  "description": "СберЗвук",
-  "category": "music",
-  "categoryTitle": "Музыка и аудио",
-  "addedAt": "2026-12-05"
- },
- {
   "name": "СберИнвестиции (Горизонт познания)",
   "version": "4.6.0",
   "slug": "gorizont-poznaniya",
