@@ -1555,21 +1555,6 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "Т-Банк",
-  "version": "6.13.5",
-  "slug": "tinkoff",
-  "bundleId": "ru.tcsbank.mobileclient",
-  "size": 322975702,
-  "sizeFormatted": "308.0 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/tinkoff/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/tinkoff-6.13.5/tinkoff.ipa",
-  "iconUrl": "icons/tinkoff.png",
-  "searchTags": "tinkoff_banks",
-  "addedAt": "2026-10-08",
-  "category": "banks",
-  "categoryTitle": "Банки и финансы"
- },
- {
   "name": "Т-Банк (Strata Archeology)",
   "version": "1.4.1",
   "slug": "t-bank-strata",
