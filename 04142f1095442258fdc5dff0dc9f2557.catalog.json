@@ -870,21 +870,6 @@
   "categoryTitle": "Транспорт и авто"
  },
  {
-  "name": "Ак Барс Банк",
-  "version": "3.156.0",
-  "slug": "ak-bars-bank",
-  "bundleId": "ru.abb.akbarsonline",
-  "size": 227422236,
-  "sizeFormatted": "216.9 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/ak-bars-bank/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/ak-bars-bank-3.156.0/ak-bars-bank.ipa",
-  "iconUrl": "icons/ak-bars-bank.png",
-  "searchTags": "ak_bars_bank_banks",
-  "addedAt": "2026-09-29",
-  "category": "banks",
-  "categoryTitle": "Банки и финансы"
- },
- {
   "name": "Альфа Инвестиции (Move Up With AI)",
   "version": "1.2",
   "slug": "move-up",
