@@ -405,21 +405,6 @@
   "categoryTitle": "Игры"
  },
  {
-  "name": "Max",
-  "version": "1.3.0",
-  "slug": "yaqin",
-  "bundleId": "uz.yaqin.app",
-  "size": 71053429,
-  "sizeFormatted": "67.8 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/yaqin/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/yaqin-1.3.0/yaqin.ipa",
-  "iconUrl": "icons/yaqin.png",
-  "searchTags": "yaqin_social",
-  "addedAt": "2026-11-09",
-  "category": "social",
-  "categoryTitle": "Соцсети и мессенджеры"
- },
- {
   "name": "MAX (Teens)",
   "version": "1.0.0",
   "slug": "maks-teens",
