@@ -1023,21 +1023,6 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "ВТБ инвестиции",
-  "version": "2.1.0",
-  "slug": "kafario",
-  "bundleId": "com.samuelfab.kafario",
-  "size": 38620943,
-  "sizeFormatted": "36.8 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/kafario/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/kafario-2.1.0/kafario.ipa",
-  "iconUrl": "icons/kafario.png",
-  "searchTags": "kafario_tools",
-  "addedAt": "2026-10-07",
-  "category": "tools",
-  "categoryTitle": "Сервисы и утилиты"
- },
- {
   "name": "ВТБ Инвестиции (GetQuot)",
   "version": "2.0.0",
   "slug": "getquot",
