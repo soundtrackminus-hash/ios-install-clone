@@ -762,7 +762,9 @@
   "searchTags": "vk_music_music",
   "addedAt": "2026-09-29",
   "category": "music",
-  "categoryTitle": "Музыка и аудио"
+  "categoryTitle": "Музыка и аудио",
+  "description": "",
+  "hidden": true
  },
  {
   "name": "VK Video",
