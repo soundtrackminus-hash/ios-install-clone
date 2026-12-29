@@ -979,7 +979,9 @@
   "searchTags": "vk_вконтакте",
   "addedAt": "2026-09-29",
   "category": "social",
-  "categoryTitle": "Соцсети и мессенджеры"
+  "categoryTitle": "Соцсети и мессенджеры",
+  "description": "",
+  "hidden": true
  },
  {
   "name": "ВКонтакте (Вкусняшка)",
