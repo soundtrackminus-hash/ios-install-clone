@@ -1552,7 +1552,9 @@
   "searchTags": "spotluma_tools",
   "addedAt": "2026-09-29",
   "category": "tools",
-  "categoryTitle": "Сервисы и утилиты"
+  "categoryTitle": "Сервисы и утилиты",
+  "description": "",
+  "hidden": true
  },
  {
   "name": "Т-Банк (Strata Archeology)",
