@@ -1221,21 +1221,6 @@
   "categoryTitle": "Транспорт и авто"
  },
  {
-  "name": "Луна",
-  "version": "6.7.3",
-  "slug": "luna",
-  "bundleId": "com.sapphire.browser",
-  "size": 297443088,
-  "sizeFormatted": "283.7 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/luna/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/luna-6.7.3/luna.ipa",
-  "iconUrl": "icons/luna.png",
-  "searchTags": "luna_vpn",
-  "addedAt": "2026-10-08",
-  "category": "vpn",
-  "categoryTitle": "VPN и доступ"
- },
- {
   "name": "Металлинвестбанк (АВК Гид)",
   "version": "6.24.0",
   "slug": "avk-gid",
