@@ -1372,21 +1372,6 @@
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "Сбер Инвестиции",
-  "version": "4.3.0",
-  "slug": "siyanie",
-  "bundleId": "am.solar.app",
-  "size": 174724320,
-  "sizeFormatted": "166.6 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/siyanie/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/siyanie-4.3.0/siyanie.ipa",
-  "iconUrl": "icons/siyanie.png",
-  "searchTags": "siyanie_tools",
-  "addedAt": "2026-09-28",
-  "category": "tools",
-  "categoryTitle": "Сервисы и утилиты"
- },
- {
   "name": "Сбер Умный дом (Bulutuy)",
   "version": "26.10.1001",
   "slug": "bulutuy",
