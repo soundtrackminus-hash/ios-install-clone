@@ -1637,21 +1637,6 @@
  {
   "name": "ЮMoney",
   "version": "11.12.0",
-  "slug": "yumoney",
-  "bundleId": "ru.yoo.money",
-  "size": 235264750,
-  "sizeFormatted": "224.4 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/yumoney/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/yumoney-11.12.0/yumoney.ipa",
-  "iconUrl": "icons/yumoney.png",
-  "searchTags": "yumoney_banks",
-  "addedAt": "2026-09-29",
-  "category": "banks",
-  "categoryTitle": "Банки и финансы"
- },
- {
-  "name": "ЮMoney",
-  "version": "11.12.0",
   "slug": "yumoney-oney",
   "bundleId": "ru.yoo.money",
   "size": 234978412,
