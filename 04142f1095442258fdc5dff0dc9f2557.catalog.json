@@ -855,21 +855,6 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "Авито",
-  "version": "200.5",
-  "slug": "avito",
-  "bundleId": "ru.avito.app",
-  "size": 843682990,
-  "sizeFormatted": "804.6 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/avito/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/avito-200.5/avito.ipa",
-  "iconUrl": "icons/avito.png",
-  "searchTags": "avito_shop",
-  "addedAt": "2026-09-29",
-  "category": "shop",
-  "categoryTitle": "Покупки и доставка"
- },
- {
   "name": "Автотека",
   "version": "2.5.3",
   "slug": "avtoteka",
