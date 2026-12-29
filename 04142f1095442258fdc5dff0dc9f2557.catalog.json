@@ -856,21 +856,6 @@
  },
  {
   "name": "Авито",
-  "version": "234.0",
-  "slug": "patrolkit",
-  "bundleId": "ru.patrolkit",
-  "size": 472815117,
-  "sizeFormatted": "450.9 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/patrolkit/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/patrolkit-234.0/patrolkit.ipa",
-  "iconUrl": "icons/patrolkit.png",
-  "searchTags": "patrolkit_tools",
-  "addedAt": "2026-11-09",
-  "category": "tools",
-  "categoryTitle": "Сервисы и утилиты"
- },
- {
-  "name": "Авито",
   "version": "200.5",
   "slug": "avito",
   "bundleId": "ru.avito.app",
