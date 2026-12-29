@@ -1023,21 +1023,6 @@
   "categoryTitle": "Сервисы и утилиты"
  },
  {
-  "name": "ВТБ Инвестиции (GetQuot)",
-  "version": "2.0.0",
-  "slug": "getquot",
-  "bundleId": "pro.smartitservices.getquote",
-  "size": 142570252,
-  "sizeFormatted": "136.0 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/getquot/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/getquot-2.0.0/getquot.ipa",
-  "iconUrl": "icons/getquot.png",
-  "searchTags": "getquot_втб_инвестиции",
-  "addedAt": "2026-09-28",
-  "category": "tools",
-  "categoryTitle": "Сервисы и утилиты"
- },
- {
   "name": "ВТБ Инвестиции (Prilla)",
   "version": "2.0.0",
   "slug": "vtb-investicii-prilla",
