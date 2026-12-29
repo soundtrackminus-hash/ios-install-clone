@@ -779,7 +779,9 @@
   "searchTags": "vk_video_video",
   "addedAt": "2026-09-29",
   "category": "video",
-  "categoryTitle": "Кино и видео"
+  "categoryTitle": "Кино и видео",
+  "description": "",
+  "hidden": true
  },
  {
   "name": "Where's My Water?",
