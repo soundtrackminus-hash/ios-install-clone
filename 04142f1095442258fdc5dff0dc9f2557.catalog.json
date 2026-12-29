@@ -900,22 +900,6 @@
   "categoryTitle": "Банки и финансы"
  },
  {
-  "name": "Альфа-Банк (Арена)",
-  "version": "1.2.0",
-  "slug": "alfa-bank-arena",
-  "bundleId": "com.aarena.app",
-  "size": 326978860,
-  "sizeFormatted": "311.8 МБ",
-  "manifestUrl": "https://soundtrackminus-hash.github.io/ios-install-clone/apps/alfa-bank-arena/manifest.plist",
-  "downloadUrl": "https://github.com/soundtrackminus-hash/ios-install/releases/download/alfa-bank-arena-1.2.0/alfa-bank-arena.ipa",
-  "iconUrl": "icons/alfa-bank-arena.png",
-  "searchTags": "альфа_банк_альфа-банк_alfa_bank_arena_арена_alpha",
-  "description": "Альфа-Банк — мобильный банк: платежи и переводы, карты, кэшбэк, вклады и брокерский счёт. Сборка для iPhone (iOS 16.0+).",
-  "category": "banks",
-  "categoryTitle": "Банки и финансы",
-  "addedAt": "2026-12-10"
- },
- {
   "name": "Альфа-Банк Беларусь (Домовой Хаб)",
   "version": "2.1.0",
   "slug": "alfa-bank-belarus-domovoy-hab",
