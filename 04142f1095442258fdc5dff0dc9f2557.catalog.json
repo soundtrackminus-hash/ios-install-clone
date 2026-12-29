@@ -1011,7 +1011,9 @@
   "searchTags": "vo_dvore_вконтакте",
   "addedAt": "2026-12-01",
   "category": "social",
-  "categoryTitle": "Соцсети и мессенджеры"
+  "categoryTitle": "Соцсети и мессенджеры",
+  "description": "",
+  "hidden": true
  },
  {
   "name": "ВТБ Банк",
